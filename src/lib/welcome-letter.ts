@@ -62,6 +62,19 @@ const EXTRA_CSS = `
 }
 .join-url{margin:3px 0 0; font-size:9.5px; color:var(--dim); direction:ltr; unicode-bidi:isolate}
 
+/* سه گروه به بالا کنار متن جا نمی‌شن: متن له می‌شد و QR آخر از برگ
+   بیرون می‌زد. متن می‌ره بالا و کدها یک ردیفِ تمام‌عرض می‌شن. نشانی
+   زیر هر کد حذف می‌شه چون دکمه و خود QR همون لینک‌ان. */
+@media print, screen and (min-width: 761px){
+  .join.stack{flex-direction:column; align-items:stretch; gap:10px}
+  .join.stack .join-codes{display:grid; grid-template-columns:repeat(auto-fit,minmax(28mm,1fr)); gap:3mm}
+  .join.stack .join-card{min-width:0; justify-content:flex-start; text-align:center}
+  .join.stack .join-name{font-size:10px; line-height:1.6; min-height:3.2em; display:flex; align-items:flex-end}
+  .join.stack .join-card .qr{width:100%; max-width:34mm; padding:2.5mm}
+  .join.stack .join-btn{font-size:10px; padding:3px 8px}
+  .join.stack .join-url{display:none}
+}
+
 /* مراحل حالا تمام‌عرض‌اند، در دو ستون */
 .howto{margin:18px 0 0}
 .howto .steps{columns:2; column-gap:9mm}
@@ -167,7 +180,7 @@ export async function renderWelcomeLetter({
     : `هر فعال‌سازی یکی از سهمیه‌های دستگاهت را می‌سوزاند و برگشتنش دست ما نیست.`;
 
   const groupSection = groupBlocks.length
-    ? `<section class="join">
+    ? `<section class="join${groupBlocks.length > 2 ? " stack" : ""}">
       <div class="join-text">
         <h2>${groupBlocks.length > 1 ? "قدم اول: عضو گروه‌های دوره شو" : "قدم اول: عضو گروه دوره شو"}</h2>
         <p class="lede">اطلاع‌رسانی و رفع اشکال هر دو همین‌جاست. کانال جدا نداریم، پس خبرهای تازه هم اول همین‌جا می‌آید.</p>
