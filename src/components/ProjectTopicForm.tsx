@@ -228,7 +228,8 @@ export default function ProjectTopicForm() {
             >
               <option value="">انتخاب کن…</option>
               <option value="solo">انفرادی (گروه ندارم)</option>
-              {[90, 91, 92].map((g) => (
+              {/* شماره‌ها بین دو دوره تکراری نیستن: UX از ۹۰، UI از ۹۳ */}
+              {(courses[0]?.track === "UI" ? [93, 94, 95] : [90, 91, 92]).map((g) => (
                 <option key={g} value={String(g)}>
                   گروه {g.toLocaleString("fa-IR")}
                 </option>
