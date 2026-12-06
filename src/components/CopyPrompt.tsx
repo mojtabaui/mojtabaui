@@ -21,7 +21,7 @@ export default function CopyPrompt({ text }: { text: string }) {
     <div className="space-y-4">
       <p
         dir="ltr"
-        className="rounded-2xl border border-black/10 bg-white p-4 text-left text-[15px] leading-7 text-neutral-800 select-all"
+        className="rounded-2xl border border-black/10 bg-white p-4 text-left text-[15px] leading-7 text-neutral-800 select-all whitespace-pre-line"
       >
         {text}
       </p>

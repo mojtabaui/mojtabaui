@@ -45,6 +45,11 @@ export default async function CityPromptPage({ params }: { params: Promise<{ cit
 
         <CopyPrompt text={c.prompt} />
 
+        <p className="rounded-2xl bg-white/60 p-4 text-[14px] leading-7 text-neutral-600">
+          برای نتیجه‌ی نزدیک‌تر: از کارت عکس بگیر و همراه پرامپت بفرست و بنویس
+          «با همین سبک و همین سه رنگ بساز». اگه چیزی فرق داشت، فقط همون یک مورد رو با یک جمله اصلاح کن.
+        </p>
+
         <nav className="flex flex-wrap justify-center gap-2 pt-2">
           {CITIES.filter((x) => x.id !== c.id).map((x) => (
             <Link
