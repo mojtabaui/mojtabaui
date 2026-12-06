@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import CopyPrompt from "@/components/CopyPrompt";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { CITIES, cityById } from "../cities";
 
 /** مقصدِ QRِ پوسترهای چاپیِ کارگاه: پرامپتِ تصویرِ همون شهر، آمادهٔ کپی */
@@ -27,7 +29,10 @@ export default async function CityPromptPage({ params }: { params: Promise<{ cit
   if (!c) notFound();
 
   return (
-    <main className="flex-1 min-h-screen dot-bg bg-[#FAF6F1] px-4 py-12 sm:py-20">
+    <>
+    <Navbar />
+    <main className="flex-1 pt-[var(--nav-h)] min-h-screen dot-bg bg-[#FAF6F1] px-4 pb-12 sm:pb-20">
+      <div className="h-12 sm:h-20" />
       <div className="mx-auto max-w-md space-y-6">
         <header className="space-y-2 text-center">
           <p className="text-sm text-neutral-500">کارگاه تولید محتوا با هوش مصنوعی</p>
@@ -57,5 +62,7 @@ export default async function CityPromptPage({ params }: { params: Promise<{ cit
         </p>
       </div>
     </main>
+    <Footer />
+    </>
   );
 }
