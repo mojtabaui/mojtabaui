@@ -397,12 +397,14 @@ export default function QuadcampCertificate({
                 </div>
               </div>
             )}
-            <div>
-              <Label>Date of issue</Label>
-              <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
-                {enDate(cert.createdAt)}
+            {!endDate && (
+              <div>
+                <Label>Date of issue</Label>
+                <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
+                  {enDate(cert.createdAt)}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           <div className="flex items-end gap-[1.2cqw]">

@@ -212,7 +212,10 @@ export default async function CertificatesPage({ searchParams }: Props) {
                   <div className="flex items-center justify-end flex-wrap gap-1.5">
                     <CertificateStartDate id={cert.id} value={cert.startDate} />
                     <CertificateStartDate id={cert.id} value={cert.endDate} field="endDate" />
-                    <CertificateIssueDate id={cert.id} value={cert.createdAt.toISOString().slice(0, 10)} />
+                    {/* با تاریخ اتمام، تاریخ صدور دیگه روی سند چاپ نمی‌شه */}
+                    {!cert.endDate.trim() && (
+                      <CertificateIssueDate id={cert.id} value={cert.createdAt.toISOString().slice(0, 10)} />
+                    )}
                     <a
                       href={`/certificate/${cert.code}`}
                       target="_blank"

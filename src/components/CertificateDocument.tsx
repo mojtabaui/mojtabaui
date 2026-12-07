@@ -281,14 +281,16 @@ export default function CertificateDocument({
                 </div>
               </div>
             )}
-            <div>
-              <div className="font-display font-bold text-[clamp(8.5px,1.15cqw,15px)] text-[#1a1714]">
-                {enDate(cert.createdAt)}
+            {!endDate && (
+              <div>
+                <div className="font-display font-bold text-[clamp(8.5px,1.15cqw,15px)] text-[#1a1714]">
+                  {enDate(cert.createdAt)}
+                </div>
+                <div className="font-display text-[clamp(7px,0.92cqw,12px)] text-[#a09990] mt-[0.15cqw]">
+                  Date of issue
+                </div>
               </div>
-              <div className="font-display text-[clamp(7px,0.92cqw,12px)] text-[#a09990] mt-[0.15cqw]">
-                Date of issue
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
