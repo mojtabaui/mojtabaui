@@ -10,9 +10,9 @@ async function requireAdmin() {
 }
 
 /**
- * PATCH → اصلاح تاریخ شروع و/یا تاریخ صدورِ یک گواهیِ صادرشده.
+ * PATCH → اصلاح تاریخ شروع، تاریخ اتمام و/یا تاریخ صدورِ یک گواهیِ صادرشده.
  *
- * body: { startDate?: string, issueDate?: "YYYY-MM-DD" } — هرکدوم که بیاد
+ * body: { startDate?: string, endDate?: string, issueDate?: "YYYY-MM-DD" } — هرکدوم که بیاد
  * همون عوض می‌شه. کد و نام و دوره بعد از صدور دست‌نخورده می‌مونن، چون
  * کد جای دیگه‌ای پخش شده و عوض کردنش یعنی بی‌اعتبار کردن گواهی‌ای که
  * دست دانشجوئه.
@@ -39,6 +39,13 @@ export async function PATCH(
     data.startDate = body.startDate.trim().slice(0, 60);
   }
 
+  if (body.endDate !== undefined) {
+    if (typeof body.endDate !== "string") {
+      return NextResponse.json({ error: "تاریخ اتمام نامعتبر است" }, { status: 400 });
+    }
+    data.endDate = body.endDate.trim().slice(0, 60);
+  }
+
   if (body.issueDate !== undefined) {
     // «Date of issue» روی سند از createdAt میاد. ظهرِ UTC ذخیره می‌شه تا
     // با هیچ منطقهٔ زمانی‌ای روزش یکی عقب یا جلو نیفته.
@@ -59,7 +66,7 @@ export async function PATCH(
       where: { id },
       data,
     });
-    return NextResponse.json({ ok: true, startDate: cert.startDate, issueDate: cert.createdAt.toISOString().slice(0, 10) });
+    return NextResponse.json({ ok: true, startDate: cert.startDate, endDate: cert.endDate, issueDate: cert.createdAt.toISOString().slice(0, 10) });
   } catch (e) {
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2025") {
       return NextResponse.json({ error: "این گواهی پیدا نشد" }, { status: 404 });

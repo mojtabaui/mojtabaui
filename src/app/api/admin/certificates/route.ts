@@ -78,6 +78,7 @@ export async function POST(req: NextRequest) {
   const body = await req.json();
   const studentName = String(body.studentName ?? "").trim();
   const startDate = String(body.startDate ?? "").trim();
+  const endDate = String(body.endDate ?? "").trim().slice(0, 60);
 
   if (!studentName) {
     return NextResponse.json({ error: "نام دانشجو رو وارد کنید" }, { status: 400 });
@@ -97,7 +98,7 @@ export async function POST(req: NextRequest) {
 
     try {
       const cert = await prisma.certificate.create({
-        data: { code, studentName, track, year, startDate },
+        data: { code, studentName, track, year, startDate, endDate },
       });
       return NextResponse.json({ ok: true, certificate: cert }, { status: 201 });
     } catch (e) {

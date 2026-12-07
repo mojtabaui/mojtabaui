@@ -69,5 +69,6 @@ export async function POST(req: NextRequest) {
     courseTitle: withLevel,
     distinction,
     startDate: cert.startDate,
+    endDate: cert.endDate,
   });
 }

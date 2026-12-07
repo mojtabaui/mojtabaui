@@ -173,6 +173,7 @@ export default function QuadcampCertificate({
   qrDataUrl?: string;
 }) {
   const startDate = cert.startDate.trim();
+  const endDate = cert.endDate.trim();
   const cohort = resolveCohort(cert.year, startDate);
   const info = COHORT_INFO[cohort];
   const totalProjects = info.projects.ux + info.projects.ui;
@@ -385,6 +386,14 @@ export default function QuadcampCertificate({
                 <Label>Start date</Label>
                 <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
                   {startDate}
+                </div>
+              </div>
+            )}
+            {endDate && (
+              <div>
+                <Label>Completion date</Label>
+                <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
+                  {endDate}
                 </div>
               </div>
             )}

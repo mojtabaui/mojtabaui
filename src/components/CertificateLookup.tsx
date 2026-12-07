@@ -11,6 +11,7 @@ interface Result {
   studentName?: string;
   courseTitle?: string;
   startDate?: string;
+  endDate?: string;
 }
 
 export default function CertificateLookup() {
@@ -107,6 +108,7 @@ export default function CertificateLookup() {
               { label: t.studentName, value: result.studentName },
               { label: t.course, value: result.courseTitle },
               { label: t.startDate, value: result.startDate },
+              { label: t.endDate, value: result.endDate },
             ]
               .filter((row) => row.value && row.value.trim() !== "")
               .map((row) => (

@@ -65,7 +65,7 @@ async function nextSeqFor(track: CertTrack, year: string | null) {
 
 /**
  * POST → صدور گروهی.
- * body: { names: string, track, year, startDate }
+ * body: { names: string, track, year, startDate, endDate }
  *
  * کسایی که با همین دوره و سال قبلاً گواهی گرفتن دوباره صادر نمی‌شن؛
  * کدِ قبلی‌شون برگردونده می‌شه تا ادمین ببینه و تصمیم بگیره.
@@ -78,6 +78,7 @@ export async function POST(req: NextRequest) {
   const body = await req.json();
   const names = parseNames(String(body.names ?? ""));
   const startDate = String(body.startDate ?? "").trim();
+  const endDate = String(body.endDate ?? "").trim().slice(0, 60);
 
   if (names.length === 0) {
     return NextResponse.json({ error: "هیچ اسمی وارد نشده" }, { status: 400 });
@@ -136,6 +137,7 @@ export async function POST(req: NextRequest) {
       track,
       year,
       startDate,
+      endDate,
     }));
 
     try {

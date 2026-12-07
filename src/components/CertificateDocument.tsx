@@ -21,6 +21,7 @@ export interface CertificateData {
   track: string;
   year: string | null;
   startDate: string;
+  endDate: string;
   /** سطح بالای گواهی — «with Distinction». از lib/certificate-levels میاد، نه دیتابیس */
   distinction?: boolean;
   createdAt: Date;
@@ -142,6 +143,7 @@ export default function CertificateDocument({
   // تاریخ شروع رشته‌ی آزاده و دست ادمینه. چون کل سند انگلیسیه، میلادی
   // وارد می‌شه و همون‌طور که هست چاپ می‌شه. اگه خالی باشه بلوکش نمی‌آد.
   const startDate = cert.startDate.trim();
+  const endDate = cert.endDate.trim();
 
   return (
     <div
@@ -266,6 +268,16 @@ export default function CertificateDocument({
                 </div>
                 <div className="font-display text-[clamp(7px,0.92cqw,12px)] text-[#a09990] mt-[0.15cqw]">
                   Start date
+                </div>
+              </div>
+            )}
+            {endDate && (
+              <div>
+                <div className="font-display font-bold text-[clamp(8.5px,1.15cqw,15px)] text-[#1a1714]">
+                  {endDate}
+                </div>
+                <div className="font-display text-[clamp(7px,0.92cqw,12px)] text-[#a09990] mt-[0.15cqw]">
+                  Completion date
                 </div>
               </div>
             )}

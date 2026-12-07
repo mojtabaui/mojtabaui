@@ -209,8 +209,9 @@ export default async function CertificatesPage({ searchParams }: Props) {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center justify-end flex-wrap gap-1.5">
                     <CertificateStartDate id={cert.id} value={cert.startDate} />
+                    <CertificateStartDate id={cert.id} value={cert.endDate} field="endDate" />
                     <CertificateIssueDate id={cert.id} value={cert.createdAt.toISOString().slice(0, 10)} />
                     <a
                       href={`/certificate/${cert.code}`}

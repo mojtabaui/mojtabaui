@@ -30,6 +30,7 @@ export default function CertificateForm() {
   const [year, setYear] = useState(CURRENT_YEAR);
   const [cohort, setCohort] = useState<QcCohort>("FALL");
   const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
   const [nextCode, setNextCode] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -93,7 +94,7 @@ export default function CertificateForm() {
       const res = await fetch("/api/admin/certificates", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ studentName, track, year: yearParam, startDate }),
+        body: JSON.stringify({ studentName, track, year: yearParam, startDate, endDate }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -102,6 +103,7 @@ export default function CertificateForm() {
         setCreated({ code: data.certificate.code, name: data.certificate.studentName });
         setStudentName("");
         setStartDate("");
+        setEndDate("");
         setCopied(false);
         router.refresh();
       }
@@ -124,7 +126,7 @@ export default function CertificateForm() {
       const res = await fetch("/api/admin/certificates/bulk", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ names: namesRaw, track, year: yearParam, startDate }),
+        body: JSON.stringify({ names: namesRaw, track, year: yearParam, startDate, endDate }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -166,7 +168,7 @@ export default function CertificateForm() {
 
   /** فیلدهای دوره و سال و تاریخ — بین دو حالت مشترکه */
   const sharedFields = (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
         <label className="block font-body text-sm text-[var(--ink-3)] mb-1.5">دوره</label>
         <select
@@ -232,6 +234,20 @@ export default function CertificateForm() {
         <p className="mt-1.5 font-body text-xs text-[var(--ink-4)] leading-6">
           همین‌طور که بنویسی روی گواهی چاپ می‌شه. سند انگلیسیه، پس میلادی بنویس.
         </p>
+      </div>
+      <div>
+        <label className="block font-body text-sm text-[var(--ink-3)] mb-1.5">
+          {isMentor ? "پایان همکاری" : "تاریخ اتمام دوره"}{" "}
+          <span className="text-[var(--ink-4)]">(اختیاری · میلادی)</span>
+        </label>
+        <input
+          type="text"
+          dir="ltr"
+          value={endDate}
+          onChange={(e) => setEndDate(e.target.value)}
+          placeholder="March 2026"
+          className={`${inputCls} text-center`}
+        />
       </div>
     </div>
   );

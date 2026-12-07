@@ -58,6 +58,7 @@ export const FORMS = {
       studentName: "نام دانشجو",
       course: "دوره",
       startDate: "تاریخ شروع",
+      endDate: "تاریخ اتمام دوره",
       view: "مشاهده و دانلود گواهی",
       notFoundTitle: "گواهی یافت نشد",
       notFoundBody:
@@ -163,6 +164,7 @@ export const FORMS = {
       studentName: "Student",
       course: "Course",
       startDate: "Start date",
+      endDate: "Completion date",
       view: "View and download the certificate",
       notFoundTitle: "No certificate found",
       notFoundBody:

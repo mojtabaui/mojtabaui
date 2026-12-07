@@ -168,6 +168,7 @@ export default function MentorCertificate({
   qrDataUrl?: string;
 }) {
   const since = cert.startDate.trim();
+  const until = cert.endDate.trim();
   const issueYear = cert.createdAt.getFullYear();
 
   return (
@@ -351,10 +352,20 @@ export default function MentorCertificate({
             </div>
           </div>
 
-          <div>
-            <Label>Date of issue</Label>
-            <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
-              {enDate(cert.createdAt)}
+          <div className="flex items-end gap-[3cqw]">
+            {until && (
+              <div>
+                <Label>Mentoring until</Label>
+                <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
+                  {until}
+                </div>
+              </div>
+            )}
+            <div>
+              <Label>Date of issue</Label>
+              <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
+                {enDate(cert.createdAt)}
+              </div>
             </div>
           </div>
 

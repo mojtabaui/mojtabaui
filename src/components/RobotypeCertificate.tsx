@@ -155,6 +155,7 @@ export default function RobotypeCertificate({
   qrDataUrl?: string;
 }) {
   const start = cert.startDate.trim();
+  const end = cert.endDate.trim();
 
   return (
     <div
@@ -312,10 +313,20 @@ export default function RobotypeCertificate({
             </div>
           </div>
 
-          <div>
-            <Label>Date of issue</Label>
-            <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
-              {enDate(cert.createdAt)}
+          <div className="flex items-end gap-[3cqw]">
+            {end && (
+              <div>
+                <Label>Completion date</Label>
+                <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
+                  {end}
+                </div>
+              </div>
+            )}
+            <div>
+              <Label>Date of issue</Label>
+              <div className="font-bold mt-[0.5cqw]" style={fs(0.98)}>
+                {enDate(cert.createdAt)}
+              </div>
             </div>
           </div>
 

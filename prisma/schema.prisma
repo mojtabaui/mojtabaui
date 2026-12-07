@@ -136,6 +136,7 @@ model Certificate {
   track       CertTrack
   year        String? // کوادکمپ (QC) سال نداره
   startDate   String    @default("")
+  endDate     String    @default("") // تاریخ اتمام دوره، مثل startDate رشتهٔ آزاد میلادی
   createdAt   DateTime  @default(now())
 
   @@index([code])
