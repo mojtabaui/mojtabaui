@@ -100,6 +100,10 @@ model InfinityStudent {
   course     String
   videosDone Int[]    @default([])
   tasksDone  Int[]    @default([])
+  /// هفته‌هایی که تسک ناقصه، یا انجام نشده (اطلاع داده / اطلاع نداده). هر هفته فقط توی یکی از چهار آرایهٔ تسکه
+  tasksPartial Int[]  @default([])
+  tasksExcused Int[]  @default([])
+  tasksSilent  Int[]  @default([])
   note       String   @default("")
   /// شمارهٔ گروه تیمی پروژه (۱، ۲، …)؛ خالی یعنی هنوز گروهی نداره
   teamGroup  Int?

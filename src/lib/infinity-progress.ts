@@ -37,6 +37,47 @@ export function applyWeek(list: readonly number[], week: number, done: boolean):
   return done ? cleanWeeks([...without, week]) : without;
 }
 
+/** وضعیت تسک یک هفته؛ excused یعنی انجام نشده ولی اطلاع داده، silent یعنی بی‌خبر */
+export const TASK_STATUSES = ["none", "done", "partial", "excused", "silent"] as const;
+export type TaskStatus = (typeof TASK_STATUSES)[number];
+
+export const TASK_STATUS_LABEL: Record<TaskStatus, string> = {
+  none: "ثبت نشده",
+  done: "انجام شده",
+  partial: "ناقص",
+  excused: "انجام نشده — اطلاع داده",
+  silent: "انجام نشده — اطلاع نداده",
+};
+
+export function isTaskStatus(value: unknown): value is TaskStatus {
+  return TASK_STATUSES.includes(value as TaskStatus);
+}
+
+export type TaskWeeks = {
+  tasksDone: number[];
+  tasksPartial: number[];
+  tasksExcused: number[];
+  tasksSilent: number[];
+};
+
+export function taskStatusOf(t: TaskWeeks, week: number): TaskStatus {
+  if (t.tasksDone.includes(week)) return "done";
+  if (t.tasksPartial.includes(week)) return "partial";
+  if (t.tasksExcused.includes(week)) return "excused";
+  if (t.tasksSilent.includes(week)) return "silent";
+  return "none";
+}
+
+/** هفته رو فقط توی آرایهٔ همون وضعیت می‌ذاره و از بقیه برمی‌داره */
+export function applyTaskStatus(t: TaskWeeks, week: number, status: TaskStatus): TaskWeeks {
+  return {
+    tasksDone: applyWeek(t.tasksDone, week, status === "done"),
+    tasksPartial: applyWeek(t.tasksPartial, week, status === "partial"),
+    tasksExcused: applyWeek(t.tasksExcused, week, status === "excused"),
+    tasksSilent: applyWeek(t.tasksSilent, week, status === "silent"),
+  };
+}
+
 export interface ParsedStudent {
   name: string;
   phone: string;

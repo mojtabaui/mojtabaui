@@ -5,8 +5,10 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import {
   WEEK_COUNT,
+  applyTaskStatus,
   applyWeek,
   isInfinityCourse,
+  isTaskStatus,
   normalizePhone,
 } from "@/lib/infinity-progress";
 
@@ -22,6 +24,7 @@ function notFound() {
 /**
  * PATCH → یکی از این‌ها:
  *   { kind: "video" | "task", week: 1..10, done: boolean }   تیک یک هفته
+ *   { kind: "task", week, status: "none" | "done" | "partial" | "excused" | "silent" }   دراپ‌داون تسک
  *   { name?, phone?, note?, course? }                         ویرایش مشخصات
  *
  * تیک به‌صورت «این هفته انجام شد/نشد» می‌آد، نه کل آرایه؛ پس تکرارش بی‌ضرره
@@ -48,18 +51,25 @@ export async function PATCH(
     if (!Number.isInteger(week) || week < 1 || week > WEEK_COUNT) {
       return NextResponse.json({ error: "شمارهٔ هفته نامعتبره" }, { status: 400 });
     }
-    if (typeof body.done !== "boolean") {
+    const status = kind === "task" && isTaskStatus(body.status) ? body.status : null;
+    if (status === null && typeof body.done !== "boolean") {
       return NextResponse.json({ error: "وضعیت تیک نامعتبره" }, { status: 400 });
     }
 
     const row = await prisma.infinityStudent.findUnique({
       where: { id },
-      select: { videosDone: true, tasksDone: true },
+      select: {
+        videosDone: true,
+        tasksDone: true,
+        tasksPartial: true,
+        tasksExcused: true,
+        tasksSilent: true,
+      },
     });
     if (!row) return notFound();
 
     if (kind === "video") data.videosDone = applyWeek(row.videosDone, week, body.done);
-    else data.tasksDone = applyWeek(row.tasksDone, week, body.done);
+    else Object.assign(data, applyTaskStatus(row, week, status ?? (body.done ? "done" : "none")));
   }
 
   if (body.name !== undefined) {

@@ -2,14 +2,30 @@
 
 import { Fragment, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, ChevronDown, ClipboardCheck, Copy, Play, Search, Trash2, X } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  CircleDashed,
+  ClipboardCheck,
+  Copy,
+  MessageCircle,
+  Play,
+  Search,
+  Trash2,
+  X,
+} from "lucide-react";
 import { toLatinDigits, toPersianDigits } from "@/lib/persian-months";
 import {
   INFINITY_COURSES,
+  TASK_STATUSES,
+  TASK_STATUS_LABEL,
   WEEKS,
   WEEK_COUNT,
+  applyTaskStatus,
   applyWeek,
   courseLabel,
+  taskStatusOf,
+  type TaskStatus,
 } from "@/lib/infinity-progress";
 
 export type InfinityStudentView = {
@@ -19,14 +35,19 @@ export type InfinityStudentView = {
   course: string;
   videosDone: number[];
   tasksDone: number[];
+  tasksPartial: number[];
+  tasksExcused: number[];
+  tasksSilent: number[];
   note: string;
   teamGroup: number | null;
   topic: string;
   fileLink: string;
 };
 
-type Kind = "video" | "task";
-type Progress = Pick<InfinityStudentView, "videosDone" | "tasksDone">;
+type Progress = Pick<
+  InfinityStudentView,
+  "videosDone" | "tasksDone" | "tasksPartial" | "tasksExcused" | "tasksSilent"
+>;
 
 const fa = toPersianDigits;
 
@@ -54,22 +75,34 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
 
   const view = (s: InfinityStudentView): InfinityStudentView => ({ ...s, ...local[s.id] });
 
-  function toggle(s: InfinityStudentView, kind: Kind, week: number) {
-    const cur = view(s);
-    const key = kind === "video" ? "videosDone" : "tasksDone";
-    const done = !cur[key].includes(week);
+  /** تغییر یک خونه: اول روی صفحه، بعد توی صف ذخیره؛ اگه سرور رد کرد undo اجرا می‌شه */
+  function save(
+    s: InfinityStudentView,
+    week: number,
+    body: Record<string, unknown>,
+    change: (p: Progress) => Progress,
+    undo: (p: Progress) => Progress
+  ) {
+    const update = (fn: (p: Progress) => Progress) =>
+      setLocal((l) => {
+        const base = l[s.id] ?? {
+          videosDone: s.videosDone,
+          tasksDone: s.tasksDone,
+          tasksPartial: s.tasksPartial,
+          tasksExcused: s.tasksExcused,
+          tasksSilent: s.tasksSilent,
+        };
+        return { ...l, [s.id]: fn(base) };
+      });
     setError("");
-    setLocal((l) => {
-      const base = l[s.id] ?? { videosDone: s.videosDone, tasksDone: s.tasksDone };
-      return { ...l, [s.id]: { ...base, [key]: applyWeek(base[key], week, done) } };
-    });
+    update(change);
 
     queue.current = queue.current.then(async () => {
       try {
         const res = await fetch(`/api/admin/infinity/${s.id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind, week, done }),
+          body: JSON.stringify({ week, ...body }),
         });
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
@@ -77,10 +110,7 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
         }
       } catch (e) {
         // فقط همین یک تیک برمی‌گرده، بقیهٔ تیک‌های اخیر سر جاشون می‌مونن
-        setLocal((l) => {
-          const base = l[s.id] ?? { videosDone: s.videosDone, tasksDone: s.tasksDone };
-          return { ...l, [s.id]: { ...base, [key]: applyWeek(base[key], week, !done) } };
-        });
+        update(undo);
         setError(
           `تیک ${s.name} (هفتهٔ ${fa(week)}) ذخیره نشد — ${
             e instanceof Error ? e.message : "خطا در ارتباط با سرور"
@@ -88,6 +118,24 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
         );
       }
     });
+  }
+
+  function toggleVideo(s: InfinityStudentView, week: number) {
+    const done = !view(s).videosDone.includes(week);
+    const set = (value: boolean) => (p: Progress) => ({
+      ...p,
+      videosDone: applyWeek(p.videosDone, week, value),
+    });
+    save(s, week, { kind: "video", done }, set(done), set(!done));
+  }
+
+  function setTask(s: InfinityStudentView, week: number, status: TaskStatus) {
+    const before = taskStatusOf(view(s), week);
+    const set = (value: TaskStatus) => (p: Progress) => ({
+      ...p,
+      ...applyTaskStatus(p, week, value),
+    });
+    save(s, week, { kind: "task", status }, set(status), set(before));
   }
 
   const rows = useMemo(() => {
@@ -221,6 +269,24 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
           </span>
           تسک هفته انجام شده
         </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-6 h-5 rounded-md grid place-items-center border border-[var(--violet)]/50 bg-[var(--violet)]/15 text-[var(--violet)]">
+            <CircleDashed size={11} />
+          </span>
+          تسک ناقص
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-6 h-5 rounded-md grid place-items-center border border-[var(--warn)]/50 bg-[var(--warn)]/15 text-[var(--warn)]">
+            <MessageCircle size={11} />
+          </span>
+          انجام نشده، اطلاع داده
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-6 h-5 rounded-md grid place-items-center border border-[var(--danger)]/50 bg-[var(--danger)]/15 text-[var(--danger)]">
+            <X size={11} />
+          </span>
+          انجام نشده، اطلاع نداده
+        </span>
         <button
           type="button"
           onClick={copyGroups}
@@ -338,7 +404,8 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
 
                         {WEEKS.map((w) => {
                           const v = s.videosDone.includes(w);
-                          const t = s.tasksDone.includes(w);
+                          const status = taskStatusOf(s, w);
+                          const t = status === "done";
                           return (
                             <td
                               key={w}
@@ -351,18 +418,51 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
                                   on={v}
                                   tone="info"
                                   label={`ویدیوی هفتهٔ ${fa(w)} — ${s.name}`}
-                                  onClick={() => toggle(source, "video", w)}
+                                  onClick={() => toggleVideo(source, w)}
                                 >
                                   <Play size={11} fill={v ? "currentColor" : "none"} />
                                 </Tick>
                                 <Tick
-                                  on={t}
-                                  tone="ok"
-                                  label={`تسک هفتهٔ ${fa(w)} — ${s.name}`}
-                                  onClick={() => toggle(source, "task", w)}
+                                  on={status !== "none"}
+                                  tone={
+                                    status === "partial"
+                                      ? "violet"
+                                      : status === "excused"
+                                        ? "warn"
+                                        : status === "silent"
+                                          ? "danger"
+                                          : "ok"
+                                  }
+                                  label={`تسک هفتهٔ ${fa(w)} — ${s.name}: ${TASK_STATUS_LABEL[status]}`}
+                                  onClick={() => setTask(source, w, t ? "none" : "done")}
                                 >
-                                  <ClipboardCheck size={12} />
+                                  {status === "partial" ? (
+                                    <CircleDashed size={12} />
+                                  ) : status === "excused" ? (
+                                    <MessageCircle size={12} />
+                                  ) : status === "silent" ? (
+                                    <X size={12} />
+                                  ) : (
+                                    <ClipboardCheck size={12} />
+                                  )}
                                 </Tick>
+                                {/* سلکتِ بومی نامرئی روی یک فلش کوچک؛ ستون‌ها باریک می‌مونن */}
+                                <span className="relative w-7 h-4 grid place-items-center rounded text-[var(--ink-4)] hover:text-[var(--violet)] focus-within:outline-2 focus-within:outline-[var(--violet)]">
+                                  <ChevronDown size={12} aria-hidden />
+                                  <select
+                                    value={status}
+                                    onChange={(e) => setTask(source, w, e.target.value as TaskStatus)}
+                                    aria-label={`وضعیت تسک هفتهٔ ${fa(w)} — ${s.name}`}
+                                    title="وضعیت تسک"
+                                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                  >
+                                    {TASK_STATUSES.map((v) => (
+                                      <option key={v} value={v} className="bg-[var(--card)] text-[var(--ink)]">
+                                        {TASK_STATUS_LABEL[v]}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </span>
                               </div>
                             </td>
                           );
@@ -515,15 +615,18 @@ function Tick({
   children,
 }: {
   on: boolean;
-  tone: "info" | "ok";
+  tone: "info" | "ok" | "violet" | "warn" | "danger";
   label: string;
   onClick: () => void;
   children: React.ReactNode;
 }) {
-  const onCls =
-    tone === "info"
-      ? "bg-[var(--info)]/15 border-[var(--info)]/60 text-[var(--info)]"
-      : "bg-[var(--ok)]/15 border-[var(--ok)]/60 text-[var(--ok)]";
+  const onCls = {
+    info: "bg-[var(--info)]/15 border-[var(--info)]/60 text-[var(--info)]",
+    ok: "bg-[var(--ok)]/15 border-[var(--ok)]/60 text-[var(--ok)]",
+    violet: "bg-[var(--violet)]/15 border-[var(--violet)]/60 text-[var(--violet)]",
+    warn: "bg-[var(--warn)]/15 border-[var(--warn)]/60 text-[var(--warn)]",
+    danger: "bg-[var(--danger)]/15 border-[var(--danger)]/60 text-[var(--danger)]",
+  }[tone];
   const offCls =
     tone === "info"
       ? "border-[var(--line-strong)]/60 text-[var(--ink-4)] hover:border-[var(--info)] hover:text-[var(--info)]"
