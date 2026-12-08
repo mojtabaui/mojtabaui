@@ -101,6 +101,10 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
       );
   }, [students, local, q, course, onlyBehind]);
 
+  // توی جدول، کسی که موضوع یا لینک نداره می‌ره ته فهرست؛ ترتیب داخل هر دو دسته دست نمی‌خوره
+  const hasProject = (s: InfinityStudentView) => Boolean(s.topic.trim() && s.fileLink.trim());
+  const tableRows = [...rows.filter(hasProject), ...rows.filter((s) => !hasProject(s))];
+
   // فقط «نام + شمارهٔ گروه» برای شیر کردن؛ مرتب بر اساس گروه، کسانی که گروه ندارن نمیان
   const [copied, setCopied] = useState(false);
   const shareText = rows
@@ -296,7 +300,7 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
                 </tr>
               </thead>
               <tbody>
-                {rows.map((s) => {
+                {tableRows.map((s) => {
                   const open = openId === s.id;
                   const source = students.find((x) => x.id === s.id)!;
                   return (
