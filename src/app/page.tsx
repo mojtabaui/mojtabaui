@@ -16,7 +16,7 @@ import Model3D from "@/components/Model3D";
 import PersonalNote from "@/components/PersonalNote";
 import TestimonialsGrid from "@/components/TestimonialsGrid";
 import RobotypePromo from "@/components/RobotypePromo";
-import HeroHands from "@/components/HeroHands";
+import { HEROES } from "@/components/heroes";
 import GraduatesSection from "@/components/graduates/GraduatesSection";
 import ToolsSection from "@/components/tools/ToolsSection";
 import { infinityCourses, videoCourses, formatPrice, articles, featuredProjects } from "@/lib/mock-data";
@@ -35,8 +35,8 @@ const SHOW_COURSE_PROMO = false;
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   const lang = await getLang();
-  // هیروی جدید تا تأیید نهایی فقط با ?hero=hands دیده می‌شه
-  const heroHands = (await searchParams).hero === "hands";
+  // هیروهای آزمایشی تا تأیید نهایی فقط با ?hero=<کلید> دیده می‌شن (فهرستشون در /hero-lab)
+  const Hero = HEROES[(await searchParams).hero ?? ""]?.Component;
   const t = HOME[lang];
   const rtl = lang === "fa";
   // پیکانِ «جلو» توی خط انگلیسی سمت راسته و توی فارسی سمت چپ
@@ -61,8 +61,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             از بالا فاصله بگیره. قبلاً این فاصله فقط روی موبایل بود و روی
             نمایشگرِ کوتاه، بلوکِ ته‌چینِ دسکتاپ از بالا می‌زد بیرون و
             نوتِ «+۶٬۵۰۰ نفر» می‌رفت زیر منو. */}
-        {heroHands ? (
-          <HeroHands lang={lang} />
+        {Hero ? (
+          <Hero lang={lang} />
         ) : (
         <section
           className="dot-bg overflow-hidden relative flex flex-col pt-[var(--nav-h)]"

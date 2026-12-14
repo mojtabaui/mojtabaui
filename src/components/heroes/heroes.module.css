@@ -1,0 +1,36 @@
+/* حرکت‌های ریزِ هیروها. همه‌شون فقط transform و opacity رو جابه‌جا می‌کنن و
+   هیچ محتوایی منتظرِ انیمیشن پنهان نمی‌مونه؛ با «کاهش حرکت» کلاً خاموشن. */
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(6px, -8px); }
+}
+@keyframes driftAlt {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-8px, 5px); }
+}
+@keyframes blink {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+@keyframes build {
+  0%, 100% { opacity: 0.55; }
+  40%, 70% { opacity: 1; }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -60; }
+}
+
+.drift { animation: drift 7s ease-in-out infinite; }
+.driftAlt { animation: driftAlt 9s ease-in-out infinite; }
+.blink { animation: blink 1.1s steps(1) infinite; }
+.build { animation: build 4.8s ease-in-out infinite; }
+.dash { animation: dash 4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drift, .driftAlt, .blink, .build, .dash {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
