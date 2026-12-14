@@ -38,12 +38,7 @@ export default function Navbar() {
     { href: "/projects", label: t.nav.projects },
     { href: "/free", label: t.nav.free },
     { href: "/tools", label: t.nav.tools },
-    { href: "/checklist", label: t.nav.checklist },
-    // مقاله‌ها فارسی‌ان ولی صفحه‌شون همین رو توی نسخهٔ انگلیسی صریح می‌گه،
-    // پس لینکش دیگه لازم نیست پنهان بمونه
     { href: "/articles", label: t.nav.articles },
-    { href: "/certificates", label: t.nav.certificates },
-    { href: "/#about", label: t.nav.about },
   ];
 
   /** پیکانِ «جلو» توی هر خط جهت خودش رو داره */

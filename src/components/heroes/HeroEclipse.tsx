@@ -19,8 +19,8 @@ const COPY = {
   fa: {
     badgeNew: "جدید",
     badge: "دورهٔ ROBOTYPE · ثبت‌نام باز است",
-    title: ["آموزش طراحی محصول دیجیتال،", "از اولین تمرین تا گواهی پایان دوره."],
-    body: "دوره‌های UI، UX و طراحی با هوش مصنوعی. هر هفته تمرینت رو تحویل می‌دی و منتور روی فایل خودت نظر می‌ده؛ آخرش یک پروژهٔ واقعی برای پرتفولیوت داری.",
+    title: ["طراحی محصول دیجیتال رو", "با بررسی هفتگیِ منتور یاد بگیر."],
+    body: "دوره‌های UI و UX، قدم‌به‌قدم. هر هفته تمرینت رو تحویل می‌دی و منتور روی فایل خودت نظر می‌ده؛ آخرش یک پروژهٔ واقعی برای پرتفولیوت داری.",
     chips: ["بررسی هفتگی تمرین", "پروژهٔ واقعی", "کار گروهی", "گواهی پایان دوره"],
     primary: "مشاهده دوره‌ها",
     secondary: "از کجا شروع کنم؟",
@@ -28,8 +28,8 @@ const COPY = {
   en: {
     badgeNew: "New",
     badge: "ROBOTYPE course · enrolment open",
-    title: ["Digital product design, taught properly,", "from your first exercise to your certificate."],
-    body: "UI, UX and AI-native design courses. Every week you submit your work and a mentor reviews your own file; you finish with a real project for your portfolio.",
+    title: ["Learn digital product design", "with a mentor reviewing your work every week."],
+    body: "UI and UX courses, step by step. Every week you submit your work and a mentor reviews your own file; you finish with a real project for your portfolio.",
     chips: ["Weekly reviews", "Real projects", "Team work", "Certificate"],
     primary: "Browse courses",
     secondary: "Where do I start?",
