@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Sparkles, Type } from "lucide-react";
+import { ArrowLeft, FileText, Sparkles, Type } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
 import { PERSIAN_FONTS } from "@/lib/tools/fonts";
 import { DESIGN_PROMPTS } from "@/lib/tools/prompts";
+import { FIELDS } from "@/lib/tools/briefs";
 
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 
 export const metadata: Metadata = {
   title: "ابزارهای رایگان برای طراح‌ها | مدرسه دیزاین ملینا",
-  description: "ابزارهای رایگان برای طراح‌های UI/UX فارسی‌زبان: تست و مقایسهٔ فونت فارسی، و کتابخانهٔ پرامپت آماده برای کار طراحی.",
+  description: "ابزارهای رایگان برای طراح‌های فارسی‌زبان: بریف‌ساز پروژهٔ تمرینی، تست و مقایسهٔ فونت فارسی، و کتابخانهٔ پرامپت آماده برای کار طراحی.",
 };
 
 const TOOLS = [
+  {
+    href: "/tools/brief-generator",
+    Icon: FileText,
+    title: "بریف‌ساز طراحی",
+    body: "بریف پروژهٔ تمرینی با مشتری، مخاطب، تحویلی‌ها و محدودیت‌های واقعی؛ برای ساختن نمونه‌کار وقتی هنوز مشتری نداری.",
+    meta: `${toFa(FIELDS.length)} حوزهٔ طراحی`,
+  },
   {
     href: "/tools/persian-fonts",
     Icon: Type,
@@ -41,7 +49,7 @@ export default function ToolsPage() {
           title="ابزارهای رایگان برای طراح‌ها"
           body="ابزارهایی که خودمون هر روز لازمشون داریم، برای طراح‌های فارسی‌زبان. رایگان و بدون ثبت‌نام."
         />
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid md:grid-cols-2 gap-4">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {TOOLS.map(({ href, Icon, title, body, meta }) => (
             <Link
               key={href}

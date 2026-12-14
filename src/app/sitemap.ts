@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/tools"), changeFrequency: "monthly" as const, priority: 0.8 },
     { url: url("/tools/persian-fonts"), changeFrequency: "monthly" as const, priority: 0.9 },
     { url: url("/tools/prompts"), changeFrequency: "weekly" as const, priority: 0.9 },
+    { url: url("/tools/brief-generator"), changeFrequency: "monthly" as const, priority: 0.9 },
     ...PERSIAN_FONTS.map((f) => ({
       url: url(`/tools/persian-fonts/${f.slug}`),
       changeFrequency: "yearly" as const,

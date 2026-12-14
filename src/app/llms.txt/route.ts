@@ -2,6 +2,7 @@ import { articles, courses, freeResources, formatPrice } from "@/lib/mock-data";
 import { SITE_URL } from "@/lib/seo";
 import { PERSIAN_FONTS } from "@/lib/tools/fonts";
 import { DESIGN_PROMPTS } from "@/lib/tools/prompts";
+import { FIELDS } from "@/lib/tools/briefs";
 
 /**
  * llms.txt: خلاصهٔ سایت برای مدل‌های زبانی (llmstxt.org).
@@ -39,6 +40,7 @@ export function GET() {
     "",
     "## ابزارهای رایگان",
     "",
+    `- [بریف‌ساز طراحی](${link("/tools/brief-generator")}): بریف پروژهٔ تمرینی برای ${FIELDS.length} حوزهٔ طراحی (${FIELDS.map((f) => f.label).join("، ")}) در سه سطح، با مشتری خیالی، مخاطب، تحویلی‌ها، محدودیت‌ها و لینک قابل اشتراک.`,
     `- [تست فونت فارسی](${link("/tools/persian-fonts")}): مقایسهٔ ${PERSIAN_FONTS.length} فونت رایگان فارسی (مجوز OFL) با متن دلخواه، در رابط کاربری، تیتر و متن؛ با راهنمای انتخاب فونت فارسی برای UI.`,
     ...PERSIAN_FONTS.map((f) => `- [فونت ${f.nameFa} (${f.family})](${link(`/tools/persian-fonts/${f.slug}`)}): ${f.summary}`),
     `- [پرامپت برای طراح‌ها](${link("/tools/prompts")}): ${DESIGN_PROMPTS.length} پرامپت آماده برای تحقیق کاربر، متن رابط کاربری، نقد طرح، دیزاین سیستم، Claude Code و کیس‌استادی.`,
