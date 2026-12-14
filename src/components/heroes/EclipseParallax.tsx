@@ -17,7 +17,6 @@ export default function EclipseParallax({ children, className = "" }: { children
       raf = 0;
       const p = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
       el.style.setProperty("--rise", `${(-p * 90).toFixed(1)}px`);
-      el.style.setProperty("--tilt", `${(8 - p * 8).toFixed(2)}deg`);
       el.style.setProperty("--glow", (1 - p * 0.55).toFixed(3));
     };
     const onScroll = () => {

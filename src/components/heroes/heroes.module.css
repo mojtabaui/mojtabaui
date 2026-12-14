@@ -34,3 +34,19 @@
     transform: none;
   }
 }
+
+/* ── حلقهٔ هیروی eclipse ── */
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+@keyframes ringIn {
+  from { transform: translateY(38%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.ringIn { animation: ringIn 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both; }
+.ringSpin { animation: ringSpin 12s linear infinite; }
+.ringMask {
+  -webkit-mask-image: radial-gradient(closest-side, transparent 82.5%, #000 83.6%, #000 99.2%, transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent 82.5%, #000 83.6%, #000 99.2%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ringIn, .ringSpin { animation: none; }
+}
