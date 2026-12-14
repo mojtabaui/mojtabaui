@@ -36,7 +36,8 @@ const SHOW_COURSE_PROMO = false;
 export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   const lang = await getLang();
   // هیروهای آزمایشی تا تأیید نهایی فقط با ?hero=<کلید> دیده می‌شن (فهرستشون در /hero-lab)
-  const heroEntry = HEROES[(await searchParams).hero ?? ""];
+  // هیروی پیش‌فرض eclipse هست؛ ?hero=classic (یا هر کلید ناموجود) هیروی قدیمی رو نشون می‌ده
+  const heroEntry = HEROES[(await searchParams).hero ?? "eclipse"];
   const Hero = heroEntry?.Component;
   const robotypeFirst = !!heroEntry?.robotypeNext;
   const t = HOME[lang];
