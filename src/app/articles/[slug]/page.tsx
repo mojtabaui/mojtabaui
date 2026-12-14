@@ -9,9 +9,40 @@ import ParallaxY from "@/components/ParallaxY";
 import { articles } from "@/lib/mock-data";
 import { getLang } from "@/lib/i18n/server";
 import { PAGES } from "@/lib/i18n/dict/pages";
+import type { Metadata } from "next";
+import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl, jalaliToIso, personLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const article = articles.find((a) => a.slug === slug);
+  if (!article) return {};
+  const title = `${article.title} | مدرسه دیزاین ملینا`;
+  const images = article.cover ? [{ url: article.cover, alt: article.title }] : undefined;
+  return {
+    title,
+    description: article.excerpt,
+    keywords: article.tags,
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      type: "article",
+      locale: "fa_IR",
+      publishedTime: jalaliToIso(article.date),
+      authors: [personLd.name],
+      tags: article.tags,
+      ...(images && { images }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      ...(article.cover && { images: [article.cover] }),
+    },
+  };
 }
 
 export default async function ArticleDetailPage({ params }: Props) {
@@ -30,6 +61,35 @@ export default async function ArticleDetailPage({ params }: Props) {
     <>
       <Navbar />
       <main className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1]">
+        <JsonLd
+          data={{
+            "@graph": [
+              {
+                "@type": "Article",
+                "@id": `${absoluteUrl(`/articles/${article.slug}`)}#article`,
+                headline: article.title,
+                description: article.excerpt,
+                ...(article.cover && { image: absoluteUrl(article.cover) }),
+                datePublished: jalaliToIso(article.date),
+                inLanguage: "fa",
+                keywords: article.tags.join(", "),
+                articleSection: article.category,
+                wordCount: article.body.join(" ").split(/\s+/).length,
+                author: { "@id": PERSON_ID },
+                publisher: { "@id": ORG_ID },
+                mainEntityOfPage: absoluteUrl(`/articles/${article.slug}`),
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+                  { "@type": "ListItem", position: 2, name: "مقالات", item: absoluteUrl("/articles") },
+                  { "@type": "ListItem", position: 3, name: article.title },
+                ],
+              },
+            ],
+          }}
+        />
 
         {/* Hero */}
         <section

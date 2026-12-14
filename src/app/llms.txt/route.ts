@@ -1,0 +1,55 @@
+import { articles, courses, freeResources, formatPrice } from "@/lib/mock-data";
+import { SITE_URL } from "@/lib/seo";
+
+/**
+ * llms.txt: خلاصهٔ سایت برای مدل‌های زبانی (llmstxt.org).
+ *
+ * دستیارهای هوش مصنوعی وقتی دربارهٔ «دورهٔ UI/UX فارسی» یا «یادگیری
+ * طراحی با هوش مصنوعی» جواب می‌دن، با این فایل سریع می‌فهمن اینجا چی
+ * هست و به کدوم صفحه لینک بدن. از همون داده‌های سایت ساخته می‌شه، پس
+ * با اضافه شدن دوره یا مقاله خودش به‌روز می‌شه.
+ */
+export const dynamic = "force-static";
+
+export function GET() {
+  const link = (path: string) => `${SITE_URL}${path}`;
+  const lines = [
+    "# مدرسه دیزاین ملینا (Melina Design School)",
+    "",
+    "> آموزش فارسی طراحی رابط کاربری (UI)، تجربه کاربری (UX) و طراحی محصول با هوش مصنوعی، با مجتبا یزدان‌پناه (Mojtaba Yazdanpanah). دوره‌ها برای طراح‌های ایرانی، از شروع از صفر تا ورود به بازار کار، و برای کسانی است که می‌خواهند با ابزارهایی مثل Figma AI و Claude Code بدون برنامه‌نویسی محصول بسازند.",
+    "",
+    "- زبان محتوا: فارسی (بیشتر صفحه‌ها نسخهٔ انگلیسی هم دارند با ?lang=en)",
+    "- قیمت‌ها به تومان است.",
+    `- مدرک‌ها با کد یکتا در ${link("/certificates")} قابل استعلام‌اند.`,
+    "",
+    "## دوره‌ها",
+    "",
+    ...courses.map(
+      (c) =>
+        `- [${c.title}](${link(`/courses/${c.slug}`)}): ${c.description}` +
+        (c.comingSoon ? " (به‌زودی)" : c.price > 0 ? ` قیمت: ${formatPrice(c.price)}.` : ""),
+    ),
+    `- [ROBOTYPE، طراحی محصول AI-Native](${link("/robotype")}): طراحی محصول AI-Native در هفت فصل، از اولین پرامپت تا محصولی که می‌شود لینکش را فرستاد.`,
+    "",
+    "## مقاله‌ها",
+    "",
+    ...articles.map((a) => `- [${a.title}](${link(`/articles/${a.slug}`)}): ${a.excerpt}`),
+    "",
+    "## منابع رایگان",
+    "",
+    `- [صفحهٔ منابع رایگان](${link("/free")}): ویدیو، جزوه و چک‌لیست رایگان.`,
+    ...freeResources.map((r) => `- ${r.title}: ${r.description}`),
+    `- [چک‌لیست طراحی](${link("/checklist")})`,
+    "",
+    "## Optional",
+    "",
+    `- [نمونه‌کار هنرجوها](${link("/projects")})`,
+    `- [همهٔ دوره‌ها](${link("/courses")})`,
+    `- [همهٔ مقاله‌ها](${link("/articles")})`,
+    "",
+  ];
+
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

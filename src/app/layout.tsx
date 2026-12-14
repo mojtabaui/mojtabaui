@@ -3,7 +3,8 @@ import { Space_Grotesk, Michroma } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { DIR } from "@/lib/i18n";
-import { getLang } from "@/lib/i18n/server";
+import { getLang, getPath } from "@/lib/i18n/server";
+import { JsonLd, SITE_URL, organizationLd, personLd, websiteLd } from "@/lib/seo";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -54,14 +55,33 @@ const META = {
   },
 } as const;
 
+/**
+ * مسیرهایی که نسخهٔ انگلیسیِ واقعی ندارن (متنِ مقاله‌ها فقط فارسیه)؛
+ * برای این‌ها hreflang انگلیسی نمی‌سازیم که گوگل صفحهٔ فارسی رو به
+ * کاربر انگلیسی‌زبان پیشنهاد نده.
+ */
+const FA_ONLY = /^\/articles(\/|$)/;
+
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
+  const path = await getPath();
   const m = META[lang];
+  const hasEnglish = !FA_ONLY.test(path);
+  const enPath = `${path}?lang=en`;
 
   return {
     title: m.title,
     description: m.description,
-    metadataBase: new URL("https://mojtabaui.ir"),
+    metadataBase: new URL(SITE_URL),
+    // نسخهٔ فارسی آدرسِ اصلیه و نسخهٔ انگلیسی با ?lang=en. گوگل کوکی
+    // نداره، پس بدون این برچسب‌ها فقط فارسی رو می‌دید و نمی‌فهمید
+    // انگلیسی هم وجود داره.
+    alternates: {
+      canonical: lang === "en" && hasEnglish ? enPath : path,
+      ...(hasEnglish && {
+        languages: { fa: path, en: enPath, "x-default": path },
+      }),
+    },
     openGraph: {
       title: m.ogTitle,
       description: m.ogDescription,
@@ -99,6 +119,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="antialiased min-h-screen flex flex-col">
         <Providers lang={lang} campaign={{ campaign, serverNow: now }}>
           <CustomCursor />
+          <JsonLd data={{ "@graph": [organizationLd, personLd, websiteLd] }} />
           {children}
         </Providers>
       </body>

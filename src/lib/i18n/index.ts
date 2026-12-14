@@ -23,6 +23,9 @@ export const LANG_COOKIE = "lang";
 /** پروکسی زبانِ حل‌شده رو با این هدر به رندر می‌رسونه */
 export const LANG_HEADER = "x-lang";
 
+/** پروکسی مسیرِ صفحه رو هم می‌فرسته تا لِی‌اوت آدرس canonical و hreflang بسازه */
+export const PATH_HEADER = "x-path";
+
 /** یک سال — انتخاب زبان چیزی نیست که هر هفته عوض بشه */
 export const LANG_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 

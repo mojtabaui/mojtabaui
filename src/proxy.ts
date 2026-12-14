@@ -4,6 +4,7 @@ import {
   LANG_COOKIE,
   LANG_COOKIE_MAX_AGE,
   LANG_HEADER,
+  PATH_HEADER,
   resolveLang,
   toLang,
 } from "@/lib/i18n";
@@ -45,6 +46,7 @@ function passThrough(req: NextRequest) {
 
   const headers = new Headers(req.headers);
   headers.set(LANG_HEADER, lang);
+  headers.set(PATH_HEADER, req.nextUrl.pathname);
 
   const res = NextResponse.next({ request: { headers } });
 

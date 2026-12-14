@@ -1,0 +1,52 @@
+import type { MetadataRoute } from "next";
+import { articles, courses } from "@/lib/mock-data";
+import { SITE_URL, jalaliToIso } from "@/lib/seo";
+
+/**
+ * نقشهٔ سایت: فقط صفحه‌هایی که می‌خوایم ایندکس بشن. صفحه‌های داخلی،
+ * فرم‌ها و نسخه‌های آزمایشی (که noindex دارن) عمداً اینجا نیستن.
+ *
+ * صفحه‌های دوزبانه نسخهٔ انگلیسی‌شون رو با ?lang=en معرفی می‌کنن؛
+ * مقاله‌ها فقط فارسی‌ان.
+ */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const url = (path: string) => `${SITE_URL}${path}`;
+  const bilingual = (path: string) => ({
+    languages: { fa: url(path), en: `${url(path)}?lang=en` },
+  });
+
+  const pages: { path: string; priority: number; freq: "weekly" | "monthly" }[] = [
+    { path: "/", priority: 1, freq: "weekly" },
+    { path: "/courses", priority: 0.9, freq: "weekly" },
+    { path: "/robotype", priority: 0.9, freq: "weekly" },
+    { path: "/articles", priority: 0.8, freq: "weekly" },
+    { path: "/free", priority: 0.7, freq: "monthly" },
+    { path: "/checklist", priority: 0.6, freq: "monthly" },
+    { path: "/projects", priority: 0.6, freq: "monthly" },
+    { path: "/certificates", priority: 0.4, freq: "monthly" },
+  ];
+
+  return [
+    ...pages.map((p) => ({
+      url: url(p.path),
+      changeFrequency: p.freq,
+      priority: p.priority,
+      alternates: bilingual(p.path),
+    })),
+    ...courses.map((c) => ({
+      url: url(`/courses/${c.slug}`),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+      alternates: bilingual(`/courses/${c.slug}`),
+    })),
+    ...articles.map((a) => {
+      const published = jalaliToIso(a.date);
+      return {
+        url: url(`/articles/${a.slug}`),
+        ...(published && { lastModified: published }),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      };
+    }),
+  ];
+}

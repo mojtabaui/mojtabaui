@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: en
       ? "Seven chapters, from your first prompt to a product you can send a link to."
       : "هفت فصل، و آخرش یک چیز که می‌شود لینکش را فرستاد.",
-    alternates: { canonical: "/robotype" },
+    // canonical و hreflang از لِی‌اوت ریشه میاد
   };
 }
 

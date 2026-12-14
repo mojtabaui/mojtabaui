@@ -36,6 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t.titleFor(cert.studentName),
     description: t.descriptionFor(cert.studentName, cert.code),
+    // اسم هنرجوها توی نتایج گوگل نیاد؛ لینک مستقیم و QR همچنان کار می‌کنه
+    robots: { index: false, follow: true },
   };
 }
 

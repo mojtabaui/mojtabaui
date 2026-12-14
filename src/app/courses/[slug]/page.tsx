@@ -31,9 +31,98 @@ import { localizeCourse, LEVEL_EN } from "@/lib/i18n/content/courses";
 import { getCurrentCampaign } from "@/lib/campaign.server";
 import { applyCampaignPrice } from "@/lib/campaign";
 import { localizeProjects } from "@/lib/i18n/content/projects";
+import type { Metadata } from "next";
+import type { Course } from "@/lib/mock-data";
+import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const found = courses.find((c) => c.slug === slug);
+  if (!found) return {};
+  const lang = await getLang();
+  const course = localizeCourse(found, lang);
+  const brand = lang === "fa" ? "مدرسه دیزاین ملینا" : "Melina Design School";
+  return {
+    title: `${course.title} | ${brand}`,
+    description: course.description,
+    keywords: course.tags,
+    openGraph: {
+      title: course.title,
+      description: course.description,
+      type: "website",
+      locale: lang === "fa" ? "fa_IR" : "en_US",
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: course.title }],
+    },
+  };
+}
+
+/**
+ * Course و FAQPage برای گوگل و موتورهای هوش مصنوعی. قیمت به ریال
+ * (کد ISO ایران IRR) گزارش می‌شه چون «تومان» کد ارزی نداره.
+ */
+function courseLd(course: Course, lang: "fa" | "en") {
+  const url = absoluteUrl(`/courses/${course.slug}`);
+  const hours = course.durationHours ?? course.videoHours + course.mentoringHours;
+  return {
+    "@graph": [
+      {
+        "@type": "Course",
+        "@id": `${url}#course`,
+        name: course.title,
+        alternateName: course.subtitle,
+        description: course.longDescription || course.description,
+        url,
+        inLanguage: "fa",
+        provider: { "@id": ORG_ID },
+        instructor: { "@id": PERSON_ID },
+        educationalLevel: course.level,
+        keywords: course.tags.join(", "),
+        teaches: course.learningOutcomes,
+        ...(course.topics.length > 0 && {
+          syllabusSections: course.topics.map((t) => ({
+            "@type": "Syllabus",
+            name: t.title,
+            description: t.description,
+          })),
+        }),
+        hasCourseInstance: {
+          "@type": "CourseInstance",
+          // «آفلاین» یعنی ویدیوی ضبط‌شده بدون منتورینگ، نه کلاس حضوری
+          courseMode: "Online",
+          ...(hours > 0 && { courseWorkload: `PT${hours}H` }),
+          instructor: { "@id": PERSON_ID },
+        },
+        ...(!course.comingSoon && course.price > 0 && {
+          offers: {
+            "@type": "Offer",
+            category: "Paid",
+            price: course.price * 10,
+            priceCurrency: "IRR",
+            availability: "https://schema.org/InStock",
+            url,
+          },
+        }),
+      },
+      ...(course.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              inLanguage: lang,
+              mainEntity: course.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
 }
 
 const colorMap: Record<string, { bg: string; badge: string; accent: string }> = {
@@ -65,6 +154,7 @@ export default async function CourseDetailPage({ params }: Props) {
     return (
       <>
         <Navbar />
+        <JsonLd data={courseLd(course, lang)} />
         <WorkshopLanding course={course} />
         <Footer />
       </>
@@ -95,6 +185,7 @@ export default async function CourseDetailPage({ params }: Props) {
   return (
     <>
       <Navbar />
+      <JsonLd data={courseLd(course, lang)} />
       <main className="flex-1 pt-[var(--nav-h)]">
 
         {/* ── Hero ── */}
