@@ -73,6 +73,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: m.title,
     description: m.description,
     metadataBase: new URL(SITE_URL),
+    // تأیید مالکیت در Google Search Console؛ برداشته بشه، مالکیت از دست می‌ره
+    verification: { google: "h0aAndZfSmqiHD9-Dy2noHapBgFNc8oltiPCifjzSDw" },
     // نسخهٔ فارسی آدرسِ اصلیه و نسخهٔ انگلیسی با ?lang=en. گوگل کوکی
     // نداره، پس بدون این برچسب‌ها فقط فارسی رو می‌دید و نمی‌فهمید
     // انگلیسی هم وجود داره.
