@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
 import FontTester, { type TesterFont } from "@/components/tools/FontTester";
+import FontLangSwitch from "@/components/tools/FontLangSwitch";
 import { PERSIAN_FONTS, CATEGORY_LABEL } from "@/lib/tools/fonts";
 import { FONT_FAMILY } from "@/lib/tools/font-loaders";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
@@ -105,6 +106,7 @@ export default function PersianFontsPage() {
         />
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+          <FontLangSwitch active="fa" />
           <FontTester fonts={fonts} />
         </section>
 

@@ -79,10 +79,10 @@ export const TOOLS: ToolEntry[] = [
     art: "fonts-en",
     title: "تست فونت انگلیسی",
     titleEn: "English font tester",
-    body: "بهترین فونت‌های رایگان لاتین برای رابط کاربری، متن و تیتر؛ با پیشنهاد ترکیب با فونت فارسی.",
+    body: "متن انگلیسی‌ات رو با ۲۵ فونت رایگان لاتین ببین؛ برای رابط کاربری، متن و تیتر، با پیشنهاد ترکیب با فونت فارسی.",
     bodyEn: "The best free Latin fonts for UI, text and display, with Persian pairing suggestions.",
-    tag: "فونت لاتین",
-    tagEn: "Latin fonts",
+    tag: "۲۵ فونت",
+    tagEn: "25 fonts",
   },
   {
     href: "/tools/prompts",
