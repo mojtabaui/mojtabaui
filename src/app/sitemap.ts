@@ -55,6 +55,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/tools/prompts"), changeFrequency: "weekly" as const, priority: 0.9 },
     { url: url("/tools/brief-generator"), changeFrequency: "monthly" as const, priority: 0.9 },
     { url: url("/tools/color-wheel"), changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: url("/tools/persian-lorem"), changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: url("/tools/type-scale"), changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: url("/tools/contrast-checker"), changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: url("/tools/social-sizes"), changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: url("/tools/px-rem"), changeFrequency: "monthly" as const, priority: 0.8 },
     { url: url("/tools/ux-laws"), changeFrequency: "monthly" as const, priority: 0.9 },
     ...UX_LAWS.map((l) => ({
       url: url(`/tools/ux-laws/${l.slug}`),

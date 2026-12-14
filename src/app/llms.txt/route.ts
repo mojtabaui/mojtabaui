@@ -7,6 +7,7 @@ import { HARMONIES, MOODS } from "@/lib/tools/color";
 import { RESOURCE_CATEGORIES } from "@/lib/resources";
 import { ENGLISH_FONTS } from "@/lib/tools/english-fonts";
 import { UX_LAWS } from "@/lib/tools/ux-laws";
+import { FORMATS } from "@/lib/tools/pack/social-sizes";
 
 /**
  * llms.txt: خلاصهٔ سایت برای مدل‌های زبانی (llmstxt.org).
@@ -51,6 +52,11 @@ export function GET() {
     ...ENGLISH_FONTS.map((f) => `- [فونت ${f.family}](${link(`/tools/english-fonts/${f.slug}`)}): ${f.summary}`),
     `- [پرامپت برای طراح‌ها](${link("/tools/prompts")}): ${DESIGN_PROMPTS.length} پرامپت آماده برای تحقیق کاربر، متن رابط کاربری، نقد طرح، دیزاین سیستم، Claude Code و کیس‌استادی.`,
     `- [چرخهٔ رنگ](${link("/tools/color-wheel")}): ساخت پالت از یک رنگ با ${HARMONIES.length} هارمونی (${HARMONIES.map((h) => h.label).join("، ")})، طیف ده‌پله‌ای، تست کنتراست WCAG و ${MOODS.length} پالت آماده (${MOODS.map((m) => m.name).join("، ")}).`,
+    `- [لورم ایپسوم فارسی](${link("/tools/persian-lorem")}): متن ساختگی فارسی با جمله‌های تازه‌نوشته؛ پاراگراف، جمله و کلمه، متن رابط کاربری (دکمه، منو، اعلان، خطا، حالت خالی)، نام و آدرس برای فرم، و محصول و قیمت به تومان؛ با رقم فارسی یا لاتین.`,
+    `- [مقیاس تایپوگرافی](${link("/tools/type-scale")}): ساخت سایز فونت هماهنگ از اندازهٔ پایه و یک نسبت (۱٫۰۶۷ تا ۱٫۶۱۸)، با پیش‌نمایش فارسی، ارتفاع خط پیشنهادی برای متن فارسی و خروجی CSS (px و rem) و Tailwind.`,
+    `- [تست کنتراست رنگ](${link("/tools/contrast-checker")}): نسبت کنتراست WCAG 2 بین رنگ متن و پس‌زمینه، نتیجهٔ AA و AAA برای متن معمولی، متن درشت و اجزای رابط، و پیشنهاد نزدیک‌ترین رنگ متنی که قبول می‌شه.`,
+    `- [سایز شبکه‌های اجتماعی](${link("/tools/social-sizes")}): ابعاد ${FORMATS.length} قالب رایج (اینستاگرام، لینکدین، ایکس، یوتیوب، تلگرام، پینترست، آیکون اپ، فاوآیکن و Open Graph، A4 و A5 با ۳۰۰ DPI) با نسبت تصویر و ناحیهٔ امن.`,
+    `- [تبدیل px به rem](${link("/tools/px-rem")}): تبدیل پیکسل به rem و em و برعکس با اندازهٔ پایهٔ دلخواه، جدول ۸ تا ۹۶ پیکسل و توضیح اینکه کی rem، em یا px.`,
     `- [قوانین تجربه کاربری](${link("/tools/ux-laws")}): ${UX_LAWS.length} قانون و اصل روان‌شناسی UX به فارسی (قانون فیتس، هیک، جیکوب، میلر، اثر زایگارنیک، اصول گشتالت و ...) با تعریف، نمودار، مثال و بایدها و نبایدها.`,
     ...UX_LAWS.map((l) => `- [${l.nameFa} (${l.nameEn})](${link(`/tools/ux-laws/${l.slug}`)}): ${l.oneLine}`),
     "",

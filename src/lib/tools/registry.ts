@@ -132,8 +132,8 @@ export const TOOLS: ToolEntry[] = [
     titleEn: "Social media sizes",
     body: "ابعاد پست، استوری، کاور و آیکون برای اینستاگرام، لینکدین، یوتیوب، تلگرام و بقیه، یک‌جا.",
     bodyEn: "Post, story, cover and icon sizes for Instagram, LinkedIn, YouTube, Telegram and more.",
-    tag: "ابعاد و نسبت",
-    tagEn: "Sizes",
+    tag: "۳۰ قالب",
+    tagEn: "30 formats",
   },
   {
     href: "/tools/px-rem",
