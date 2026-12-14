@@ -7,6 +7,7 @@ import { HARMONIES, MOODS } from "@/lib/tools/color";
 import { RESOURCE_CATEGORIES } from "@/lib/resources";
 import { ENGLISH_FONTS } from "@/lib/tools/english-fonts";
 import { UX_LAWS } from "@/lib/tools/ux-laws";
+import { COMPONENTS } from "@/lib/ui-components";
 import { FORMATS } from "@/lib/tools/pack/social-sizes";
 
 /**
@@ -59,6 +60,11 @@ export function GET() {
     `- [تبدیل px به rem](${link("/tools/px-rem")}): تبدیل پیکسل به rem و em و برعکس با اندازهٔ پایهٔ دلخواه، جدول ۸ تا ۹۶ پیکسل و توضیح اینکه کی rem، em یا px.`,
     `- [قوانین تجربه کاربری](${link("/tools/ux-laws")}): ${UX_LAWS.length} قانون و اصل روان‌شناسی UX به فارسی (قانون فیتس، هیک، جیکوب، میلر، اثر زایگارنیک، اصول گشتالت و ...) با تعریف، نمودار، مثال و بایدها و نبایدها.`,
     ...UX_LAWS.map((l) => `- [${l.nameFa} (${l.nameEn})](${link(`/tools/ux-laws/${l.slug}`)}): ${l.oneLine}`),
+    "",
+    "## دانشنامهٔ کامپوننت‌ها",
+    "",
+    `- [دانشنامهٔ کامپوننت‌های رابط کاربری](${link("/components")}): مرجع فارسی ${COMPONENTS.length} کامپوننت UI با کاربرد، آناتومی، حالت‌ها، دسترس‌پذیری و نکته‌های راست‌به‌چپ، با ارجاع به Material 3 و Fluent 2.`,
+    ...COMPONENTS.map((c) => `- [${c.nameFa} (${c.nameEn})](${link(`/components/${c.slug}`)}): ${c.summary}`),
     "",
     "## منابع طراحی",
     "",

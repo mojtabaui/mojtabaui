@@ -5,6 +5,7 @@ import { PERSIAN_FONTS } from "@/lib/tools/fonts";
 import { RESOURCE_CATEGORIES } from "@/lib/resources";
 import { ENGLISH_FONTS } from "@/lib/tools/english-fonts";
 import { UX_LAWS } from "@/lib/tools/ux-laws";
+import { COMPONENTS } from "@/lib/ui-components";
 
 /**
  * نقشهٔ سایت: فقط صفحه‌هایی که می‌خوایم ایندکس بشن. صفحه‌های داخلی،
@@ -64,6 +65,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...UX_LAWS.map((l) => ({
       url: url(`/tools/ux-laws/${l.slug}`),
       changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
+    { url: url("/components"), changeFrequency: "monthly" as const, priority: 0.9 },
+    ...COMPONENTS.map((c) => ({
+      url: url(`/components/${c.slug}`),
+      changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     { url: url("/resources"), changeFrequency: "monthly" as const, priority: 0.8 },

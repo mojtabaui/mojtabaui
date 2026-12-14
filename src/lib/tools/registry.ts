@@ -26,8 +26,8 @@ export const TOOLS: ToolEntry[] = [
     titleEn: "UI components encyclopedia",
     body: "هر کامپوننت رابط کاربری با کاربرد، آناتومی، حالت‌ها، دسترس‌پذیری و نکته‌های راست‌به‌چپ؛ با الگوی Material و Fluent.",
     bodyEn: "Every UI component with its purpose, anatomy, states, accessibility and RTL notes, modelled on Material and Fluent.",
-    tag: "دانشنامه",
-    tagEn: "Reference",
+    tag: "۴۳ کامپوننت",
+    tagEn: "43 components",
     featured: true,
   },
   {

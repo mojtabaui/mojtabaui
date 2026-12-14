@@ -120,6 +120,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
       "component.gallery یک کامپوننت رو در ده‌ها دیزاین سیستم کنار هم نشون می‌ده.",
     ],
     items: [
+      { name: "دانشنامهٔ کامپوننت‌ها", url: "/components", pricing: "free", internal: true, desc: "مرجع فارسی خودمون: هر کامپوننت با کاربرد، آناتومی، حالت‌ها و نکته‌های راست‌به‌چپ، در کنار Material و Fluent." },
       { name: "Material Design 3", url: "https://m3.material.io", pricing: "free", desc: "دیزاین سیستم گوگل؛ کامل‌ترین مستندات برای اندروید و وب، با سیستم رنگ پویا." },
       { name: "Apple HIG", url: "https://developer.apple.com/design/human-interface-guidelines", pricing: "free", desc: "راهنمای طراحی اپل برای iOS، macOS و بقیهٔ پلتفرم‌ها؛ واجبِ طراح‌های موبایل." },
       { name: "Fluent 2", url: "https://fluent2.microsoft.design", pricing: "free", desc: "دیزاین سیستم مایکروسافت برای ویندوز، وب و اپ‌های آفیس." },

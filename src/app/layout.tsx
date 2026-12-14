@@ -60,7 +60,7 @@ const META = {
  * برای این‌ها hreflang انگلیسی نمی‌سازیم که گوگل صفحهٔ فارسی رو به
  * کاربر انگلیسی‌زبان پیشنهاد نده.
  */
-const FA_ONLY = /^\/(articles|tools|resources)(\/|$)/;
+const FA_ONLY = /^\/(articles|tools|resources|components)(\/|$)/;
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
