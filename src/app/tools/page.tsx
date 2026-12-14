@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, FileText, Sparkles, Type } from "lucide-react";
+import { ArrowLeft, FileText, LibraryBig, Palette, Sparkles, Type } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
 import { PERSIAN_FONTS } from "@/lib/tools/fonts";
 import { DESIGN_PROMPTS } from "@/lib/tools/prompts";
 import { FIELDS } from "@/lib/tools/briefs";
+import { MOODS } from "@/lib/tools/color";
+import { RESOURCE_COUNT } from "@/lib/resources";
 
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 
 export const metadata: Metadata = {
   title: "ابزارهای رایگان برای طراح‌ها | مدرسه دیزاین ملینا",
-  description: "ابزارهای رایگان برای طراح‌های فارسی‌زبان: بریف‌ساز پروژهٔ تمرینی، تست و مقایسهٔ فونت فارسی، و کتابخانهٔ پرامپت آماده برای کار طراحی.",
+  description: "ابزارهای رایگان برای طراح‌های فارسی‌زبان: بریف‌ساز پروژهٔ تمرینی، چرخهٔ رنگ و پالت‌ساز، تست فونت فارسی، کتابخانهٔ پرامپت و فهرست منابع طراحی.",
 };
 
 const TOOLS = [
@@ -22,6 +24,13 @@ const TOOLS = [
     title: "بریف‌ساز طراحی",
     body: "بریف پروژهٔ تمرینی با مشتری، مخاطب، تحویلی‌ها و محدودیت‌های واقعی؛ برای ساختن نمونه‌کار وقتی هنوز مشتری نداری.",
     meta: `${toFa(FIELDS.length)} حوزهٔ طراحی`,
+  },
+  {
+    href: "/tools/color-wheel",
+    Icon: Palette,
+    title: "چرخهٔ رنگ",
+    body: "از یک رنگ پالت کامل بساز: هارمونی رنگ، طیف ده‌پله‌ای برای رابط کاربری، تست کنتراست و پالت‌های آماده بر اساس مود.",
+    meta: `${toFa(MOODS.length)} پالت آماده`,
   },
   {
     href: "/tools/persian-fonts",
@@ -36,6 +45,13 @@ const TOOLS = [
     title: "پرامپت برای طراح‌ها",
     body: "پرامپت‌های آماده برای تحقیق کاربر، متن رابط، نقد طرح، دیزاین سیستم، Claude Code و کیس‌استادی.",
     meta: `${toFa(DESIGN_PROMPTS.length)} پرامپت`,
+  },
+  {
+    href: "/resources",
+    Icon: LibraryBig,
+    title: "منابع طراحی",
+    body: "سایت‌های معتبر فونت فارسی و انگلیسی، پک آیکون، دیزاین سیستم، تصویرسازی، رفرنس و ابزار رنگ؛ دسته‌بندی‌شده و با توضیح فارسی.",
+    meta: `${toFa(RESOURCE_COUNT)} منبع`,
   },
 ];
 

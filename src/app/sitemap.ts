@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { articles, courses } from "@/lib/mock-data";
 import { SITE_URL, jalaliToIso } from "@/lib/seo";
 import { PERSIAN_FONTS } from "@/lib/tools/fonts";
+import { RESOURCE_CATEGORIES } from "@/lib/resources";
 
 /**
  * نقشهٔ سایت: فقط صفحه‌هایی که می‌خوایم ایندکس بشن. صفحه‌های داخلی،
@@ -45,6 +46,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/tools/persian-fonts"), changeFrequency: "monthly" as const, priority: 0.9 },
     { url: url("/tools/prompts"), changeFrequency: "weekly" as const, priority: 0.9 },
     { url: url("/tools/brief-generator"), changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: url("/tools/color-wheel"), changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: url("/resources"), changeFrequency: "monthly" as const, priority: 0.8 },
+    ...RESOURCE_CATEGORIES.map((c) => ({
+      url: url(`/resources/${c.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     ...PERSIAN_FONTS.map((f) => ({
       url: url(`/tools/persian-fonts/${f.slug}`),
       changeFrequency: "yearly" as const,
