@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
-import { TrustLine } from "./shared";
 import EclipseParallax from "./EclipseParallax";
 import s from "./heroes.module.css";
 
@@ -20,16 +19,18 @@ const COPY = {
   fa: {
     badgeNew: "جدید",
     badge: "دورهٔ ROBOTYPE · ثبت‌نام باز است",
-    title: ["طراحی محصول رو اصولی یاد بگیر،", "با هوش مصنوعی بسازش."],
-    body: "دوره‌های UI، UX و طراحی با AI؛ هر هفته روی پروژهٔ واقعیِ خودت کار می‌کنی و منتور فایلت رو می‌بینه.",
+    title: ["آموزش طراحی محصول دیجیتال،", "از اولین تمرین تا گواهی پایان دوره."],
+    body: "دوره‌های UI، UX و طراحی با هوش مصنوعی. هر هفته تمرینت رو تحویل می‌دی و منتور روی فایل خودت نظر می‌ده؛ آخرش یک پروژهٔ واقعی برای پرتفولیوت داری.",
+    chips: ["بررسی هفتگی تمرین", "پروژهٔ واقعی", "کار گروهی", "گواهی پایان دوره"],
     primary: "مشاهده دوره‌ها",
     secondary: "از کجا شروع کنم؟",
   },
   en: {
     badgeNew: "New",
     badge: "ROBOTYPE course · enrolment open",
-    title: ["Learn product design properly,", "then build it with AI."],
-    body: "UI, UX and AI-native design courses. Every week you work on your own real project, and a mentor reviews your file.",
+    title: ["Digital product design, taught properly,", "from your first exercise to your certificate."],
+    body: "UI, UX and AI-native design courses. Every week you submit your work and a mentor reviews your own file; you finish with a real project for your portfolio.",
+    chips: ["Weekly reviews", "Real projects", "Team work", "Certificate"],
     primary: "Browse courses",
     secondary: "Where do I start?",
   },
@@ -131,7 +132,7 @@ export default function HeroEclipse({ lang }: { lang: Lang }) {
           </Link>
 
           <h1
-            className="font-body font-extrabold text-[clamp(1.65rem,3.1vw,2.6rem)] leading-[1.5] mt-6 fade-in-up"
+            className="font-body font-extrabold text-[clamp(1.55rem,2.9vw,2.45rem)] leading-[1.5] mt-6 fade-in-up"
             style={{ animationDelay: "80ms" }}
           >
             {c.title[0]}
@@ -163,7 +164,14 @@ export default function HeroEclipse({ lang }: { lang: Lang }) {
             </Link>
           </div>
 
-          <TrustLine lang={lang} dark className="justify-center mt-7 text-white/45 fade-in-up" />
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-7 font-body text-[13px] text-white/55 fade-in-up" style={{ animationDelay: "320ms" }}>
+            {c.chips.map((chip) => (
+              <li key={chip} className="flex items-center gap-1.5">
+                <Check size={14} className="text-[#a48cff]" aria-hidden />
+                {chip}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <Ring />

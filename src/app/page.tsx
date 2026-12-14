@@ -170,7 +170,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
         </section>
         )}
 
-        {robotypeFirst && <RobotypePromo lang={lang} offer={robotypeOffer(campaign, now, lang)} />}
+        {robotypeFirst && <RobotypePromo lang={lang} offer={robotypeOffer(campaign, now, lang)} variant="panel" />}
 
         {/* ─── Stats band ─── */}
         <section className="bg-[#1a1714] border-b border-[#2a2520]">

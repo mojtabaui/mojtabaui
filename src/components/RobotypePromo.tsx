@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
+import EclipseParallax from "@/components/heroes/EclipseParallax";
 import { MISSIONS, EPISODE_COUNT } from "@/lib/odyssey";
 import { LAUNCH_SEATS, PRICING, ROBOTYPE_STUDENTS, currentTier, type RobotypeOffer } from "@/lib/ai7-curriculum";
 import type { Lang } from "@/lib/i18n";
@@ -50,7 +51,19 @@ const COPY = {
   },
 } as const;
 
-export default function RobotypePromo({ lang, offer }: { lang: Lang; offer?: RobotypeOffer | null }) {
+/**
+ * panel: زیرِ هیروی eclipse، به‌شکلِ یک قابِ تیره که روی حلقه می‌شینه و با
+ * اسکرول از پشتِ افق بالا می‌آد. بالای سکشن شفافه تا حلقه پشتِ قاب دیده بشه.
+ */
+export default function RobotypePromo({
+  lang,
+  offer,
+  variant = "section",
+}: {
+  lang: Lang;
+  offer?: RobotypeOffer | null;
+  variant?: "section" | "panel";
+}) {
   const c = COPY[lang];
   const price = PRICING[lang];
   const tier = currentTier(lang);
@@ -66,11 +79,16 @@ export default function RobotypePromo({ lang, offer }: { lang: Lang; offer?: Rob
       .replace("{cap}", num(LAUNCH_SEATS.cap))
       .replace("{s}", num(ROBOTYPE_STUDENTS));
 
-  return (
-    <section className="relative overflow-hidden border-y border-white/10" style={{ background: "#0a0908", color: "#f4efe8" }}>
-      <div className="grain-static pointer-events-none absolute inset-0 mix-blend-overlay" style={{ opacity: 0.1 }} />
+  const panel = variant === "panel";
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+  const grid = (
+      <div
+        className={
+          panel
+            ? "relative grid grid-cols-1 items-center gap-10 px-5 py-10 sm:px-10 md:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14"
+            : "relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16"
+        }
+      >
         <FadeIn>
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5">
             <span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />
@@ -87,7 +105,7 @@ export default function RobotypePromo({ lang, offer }: { lang: Lang; offer?: Rob
 
           <dl className="mt-9 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3">
             {c.facts.map((f) => (
-              <div key={f.k} className="bg-[#0a0908] px-5 py-4">
+              <div key={f.k} className={`${panel ? "bg-[#0d0b0a]" : "bg-[#0a0908]"} px-5 py-4`}>
                 <dt className="font-body text-sm font-bold">{fill(f.k)}</dt>
                 <dd className="mt-1 font-body text-xs text-white/50">{fill(f.v)}</dd>
               </div>
@@ -159,6 +177,33 @@ export default function RobotypePromo({ lang, offer }: { lang: Lang; offer?: Rob
           </Link>
         </FadeIn>
       </div>
+  );
+
+  if (panel) {
+    return (
+      <section
+        className="relative z-10 -mt-[var(--ov)] pb-16 md:pb-24 [--ov:120px] sm:[--ov:170px] lg:[--ov:210px]"
+        style={{ background: "linear-gradient(to bottom, transparent var(--ov), #0a0908 var(--ov))", color: "#f4efe8" }}
+      >
+        <EclipseParallax className="mx-auto max-w-6xl px-3 sm:px-6">
+          <div
+            className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0d0b0a] will-change-transform shadow-[0_-1px_0_rgba(255,255,255,0.14),0_-40px_90px_-30px_rgba(124,92,252,0.45),0_40px_80px_-40px_rgba(0,0,0,0.9)]"
+            style={{ transform: "translateY(var(--rise, 0px))" }}
+          >
+            <div className="grain-static pointer-events-none absolute inset-0 mix-blend-overlay" style={{ opacity: 0.1 }} />
+            {/* نورِ حلقه روی لبهٔ بالای قاب */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-40" style={{ background: "radial-gradient(60% 100% at 50% 0%, rgba(124,92,252,0.16), transparent 70%)" }} />
+            {grid}
+          </div>
+        </EclipseParallax>
+      </section>
+    );
+  }
+
+  return (
+    <section className="relative overflow-hidden border-y border-white/10" style={{ background: "#0a0908", color: "#f4efe8" }}>
+      <div className="grain-static pointer-events-none absolute inset-0 mix-blend-overlay" style={{ opacity: 0.1 }} />
+      {grid}
     </section>
   );
 }
