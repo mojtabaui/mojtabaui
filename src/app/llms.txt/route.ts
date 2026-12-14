@@ -1,5 +1,7 @@
 import { articles, courses, freeResources, formatPrice } from "@/lib/mock-data";
 import { SITE_URL } from "@/lib/seo";
+import { PERSIAN_FONTS } from "@/lib/tools/fonts";
+import { DESIGN_PROMPTS } from "@/lib/tools/prompts";
 
 /**
  * llms.txt: خلاصهٔ سایت برای مدل‌های زبانی (llmstxt.org).
@@ -34,6 +36,12 @@ export function GET() {
     "## مقاله‌ها",
     "",
     ...articles.map((a) => `- [${a.title}](${link(`/articles/${a.slug}`)}): ${a.excerpt}`),
+    "",
+    "## ابزارهای رایگان",
+    "",
+    `- [تست فونت فارسی](${link("/tools/persian-fonts")}): مقایسهٔ ${PERSIAN_FONTS.length} فونت رایگان فارسی (مجوز OFL) با متن دلخواه، در رابط کاربری، تیتر و متن؛ با راهنمای انتخاب فونت فارسی برای UI.`,
+    ...PERSIAN_FONTS.map((f) => `- [فونت ${f.nameFa} (${f.family})](${link(`/tools/persian-fonts/${f.slug}`)}): ${f.summary}`),
+    `- [پرامپت برای طراح‌ها](${link("/tools/prompts")}): ${DESIGN_PROMPTS.length} پرامپت آماده برای تحقیق کاربر، متن رابط کاربری، نقد طرح، دیزاین سیستم، Claude Code و کیس‌استادی.`,
     "",
     "## منابع رایگان",
     "",

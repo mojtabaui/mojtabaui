@@ -31,6 +31,7 @@ export default function Footer() {
     { href: "/checklist",    label: t.footer.content.checklist  },
     { href: "/articles", label: t.footer.content.articles },
     { href: "/free",         label: t.footer.content.free       },
+    { href: "/tools",        label: t.footer.content.tools      },
     { href: "/projects",     label: t.footer.content.projects   },
     { href: "/courses",      label: t.footer.content.allCourses },
     { href: "/certificates", label: t.footer.content.verify     },

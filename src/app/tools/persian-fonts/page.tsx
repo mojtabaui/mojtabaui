@@ -1,0 +1,194 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import ToolHero from "@/components/tools/ToolHero";
+import FontTester, { type TesterFont } from "@/components/tools/FontTester";
+import { PERSIAN_FONTS, CATEGORY_LABEL } from "@/lib/tools/fonts";
+import { FONT_FAMILY } from "@/lib/tools/font-loaders";
+import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
+
+const URL = "/tools/persian-fonts";
+const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+
+export const metadata: Metadata = {
+  title: "تست فونت فارسی برای UI | مقایسهٔ فونت‌های رایگان فارسی | مدرسه دیزاین ملینا",
+  description: `متن خودت رو بنویس و با ${toFa(PERSIAN_FONTS.length)} فونت رایگان فارسی ببین: وزیرمتن، ساحل، صمیم، شبنم، استعداد و بقیه. پیش‌نمایش در رابط کاربری، تیتر و متن، با راهنمای انتخاب فونت برای اپ و سایت.`,
+  keywords: ["فونت فارسی", "فونت فارسی رایگان", "بهترین فونت فارسی برای UI", "فونت وزیرمتن", "تست فونت فارسی", "فونت فارسی برای سایت"],
+  openGraph: {
+    title: "تست فونت فارسی برای UI",
+    description: "متن خودت رو با فونت‌های رایگان فارسی مقایسه کن؛ در رابط کاربری، تیتر و متن.",
+    type: "website",
+    locale: "fa_IR",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "تست فونت فارسی" }],
+  },
+};
+
+const FAQ = [
+  {
+    q: "بهترین فونت رایگان فارسی برای رابط کاربری کدومه؟",
+    a: "اگه بخوای یک انتخاب امن داشته باشی، وزیرمتن: نُه وزن داره، متغیره، روی گوگل فونت هست و در اندازه‌های کوچک خوب خونده می‌شه. اگه فضای کمی داری (جدول، داشبورد) ساحل یا مدا، و اگه حس مدرن و هندسی می‌خوای استعداد رو تست کن.",
+  },
+  {
+    q: "استفادهٔ تجاری از این فونت‌ها رایگانه؟",
+    a: "بله. همهٔ فونت‌های این صفحه مجوز SIL Open Font License 1.1 دارن: می‌تونی رایگان در محصول تجاری، سایت، اپ و لوگو استفاده‌شون کنی. فقط نمی‌تونی خودِ فایل فونت رو جدا بفروشی.",
+  },
+  {
+    q: "ایران‌سنس و یکان بخ هم رایگانن؟",
+    a: "نه. این‌ها فونت‌های تجاری‌ان و برای استفاده در محصول باید مجوزشون رو بخری. فونت‌های این صفحه جایگزین‌های رایگان و قانونی‌ان.",
+  },
+  {
+    q: "فونت فارسی رو چطور در فیگما نصب کنم؟",
+    a: "فایل فونت (TTF یا OTF) رو از صفحهٔ رسمی‌اش دانلود و روی سیستم‌عامل نصب کن، بعد فیگما رو ببند و دوباره باز کن. اگه از نسخهٔ مرورگری فیگما استفاده می‌کنی، باید Figma Font Installer هم نصب باشه. فونت‌های گوگل فونت در فیگما بدون نصب هم در دسترس‌ان.",
+  },
+  {
+    q: "ارقام فارسی رو چطور نمایش بدم؟",
+    a: "یا در متن مستقیم ارقام فارسی (۱۲۳) بنویس، یا عددها رو در کد به ارقام فارسی تبدیل کن. بعضی فونت‌ها نسخهٔ جداگانه‌ای با ارقام فارسی دارن (معمولاً با پسوند FD) که ارقام لاتین رو هم فارسی نشون می‌ده؛ برای رابط‌هایی که عدد از سرور میاد کاربردیه.",
+  },
+];
+
+export default function PersianFontsPage() {
+  const fonts: TesterFont[] = PERSIAN_FONTS.map((f) => ({
+    slug: f.slug,
+    nameFa: f.nameFa,
+    family: f.family,
+    category: f.category,
+    weights: f.weights,
+    summary: f.summary,
+    ff: FONT_FAMILY[f.slug],
+  }));
+
+  return (
+    <>
+      <Navbar />
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              name: "تست فونت فارسی",
+              url: absoluteUrl(URL),
+              applicationCategory: "DesignApplication",
+              operatingSystem: "Web",
+              inLanguage: "fa",
+              isAccessibleForFree: true,
+              offers: { "@type": "Offer", price: 0, priceCurrency: "IRR" },
+              publisher: { "@id": ORG_ID },
+            },
+            {
+              "@type": "ItemList",
+              name: "فونت‌های رایگان فارسی",
+              itemListElement: PERSIAN_FONTS.map((f, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: `${f.nameFa} (${f.family})`,
+                url: absoluteUrl(`${URL}/${f.slug}`),
+              })),
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: FAQ.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ],
+        }}
+      />
+      <main className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1]">
+        <ToolHero
+          eyebrow="TOOLS · PERSIAN FONTS"
+          title="تست فونت فارسی برای رابط کاربری"
+          body={`متن خودت رو بنویس و ببین با ${toFa(PERSIAN_FONTS.length)} فونت رایگان فارسی چه شکلی می‌شه؛ در متن، تیتر و یک تکه رابط کاربری واقعی. همهٔ فونت‌ها حروف و ارقام فارسی رو کامل دارن و استفادهٔ تجاری‌شون رایگانه.`}
+          back={{ href: "/tools", label: "ابزارها" }}
+        />
+
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+          <FontTester fonts={fonts} />
+        </section>
+
+        {/* ── راهنما: هم برای آدم، هم برای موتورهای جستجو و هوش مصنوعی ── */}
+        <section className="bg-white border-t border-[#e8e2d9]">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20 font-body text-[#1a1714]">
+            <h2 className="font-black text-2xl md:text-3xl mb-6 leading-snug">چطور فونت فارسی مناسب رابط کاربری انتخاب کنیم؟</h2>
+            <p className="text-lg leading-loose text-[#4a4540] mb-8">
+              کوتاهش: فونتی انتخاب کن که در اندازهٔ ۱۲ تا ۱۴ پیکسل خوانا بمونه، حداقل سه وزن داشته باشه، ارقام فارسی
+              رو درست نشون بده و مجوزش با محصولت جور باشه. زیبایی در تیتر مهمه؛ در رابط کاربری، خوانایی برنده‌ست.
+            </p>
+
+            <ol className="space-y-6 mb-14">
+              {[
+                ["در اندازهٔ واقعی تست کن", "فونت رو در ۱۶ پیکسل قضاوت نکن. متن دکمه، برچسب فرم و جدول معمولاً ۱۲ تا ۱۴ پیکسل‌ان؛ همون‌جا ببین حروف دندانه‌دار (س، ش) و نقطه‌ها از هم جدا خونده می‌شن یا نه."],
+                ["وزن‌ها رو بشمار", "برای سلسله‌مراتب معمولاً سه وزن لازمه: معمولی برای متن، متوسط برای برچسب و ضخیم برای تیتر. فونتی که فقط یک یا دو وزن داره، دستت رو می‌بنده."],
+                ["عدد و قیمت رو جدی بگیر", "در محصول فارسی عدد همه‌جاست: قیمت، تاریخ، شماره موبایل. ارقام فارسی، جداکنندهٔ هزارگان (٬) و علامت درصد رو در پیش‌نمایش «عدد و قیمت» بالا چک کن."],
+                ["متن ترکیبی رو ببین", "اسم محصول، برند و اصطلاح‌های فنی معمولاً انگلیسی‌ان. فونتی که بخش لاتینش با فارسی هم‌وزن و هم‌ارتفاعه، متن ترکیبی رو یکدست نگه می‌داره."],
+                ["مجوز و میزبانی", "فونت‌های این صفحه همه OFL هستن و رایگان. اگه فونت روی گوگل فونت هست راحت‌تر به پروژه اضافه می‌شه؛ بقیه رو باید از گیت‌هاب بگیری و روی سایت خودت میزبانی کنی."],
+                ["حجم فایل", "فونت متغیر (Variable) همهٔ وزن‌ها رو در یک فایل داره و وقتی سه وزن یا بیشتر لازم داری، معمولاً سبک‌تر از چند فایل جداست."],
+              ].map(([title, body], i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="font-display font-bold text-[#7c5cfc] text-sm mt-1.5 w-6 shrink-0">{toFa(i + 1)}</span>
+                  <div>
+                    <h3 className="font-bold text-lg mb-1.5">{title}</h3>
+                    <p className="text-[#4a4540] leading-loose">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <h2 className="font-black text-2xl mb-6">فونت‌ها بر اساس کاربرد</h2>
+            <div className="space-y-6 mb-14">
+              {(["ui", "text", "display"] as const).map((cat) => (
+                <div key={cat}>
+                  <h3 className="font-bold text-lg mb-2">{CATEGORY_LABEL[cat]}</h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {PERSIAN_FONTS.filter((f) => f.category === cat).map((f) => (
+                      <li key={f.slug}>
+                        <Link
+                          href={`${URL}/${f.slug}`}
+                          className="inline-block rounded-full border border-[#e8e2d9] px-3.5 py-1.5 text-sm hover:border-[#1a1714] transition-colors"
+                        >
+                          فونت {f.nameFa}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <h2 className="font-black text-2xl mb-6">سؤال‌های رایج</h2>
+            <div className="divide-y divide-[#e8e2d9] border-y border-[#e8e2d9] mb-14">
+              {FAQ.map((f) => (
+                <details key={f.q} className="group py-5">
+                  <summary className="cursor-pointer list-none font-bold text-lg flex justify-between gap-4">
+                    {f.q}
+                    <span className="text-[#a09990] group-open:rotate-45 transition-transform" aria-hidden>
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-[#4a4540] leading-loose">{f.a}</p>
+                </details>
+              ))}
+            </div>
+
+            <div className="rounded-3xl bg-[#1a1714] text-white p-8">
+              <p className="font-bold text-xl mb-2">تایپوگرافی فقط انتخاب فونت نیست</p>
+              <p className="text-white/60 leading-loose mb-5">
+                اندازه‌بندی، فاصلهٔ خطوط و سلسله‌مراتب متن در رابط کاربری، فصل جداگانه‌ای از دورهٔ طراحی رابط کاربریه، با
+                پروژهٔ واقعی و منتورینگ.
+              </p>
+              <Link
+                href="/courses/ui-infinity"
+                className="inline-flex rounded-xl bg-white text-[#1a1714] font-bold px-5 py-3 hover:bg-[#f0ebe3] transition-colors"
+              >
+                دورهٔ طراحی رابط کاربری
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

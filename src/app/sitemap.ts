@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { articles, courses } from "@/lib/mock-data";
 import { SITE_URL, jalaliToIso } from "@/lib/seo";
+import { PERSIAN_FONTS } from "@/lib/tools/fonts";
 
 /**
  * نقشهٔ سایت: فقط صفحه‌هایی که می‌خوایم ایندکس بشن. صفحه‌های داخلی،
  * فرم‌ها و نسخه‌های آزمایشی (که noindex دارن) عمداً اینجا نیستن.
  *
  * صفحه‌های دوزبانه نسخهٔ انگلیسی‌شون رو با ?lang=en معرفی می‌کنن؛
- * مقاله‌ها فقط فارسی‌ان.
+ * مقاله‌ها و ابزارها فقط فارسی‌ان.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${SITE_URL}${path}`;
@@ -38,6 +39,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.9,
       alternates: bilingual(`/courses/${c.slug}`),
+    })),
+    // ابزارها فقط فارسی‌ان
+    { url: url("/tools"), changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: url("/tools/persian-fonts"), changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: url("/tools/prompts"), changeFrequency: "weekly" as const, priority: 0.9 },
+    ...PERSIAN_FONTS.map((f) => ({
+      url: url(`/tools/persian-fonts/${f.slug}`),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
     })),
     ...articles.map((a) => {
       const published = jalaliToIso(a.date);

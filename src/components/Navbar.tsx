@@ -20,6 +20,7 @@ export default function Navbar() {
     { href: "/courses", label: t.nav.courses },
     { href: "/projects", label: t.nav.projects },
     { href: "/free", label: t.nav.free },
+    { href: "/tools", label: t.nav.tools },
     { href: "/checklist", label: t.nav.checklist },
     // مقاله‌ها فارسی‌ان ولی صفحه‌شون همین رو توی نسخهٔ انگلیسی صریح می‌گه،
     // پس لینکش دیگه لازم نیست پنهان بمونه
