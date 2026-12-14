@@ -35,6 +35,7 @@ export default function Footer() {
     { href: "/resources",    label: t.footer.content.resources  },
     { href: "/projects",     label: t.footer.content.projects   },
     { href: "/courses",      label: t.footer.content.allCourses },
+    { href: "/graduates",    label: t.footer.content.graduates  },
     { href: "/certificates", label: t.footer.content.verify     },
   ];
 

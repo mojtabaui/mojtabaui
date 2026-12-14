@@ -17,6 +17,8 @@ import PersonalNote from "@/components/PersonalNote";
 import TestimonialsGrid from "@/components/TestimonialsGrid";
 import RobotypePromo from "@/components/RobotypePromo";
 import HeroHands from "@/components/HeroHands";
+import GraduatesSection from "@/components/graduates/GraduatesSection";
+import ToolsSection from "@/components/tools/ToolsSection";
 import { infinityCourses, videoCourses, formatPrice, articles, featuredProjects } from "@/lib/mock-data";
 import { getLang } from "@/lib/i18n/server";
 import { HOME } from "@/lib/i18n/dict/home";
@@ -582,6 +584,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
           </div>
         </section>
 
+        {/* ─── فارغ‌التحصیل‌ها: آخرین مدرک‌های صادرشده ─── */}
+        <GraduatesSection lang={lang} />
+
         {/* ─── Articles ───
             مقاله‌ها فقط فارسی‌ان. توی نسخهٔ انگلیسی کل سکشن برداشته می‌شه، چون
             تیترِ انگلیسی روی فهرستی از مقاله‌های فارسی، بدقولیه نه ترجمه. */}
@@ -895,6 +900,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             </FadeIn>
           </div>
         </section>
+
+        {/* ─── ابزارهای رایگان ─── */}
+        <ToolsSection lang={lang} />
 
       </main>
       <Footer />
