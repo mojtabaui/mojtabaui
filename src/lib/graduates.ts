@@ -1,6 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { isDistinction } from "@/lib/certificate-levels";
 
 import { GRAD_TRACKS, type GradTrack, type Graduate } from "@/lib/graduates-shared";
 
@@ -17,7 +18,7 @@ export const getGraduates = unstable_cache(
       const rows = await prisma.certificate.findMany({
         where: { track: { in: GRAD_TRACKS } },
         orderBy: [{ createdAt: "desc" }, { code: "desc" }],
-        select: { code: true, studentName: true, track: true, year: true, createdAt: true },
+        select: { code: true, studentName: true, track: true, year: true, startDate: true, endDate: true, createdAt: true },
       });
       return rows.map((r) => ({
         code: r.code,
@@ -25,6 +26,9 @@ export const getGraduates = unstable_cache(
         track: r.track as GradTrack,
         year: r.year?.trim() || null,
         issued: r.createdAt.toISOString(),
+        startDate: r.startDate,
+        endDate: r.endDate,
+        distinction: isDistinction(r.code),
       }));
     } catch (err) {
       // دیتابیس در دسترس نیست: صفحه نباید بخوابه، بخش فقط خالی می‌مونه
@@ -32,6 +36,6 @@ export const getGraduates = unstable_cache(
       return [];
     }
   },
-  ["graduates-v1"],
+  ["graduates-v2"],
   { tags: ["graduates"], revalidate: 3600 },
 );

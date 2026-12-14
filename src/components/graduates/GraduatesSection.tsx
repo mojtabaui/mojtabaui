@@ -28,7 +28,7 @@ export default async function GraduatesSection({ lang }: { lang: Lang }) {
   const t = COPY[fa ? "fa" : "en"];
   const num = (n: number) => (fa ? toFaDigits(n) : String(n));
   const Forward = fa ? ArrowLeft : ArrowRight;
-  const latest = all.slice(0, 8);
+  const latest = all.slice(0, 6);
 
   return (
     <section className="py-24 relative overflow-hidden" style={{ backgroundColor: "#F3EEE6" }}>
@@ -52,9 +52,9 @@ export default async function GraduatesSection({ lang }: { lang: Lang }) {
           </div>
         </FadeIn>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {latest.map((g, i) => (
-            <FadeIn key={g.code} delay={(i % 4) * 0.06}>
+            <FadeIn key={g.code} delay={(i % 3) * 0.06}>
               <GraduateCard g={g} lang={fa ? "fa" : "en"} />
             </FadeIn>
           ))}

@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import GraduateCard from "@/components/graduates/GraduateCard";
 import { GRAD_TRACKS, TRACK_INFO, toFaDigits, type GradTrack, type Graduate } from "@/lib/graduates-shared";
 
-const PAGE = 24;
+const PAGE = 18;
 
 /** یکسان‌سازی برای جست‌وجو: ی و ک عربی، نیم‌فاصله و فاصله‌ها */
 const norm = (s: string) =>
@@ -74,7 +74,7 @@ export default function GraduatesBrowser({ all }: { all: Graduate[] }) {
       {list.length === 0 ? (
         <p className="font-body text-[#6b6560] py-16 text-center">مدرکی با این مشخصات پیدا نشد.</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {list.slice(0, shown).map((g) => (
             <GraduateCard key={g.code} g={g} />
           ))}

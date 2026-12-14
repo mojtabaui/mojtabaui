@@ -125,17 +125,21 @@ function enDate(d: Date) {
 export default function CertificateDocument({
   cert,
   qrDataUrl,
+  thumb = false,
 }: {
   cert: CertificateData;
   qrDataUrl?: string;
+  /** نسخهٔ کوچیک داخل کارت: بدون id و بدون h1، چون چندتاش روی یک صفحه می‌آد */
+  thumb?: boolean;
 }) {
   // بوت‌کمپ سند تیره‌ی خودش رو داره، با چهار دوره و پروژه‌های هر ترم
-  if (cert.track === "QC") return <QuadcampCertificate cert={cert} qrDataUrl={qrDataUrl} />;
+  if (cert.track === "QC") return <QuadcampCertificate cert={cert} qrDataUrl={qrDataUrl} thumb={thumb} />;
   // منتورها سند جدا و کاملاً متفاوت از دانشجوها دارن
   if (cert.track === "MENTOR") return <MentorCertificate cert={cert} qrDataUrl={qrDataUrl} />;
   // روبوتایپ هم سند تیره‌ی خودش رو داره، با هفت فصل دوره
-  if (cert.track === "RT") return <RobotypeCertificate cert={cert} qrDataUrl={qrDataUrl} />;
+  if (cert.track === "RT") return <RobotypeCertificate cert={cert} qrDataUrl={qrDataUrl} thumb={thumb} />;
 
+  const Title = thumb ? "div" : "h1";
   const { discipline, hours, deliverable, skills } = contentForTrack(cert.track);
   const distinction = Boolean(cert.distinction);
   const accent = distinction ? ACCENT.distinction : ACCENT.standard;
@@ -147,7 +151,7 @@ export default function CertificateDocument({
 
   return (
     <div
-      id="certificate"
+      id={thumb ? undefined : "certificate"}
       dir="ltr"
       className="certificate-sheet relative bg-[#FAF6F1] overflow-hidden flex"
       style={{ aspectRatio: "1.414 / 1" }}
@@ -212,11 +216,11 @@ export default function CertificateDocument({
           {distinction ? "Certificate · With Distinction" : "Certificate"}
         </div>
 
-        <h1 className="font-display font-bold text-[clamp(24px,4.3cqw,58px)] text-[#1a1714] leading-[1.08] tracking-tight">
+        <Title className="font-display font-bold text-[clamp(24px,4.3cqw,58px)] text-[#1a1714] leading-[1.08] tracking-tight">
           Certificate of
           <br />
           Completion
-        </h1>
+        </Title>
 
         <p className="font-display text-[clamp(9px,1.25cqw,17px)] text-[#6b6560] mt-[2.6cqw] leading-relaxed">
           This certificate in <span className="font-bold text-[#1a1714]">{discipline}</span> is

@@ -150,16 +150,18 @@ function Label({ children, style }: { children: React.ReactNode; style?: CSSProp
 export default function RobotypeCertificate({
   cert,
   qrDataUrl,
+  thumb = false,
 }: {
   cert: CertificateData;
   qrDataUrl?: string;
+  thumb?: boolean;
 }) {
   const start = cert.startDate.trim();
   const end = cert.endDate.trim();
 
   return (
     <div
-      id="certificate"
+      id={thumb ? undefined : "certificate"}
       dir="ltr"
       className="certificate-sheet relative overflow-hidden flex flex-col"
       style={{ aspectRatio: "1.414 / 1", background: BG, color: INK, fontFamily: SANS }}

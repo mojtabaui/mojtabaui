@@ -168,9 +168,11 @@ function Label({ children, style }: { children: React.ReactNode; style?: CSSProp
 export default function QuadcampCertificate({
   cert,
   qrDataUrl,
+  thumb = false,
 }: {
   cert: CertificateData;
   qrDataUrl?: string;
+  thumb?: boolean;
 }) {
   const startDate = cert.startDate.trim();
   const endDate = cert.endDate.trim();
@@ -182,7 +184,7 @@ export default function QuadcampCertificate({
 
   return (
     <div
-      id="certificate"
+      id={thumb ? undefined : "certificate"}
       dir="ltr"
       className="certificate-sheet relative overflow-hidden flex flex-col"
       style={{ aspectRatio: "1.414 / 1", background: BG, color: INK, fontFamily: SANS }}

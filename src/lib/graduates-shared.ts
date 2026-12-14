@@ -10,6 +10,9 @@ export type Graduate = {
   year: string | null;
   /** ISO؛ زمان صدور مدرک */
   issued: string;
+  startDate: string;
+  endDate: string;
+  distinction: boolean;
 };
 
 export const GRAD_TRACKS: GradTrack[] = ["UI", "UX", "QC", "RT"];
