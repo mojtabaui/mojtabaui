@@ -36,7 +36,9 @@ const SHOW_COURSE_PROMO = false;
 export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   const lang = await getLang();
   // هیروهای آزمایشی تا تأیید نهایی فقط با ?hero=<کلید> دیده می‌شن (فهرستشون در /hero-lab)
-  const Hero = HEROES[(await searchParams).hero ?? ""]?.Component;
+  const heroEntry = HEROES[(await searchParams).hero ?? ""];
+  const Hero = heroEntry?.Component;
+  const robotypeFirst = !!heroEntry?.robotypeNext;
   const t = HOME[lang];
   const rtl = lang === "fa";
   // پیکانِ «جلو» توی خط انگلیسی سمت راسته و توی فارسی سمت چپ
@@ -168,6 +170,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
         </section>
         )}
 
+        {robotypeFirst && <RobotypePromo lang={lang} offer={robotypeOffer(campaign, now, lang)} />}
+
         {/* ─── Stats band ─── */}
         <section className="bg-[#1a1714] border-b border-[#2a2520]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -187,7 +191,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
         {/* ─── دورهٔ ROBOTYPE ───
             سومین چیزی که دیده می‌شود: بعد از هیرو و عددها، قبل از اینکه
             صفحه وارد توضیحِ مدرسه شود. */}
-        <RobotypePromo lang={lang} offer={robotypeOffer(campaign, now, lang)} />
+        {!robotypeFirst && <RobotypePromo lang={lang} offer={robotypeOffer(campaign, now, lang)} />}
 
         {/* ─── Why Us ─── */}
         <section style={{ backgroundColor: "#E4DAD5" }} className="py-24 border-b border-[#d4c8c2]">
