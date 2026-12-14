@@ -16,6 +16,7 @@ import Model3D from "@/components/Model3D";
 import PersonalNote from "@/components/PersonalNote";
 import TestimonialsGrid from "@/components/TestimonialsGrid";
 import RobotypePromo from "@/components/RobotypePromo";
+import HeroHands from "@/components/HeroHands";
 import { infinityCourses, videoCourses, formatPrice, articles, featuredProjects } from "@/lib/mock-data";
 import { getLang } from "@/lib/i18n/server";
 import { HOME } from "@/lib/i18n/dict/home";
@@ -30,8 +31,10 @@ import { applyCampaignPrices } from "@/lib/campaign";
  *  می‌کنیم خاموشه؛ برای برگردوندنش کافیه true بشه. */
 const SHOW_COURSE_PROMO = false;
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   const lang = await getLang();
+  // هیروی جدید تا تأیید نهایی فقط با ?hero=hands دیده می‌شه
+  const heroHands = (await searchParams).hero === "hands";
   const t = HOME[lang];
   const rtl = lang === "fa";
   // پیکانِ «جلو» توی خط انگلیسی سمت راسته و توی فارسی سمت چپ
@@ -56,6 +59,9 @@ export default async function Home() {
             از بالا فاصله بگیره. قبلاً این فاصله فقط روی موبایل بود و روی
             نمایشگرِ کوتاه، بلوکِ ته‌چینِ دسکتاپ از بالا می‌زد بیرون و
             نوتِ «+۶٬۵۰۰ نفر» می‌رفت زیر منو. */}
+        {heroHands ? (
+          <HeroHands lang={lang} />
+        ) : (
         <section
           className="dot-bg overflow-hidden relative flex flex-col pt-[var(--nav-h)]"
           style={{ backgroundColor: "#FAF6F1", minHeight: "clamp(560px, 86vh, 860px)" }}
@@ -158,6 +164,7 @@ export default async function Home() {
 
           </div>
         </section>
+        )}
 
         {/* ─── Stats band ─── */}
         <section className="bg-[#1a1714] border-b border-[#2a2520]">

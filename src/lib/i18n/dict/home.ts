@@ -18,6 +18,15 @@ export const HOME = {
       portraitAlt: "مجتبا یزدان‌پناه",
     },
 
+    // هیروی «دو دست» (?hero=hands)؛ کلمهٔ accent رنگی می‌شه
+    heroHands: {
+      titleTop: "طراحی را اصولی یاد بگیر،",
+      titleBottom: "با هوش مصنوعی",
+      accent: "بساز",
+      stop: ".",
+      toolsLabel: "ابزارهایی که در دوره‌ها باهاشون کار می‌کنی",
+    },
+
     stats: [
       { value: "۶٬۵۰۰+", label: "دانشجو" },
       { value: "۴۰۰+", label: "پروژه گروهی" },
@@ -192,6 +201,14 @@ export const HOME = {
       proof: "6,500+ designers trained",
       avatars: ["M", "A", "S", "F", "N"],
       portraitAlt: "Mojtaba Yazdanpanah",
+    },
+
+    heroHands: {
+      titleTop: "Learn design properly.",
+      titleBottom: "Build it with",
+      accent: "AI",
+      stop: ".",
+      toolsLabel: "Tools you work with in the courses",
     },
 
     stats: [
