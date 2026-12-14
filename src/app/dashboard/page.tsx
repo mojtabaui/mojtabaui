@@ -9,6 +9,7 @@ import LogoutButton from "@/components/LogoutButton";
 import { getLang } from "@/lib/i18n/server";
 import { PAGES } from "@/lib/i18n/dict/pages";
 import type { Lang } from "@/lib/i18n";
+import { displayIdentity } from "@/lib/auth/identity";
 
 const courseColors: Record<string, { color: string; accent: string }> = {
   "ui-infinity": { color: "#FFF0EE", accent: "#dc2626" },
@@ -93,7 +94,7 @@ export default async function DashboardPage({ searchParams }: Props) {
                   </div>
                   <div>
                     <div className="font-body font-semibold text-[#1a1714] text-sm">{user.name}</div>
-                    <div className="font-body text-[#a09990] text-xs">{user.email}</div>
+                    <div className="font-body text-[#a09990] text-xs" dir="ltr">{displayIdentity(user)}</div>
                   </div>
                 </div>
                 <nav className="space-y-1">
@@ -139,6 +140,31 @@ export default async function DashboardPage({ searchParams }: Props) {
                     <div className="font-body font-bold text-2xl text-[#1a1714] mb-1">{s.value}</div>
                     <div className="font-body text-[#a09990] text-xs">{s.label}</div>
                   </div>
+                ))}
+              </div>
+
+              {/* چیزهایی که با حساب رایگان باز می‌شن */}
+              <div className="grid sm:grid-cols-3 gap-3">
+                {(lang === "fa"
+                  ? [
+                      { href: "/learn", title: "آموزش متنی", body: "مبانی UX، UI، پرامپت‌نویسی و برند شخصی" },
+                      { href: "/free", title: "فایل‌های رایگان", body: "دانلود جزوه‌ها و مجموعه‌های پرامپت" },
+                      { href: "/tools", title: "ابزارها", body: "ابزارهای رایگان طراحی و رنگ" },
+                    ]
+                  : [
+                      { href: "/learn", title: "Text lessons", body: "UX, UI, prompting and personal brand basics" },
+                      { href: "/free", title: "Free files", body: "Download handbooks and prompt packs" },
+                      { href: "/tools", title: "Tools", body: "Free design and colour tools" },
+                    ]
+                ).map((x) => (
+                  <Link
+                    key={x.href}
+                    href={x.href}
+                    className="bg-white border border-[#e8e2d9] rounded-2xl p-4 hover:border-[#7c5cfc]/40 transition-colors"
+                  >
+                    <div className="font-body font-semibold text-sm text-[#1a1714] mb-1">{x.title}</div>
+                    <div className="font-body text-xs text-[#8a837b] leading-relaxed">{x.body}</div>
+                  </Link>
                 ))}
               </div>
 

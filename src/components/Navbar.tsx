@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowLeft, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowLeft, ArrowRight, UserRound } from "lucide-react";
+import { useSession } from "next-auth/react";
 import BrandMark from "@/components/BrandMark";
 import LangSwitch from "@/components/LangSwitch";
 import { useLang, useCampaign } from "@/components/Providers";
@@ -35,6 +36,7 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/courses", label: t.nav.courses },
+    { href: "/learn", label: lang === "fa" ? "آموزش" : "Learn" },
     { href: "/projects", label: t.nav.projects },
     { href: "/free", label: t.nav.free },
     { href: "/tools", label: t.nav.tools },
@@ -93,10 +95,12 @@ export default function Navbar() {
             <Forward size={15} />
           </Link>
 
+          <AccountLink dark={dark} />
           <LangSwitch tone={dark ? "dark" : "light"} />
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+          <AccountLink dark={dark} />
           <LangSwitch tone={dark ? "dark" : "light"} />
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -140,5 +144,30 @@ export default function Navbar() {
         </div>
       )}
     </header>
+  );
+}
+
+/** ورود / حساب کاربری. وقتی کاربر وارد شده، حرف اول اسمش رو نشون می‌ده. */
+function AccountLink({ dark }: { dark: boolean }) {
+  const { data, status } = useSession();
+  const lang = useLang();
+  const name = data?.user?.name?.trim();
+  const loggedIn = status === "authenticated";
+  const label = loggedIn
+    ? lang === "fa" ? "حساب کاربری" : "My account"
+    : lang === "fa" ? "ورود / ثبت‌نام" : "Sign in";
+  return (
+    <Link
+      href={loggedIn ? "/dashboard" : "/auth/login"}
+      aria-label={label}
+      title={label}
+      className={`w-9 h-9 rounded-xl border flex items-center justify-center text-[13px] font-body font-bold transition-colors ${
+        dark
+          ? "border-white/15 text-white/80 hover:text-white hover:border-white/35"
+          : "border-[#e8e2d9] text-[#6b6560] hover:text-[#1a1714] hover:border-[#1a1714]/25"
+      }`}
+    >
+      {loggedIn && name ? name[0] : <UserRound size={16} />}
+    </Link>
   );
 }

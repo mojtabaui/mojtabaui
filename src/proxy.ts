@@ -22,6 +22,9 @@ import {
 /** مسیرهایی که بدون ورود باز نمی‌شن */
 const GUARDED = /^\/(dashboard|admin)(\/|$)/;
 
+/** فایل‌های دانلودی؛ فقط بعد از ورود دانلود می‌شن */
+const DOWNLOAD = /\.(pdf|zip|rar|fig)$/i;
+
 const requireAuth = withAuth(
   function guard(req) {
     if (
@@ -35,6 +38,7 @@ const requireAuth = withAuth(
     callbacks: {
       authorized: ({ token }) => !!token,
     },
+    pages: { signIn: "/auth/login" },
   }
 );
 
@@ -63,7 +67,7 @@ function passThrough(req: NextRequest) {
 }
 
 export default async function proxy(req: NextRequest, event: NextFetchEvent) {
-  if (GUARDED.test(req.nextUrl.pathname)) {
+  if (GUARDED.test(req.nextUrl.pathname) || DOWNLOAD.test(req.nextUrl.pathname)) {
     const res = await requireAuth(
       req as Parameters<typeof requireAuth>[0],
       event
@@ -78,7 +82,8 @@ export default async function proxy(req: NextRequest, event: NextFetchEvent) {
 
 export const config = {
   matcher: [
-    // همه‌چیز جز دارایی‌های ثابت و APIها — زبان فقط به کار رندر صفحه میاد
-    "/((?!_next/static|_next/image|api/|favicon.ico|.*\\.(?:png|jpe?g|gif|svg|webp|ico|glb|mp4|pdf|ttf|woff2?)$).*)",
+    // همه‌چیز جز دارایی‌های ثابت و APIها — زبان فقط به کار رندر صفحه میاد.
+    // pdf و zip عمداً از این فهرست بیرونن تا نگهبانِ دانلود روشون اجرا بشه.
+    "/((?!_next/static|_next/image|api/|favicon.ico|.*\\.(?:png|jpe?g|gif|svg|webp|ico|glb|mp4|ttf|woff2?)$).*)",
   ],
 };

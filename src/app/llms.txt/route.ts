@@ -1,9 +1,9 @@
 import { articles, courses, freeResources, formatPrice } from "@/lib/mock-data";
 import { SITE_URL } from "@/lib/seo";
 import { PERSIAN_FONTS } from "@/lib/tools/fonts";
-import { DESIGN_PROMPTS } from "@/lib/tools/prompts";
+import { DESIGN_PROMPTS, PROMPT_CATEGORIES } from "@/lib/tools/prompts";
 import { FIELDS } from "@/lib/tools/briefs";
-import { HARMONIES, MOODS } from "@/lib/tools/color";
+import { HARMONIES, MOODS, PALETTE_GROUPS } from "@/lib/tools/color";
 import { RESOURCE_CATEGORIES } from "@/lib/resources";
 import { ENGLISH_FONTS } from "@/lib/tools/english-fonts";
 import { UX_LAWS } from "@/lib/tools/ux-laws";
@@ -51,8 +51,8 @@ export function GET() {
     ...PERSIAN_FONTS.map((f) => `- [فونت ${f.nameFa} (${f.family})](${link(`/tools/persian-fonts/${f.slug}`)}): ${f.summary}`),
     `- [تست فونت انگلیسی](${link("/tools/english-fonts")}): مقایسهٔ ${ENGLISH_FONTS.length} فونت رایگان انگلیسی (Google Fonts، مجوز OFL) برای رابط کاربری، متن، تیتر و کد؛ با پیشنهاد ترکیب هر فونت با یک فونت فارسی.`,
     ...ENGLISH_FONTS.map((f) => `- [فونت ${f.family}](${link(`/tools/english-fonts/${f.slug}`)}): ${f.summary}`),
-    `- [پرامپت برای طراح‌ها](${link("/tools/prompts")}): ${DESIGN_PROMPTS.length} پرامپت آماده برای تحقیق کاربر، متن رابط کاربری، نقد طرح، دیزاین سیستم، Claude Code و کیس‌استادی.`,
-    `- [چرخهٔ رنگ](${link("/tools/color-wheel")}): ساخت پالت از یک رنگ با ${HARMONIES.length} هارمونی (${HARMONIES.map((h) => h.label).join("، ")})، طیف ده‌پله‌ای، تست کنتراست WCAG و ${MOODS.length} پالت آماده (${MOODS.map((m) => m.name).join("، ")}).`,
+    `- [پرامپت برای طراح‌ها](${link("/tools/prompts")}): ${DESIGN_PROMPTS.length} پرامپت آماده با جای خالی قابل پر کردن، در ${PROMPT_CATEGORIES.length} دسته (${PROMPT_CATEGORIES.map((c) => c.label).join("، ")}).`,
+    `- [چرخهٔ رنگ](${link("/tools/color-wheel")}): ساخت پالت از یک رنگ با ${HARMONIES.length} هارمونی (${HARMONIES.map((h) => h.label).join("، ")})، طیف ده‌پله‌ای، تست کنتراست WCAG و ${MOODS.length} پالت آماده با نقش رنگ‌ها و کنتراست، در ${PALETTE_GROUPS.length} گروه (${PALETTE_GROUPS.map((g) => g.label).join("، ")}).`,
     `- [لورم ایپسوم فارسی](${link("/tools/persian-lorem")}): متن ساختگی فارسی با جمله‌های تازه‌نوشته؛ پاراگراف، جمله و کلمه، متن رابط کاربری (دکمه، منو، اعلان، خطا، حالت خالی)، نام و آدرس برای فرم، و محصول و قیمت به تومان؛ با رقم فارسی یا لاتین.`,
     `- [مقیاس تایپوگرافی](${link("/tools/type-scale")}): ساخت سایز فونت هماهنگ از اندازهٔ پایه و یک نسبت (۱٫۰۶۷ تا ۱٫۶۱۸)، با پیش‌نمایش فارسی، ارتفاع خط پیشنهادی برای متن فارسی و خروجی CSS (px و rem) و Tailwind.`,
     `- [تست کنتراست رنگ](${link("/tools/contrast-checker")}): نسبت کنتراست WCAG 2 بین رنگ متن و پس‌زمینه، نتیجهٔ AA و AAA برای متن معمولی، متن درشت و اجزای رابط، و پیشنهاد نزدیک‌ترین رنگ متنی که قبول می‌شه.`,

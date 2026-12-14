@@ -5,6 +5,8 @@ import CopyButton from "@/components/tools/CopyButton";
 import {
   HARMONIES,
   MOODS,
+  PALETTE_GROUPS,
+  ROLE_LABELS,
   contrast,
   harmony,
   hexToHsl,
@@ -14,6 +16,8 @@ import {
   textOn,
   type HarmonyId,
   type Hsl,
+  type Mood,
+  type PaletteGroup,
 } from "@/lib/tools/color";
 
 const SIZE = 300;
@@ -259,41 +263,137 @@ export default function ColorWheel({ initial }: { initial: { color: Hsl; hex: st
         </div>
       </div>
 
-      {/* ── مودها ── */}
-      <div className="mt-20">
-        <h2 className="font-body font-black text-2xl md:text-3xl text-[#1a1714] mb-3">پالت‌های آماده بر اساس مود</h2>
-        <p className="font-body text-[#4a4540] leading-loose mb-8 max-w-2xl">
-          {toFa(MOODS.length)} پالت برای حال‌وهواهای پرطرفدار. روی هر رنگ بزن تا کپی بشه، یا پالت رو در چرخه باز کن و از رنگ
-          اصلی‌اش هارمونی و طیف بساز.
+      {/* ── پالت‌های آماده ── */}
+      <PaletteCollection
+        onOpen={(hex) => {
+          const c = hexToHsl(hex);
+          if (c) setBase(c, hex);
+          top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      />
+    </div>
+  );
+}
+
+const ROLE_KEYS = ["bg", "text", "primary", "secondary", "accent"] as const;
+const CSS_NAMES = { bg: "bg", text: "text", primary: "primary", secondary: "secondary", accent: "accent" } as const;
+
+/** کنتراست با برچسب سطح WCAG؛ ۴٫۵ برای متن معمولی، ۷ برای AAA */
+function Grade({ label, value }: { label: string; value: number }) {
+  const level = value >= 7 ? "AAA" : value >= 4.5 ? "AA" : value >= 3 ? "متن درشت" : "رد";
+  const ok = value >= 4.5;
+  return (
+    <div className="flex justify-between gap-2">
+      <span className="text-[#4a4540]">{label}</span>
+      <span className={ok ? "text-[#1d6b45] font-bold" : "text-[#9a3412] font-bold"}>
+        {toFa(value.toFixed(1))} <span className="font-display text-[11px]">{level}</span>
+      </span>
+    </div>
+  );
+}
+
+function PaletteCard({ m, onOpen }: { m: Mood; onOpen: (hex: string) => void }) {
+  const { roles } = m;
+  const bg = m.colors[roles.bg];
+  const text = m.colors[roles.text];
+  const primary = m.colors[roles.primary];
+  // متن دکمه: هر کدوم از دو رنگ پس‌زمینه یا متنِ خود پالت که روی رنگ اصلی خواناتره
+  const label = contrast(primary, bg) >= contrast(primary, text) ? bg : text;
+  const roleOf = (i: number) => ROLE_KEYS.map((k, ri) => (roles[k] === i ? ROLE_LABELS[ri] : null)).filter(Boolean).join(" · ");
+  const css = `:root {\n${ROLE_KEYS.map((k) => `  --color-${CSS_NAMES[k]}: ${m.colors[roles[k]]};`).join("\n")}\n  --color-on-primary: ${label};\n}`;
+  const lowEdge = contrast(primary, bg) < 3;
+
+  return (
+    <article id={m.id} className="rounded-3xl bg-white border border-[#e8e2d9] p-4 flex flex-col scroll-mt-28">
+      <div className="flex rounded-2xl ring-1 ring-black/5">
+        {m.colors.map((c, i) => (
+          <Swatch key={i} hex={c} />
+        ))}
+      </div>
+      <div className="flex mt-1.5 mb-4" aria-hidden>
+        {m.colors.map((_, i) => (
+          <span key={i} className="flex-1 min-w-0 truncate font-body text-[10px] text-[#a09990] text-center">
+            {roleOf(i)}
+          </span>
+        ))}
+      </div>
+
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 className="font-body font-black text-lg text-[#1a1714]">{m.name}</h3>
+        <p className="font-display text-xs text-[#a09990]" dir="ltr">
+          {m.en}
         </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {MOODS.map((m) => (
-            <article key={m.id} id={m.id} className="rounded-3xl bg-white border border-[#e8e2d9] p-4 flex flex-col">
-              <div className="flex mb-4 rounded-2xl ring-1 ring-black/5">
-                {m.colors.map((c) => (
-                  <Swatch key={c} hex={c} />
-                ))}
-              </div>
-              <h3 className="font-body font-black text-lg text-[#1a1714]">{m.name}</h3>
-              <p className="font-display text-xs text-[#a09990] mb-2">{m.en}</p>
-              <p className="font-body text-sm text-[#4a4540] leading-loose flex-1 mb-4">{m.desc}</p>
-              <div className="flex gap-2 flex-wrap">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const c = hexToHsl(m.colors[m.accent]);
-                    if (c) setBase(c, m.colors[m.accent]);
-                    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }}
-                  className="rounded-lg bg-[#1a1714] text-white px-3 py-1.5 text-sm font-body hover:bg-[#3a342e] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc]"
-                >
-                  باز کن در چرخه
-                </button>
-                <CopyButton text={m.colors.join(", ")} label="کپی پالت" />
-              </div>
-            </article>
-          ))}
+      </div>
+      <p className="font-body text-sm text-[#4a4540] leading-loose mt-1 mb-4">{m.desc}</p>
+
+      {/* پیش‌نمایش نقش‌ها روی یک کارت کوچک */}
+      <div className="rounded-2xl p-4 mb-3 border border-black/5" style={{ background: bg, color: text }}>
+        <p className="font-body font-black text-base leading-snug">تیتر نمونه با رنگ متن</p>
+        <p className="font-body text-xs mt-1 mb-3 opacity-80">متن توضیح روی پس‌زمینهٔ پالت</p>
+        <div className="flex items-center gap-2">
+          <span className="rounded-lg px-3 py-1.5 font-body text-xs font-bold" style={{ background: primary, color: label }}>
+            دکمهٔ اصلی
+          </span>
+          <span className="w-3 h-3 rounded-full" style={{ background: m.colors[roles.secondary] }} />
+          <span className="w-3 h-3 rounded-full" style={{ background: m.colors[roles.accent] }} />
         </div>
+      </div>
+
+      <div className="font-body text-sm space-y-1 mb-4 flex-1">
+        <Grade label="متن روی پس‌زمینه" value={contrast(text, bg)} />
+        <Grade label="متن دکمه روی رنگ اصلی" value={contrast(primary, label)} />
+        {lowEdge && <p className="text-xs text-[#6b6560] leading-relaxed pt-1">رنگ اصلی روی پس‌زمینه کم‌رنگه؛ برای دکمه مرز تیره‌تر بذار.</p>}
+      </div>
+
+      <div className="flex gap-2 flex-wrap">
+        <button
+          type="button"
+          onClick={() => onOpen(primary)}
+          className="rounded-lg bg-[#1a1714] text-white px-3 py-1.5 text-sm font-body hover:bg-[#3a342e] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc]"
+        >
+          باز کن در چرخه
+        </button>
+        <CopyButton text={m.colors.join(", ")} label="کپی کدها" />
+        <CopyButton text={css} label="کپی CSS" />
+      </div>
+    </article>
+  );
+}
+
+function PaletteCollection({ onOpen }: { onOpen: (hex: string) => void }) {
+  const [group, setGroup] = useState<PaletteGroup | "all">("all");
+  const shown = group === "all" ? MOODS : MOODS.filter((m) => m.group === group);
+  const activeGroup = PALETTE_GROUPS.find((g) => g.id === group);
+  const chip = (active: boolean) =>
+    `shrink-0 px-3.5 py-2 rounded-full text-sm font-body transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc] ${
+      active ? "bg-[#1a1714] text-white" : "bg-white text-[#4a4540] border border-[#e8e2d9] hover:border-[#1a1714]"
+    }`;
+
+  return (
+    <div className="mt-20" id="palettes">
+      <h2 className="font-body font-black text-2xl md:text-3xl text-[#1a1714] mb-3">پالت‌های آماده</h2>
+      <p className="font-body text-[#4a4540] leading-loose mb-6 max-w-2xl">
+        {toFa(MOODS.length)} پالت در {toFa(PALETTE_GROUPS.length)} گروه، هر کدوم با نقش رنگ‌ها (پس‌زمینه، متن، اصلی، ثانویه و
+        تأکیدی) و کنتراستی که همین‌جا حساب می‌شه. روی هر رنگ بزن تا کپی بشه، CSS نقش‌ها رو بردار، یا پالت رو در چرخه باز کن و از رنگ
+        اصلی‌اش هارمونی و طیف بساز.
+      </p>
+      <div className="flex gap-2 overflow-x-auto sm:flex-wrap pb-1 mb-3" role="group" aria-label="گروه پالت">
+        <button type="button" onClick={() => setGroup("all")} aria-pressed={group === "all"} className={chip(group === "all")}>
+          همه <span className="opacity-60">{toFa(MOODS.length)}</span>
+        </button>
+        {PALETTE_GROUPS.map((g) => (
+          <button key={g.id} type="button" onClick={() => setGroup(g.id)} aria-pressed={group === g.id} className={chip(group === g.id)}>
+            {g.label} <span className="opacity-60">{toFa(MOODS.filter((m) => m.group === g.id).length)}</span>
+          </button>
+        ))}
+      </div>
+      <p className="font-body text-sm text-[#6b6560] mb-6" aria-live="polite">
+        {toFa(shown.length)} پالت{activeGroup && <span> · {activeGroup.desc}</span>}
+      </p>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {shown.map((m) => (
+          <PaletteCard key={m.id} m={m} onOpen={onOpen} />
+        ))}
       </div>
     </div>
   );

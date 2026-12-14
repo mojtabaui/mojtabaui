@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
 import ColorWheel from "@/components/tools/ColorWheel";
-import { HARMONIES, MOODS, hexToHsl, isHarmony } from "@/lib/tools/color";
+import { HARMONIES, MOODS, PALETTE_GROUPS, hexToHsl, isHarmony } from "@/lib/tools/color";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
 
 const URL = "/tools/color-wheel";
@@ -13,8 +13,8 @@ const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸�
 export const metadata: Metadata = {
   title: "چرخهٔ رنگ آنلاین | ساخت پالت رنگ، هارمونی و تست کنتراست | مدرسه دیزاین ملینا",
   description:
-    "چرخهٔ رنگ فارسی برای طراح‌ها: هارمونی مکمل، مشابه، سه‌گانه و تک‌رنگ، طیف ده‌پله‌ای برای رابط کاربری، تست کنتراست WCAG و پالت‌های آماده برای مودهای پرطرفدار.",
-  keywords: ["چرخه رنگ", "ساخت پالت رنگ", "پالت رنگ آماده", "رنگ مکمل", "هارمونی رنگ", "تست کنتراست رنگ", "پالت رنگ پاستلی"],
+    `چرخهٔ رنگ فارسی برای طراح‌ها: هارمونی مکمل، مشابه، سه‌گانه و تک‌رنگ، طیف ده‌پله‌ای برای رابط کاربری، تست کنتراست WCAG و ${toFa(MOODS.length)} پالت آماده با نقش رنگ‌ها؛ از فین‌تک و سلامت تا کاشی فیروزه‌ای، زعفران و انار.`,
+  keywords: ["چرخه رنگ", "ساخت پالت رنگ", "پالت رنگ آماده", "رنگ مکمل", "هارمونی رنگ", "تست کنتراست رنگ", "پالت رنگ پاستلی", "پالت رنگ ایرانی", "پالت رنگ تیره", "پالت رنگ سایت"],
   openGraph: {
     title: "چرخهٔ رنگ و پالت‌ساز",
     description: "از یک رنگ، پالت کامل بساز؛ با هارمونی، طیف رنگ و تست کنتراست.",
@@ -36,6 +36,10 @@ const FAQ = [
   {
     q: "برای رابط کاربری چند رنگ لازمه؟",
     a: "معمولاً یک رنگ اصلی، یک طیف خنثی (خاکستری‌ها) و چند رنگ معنایی برای خطا، موفقیت و هشدار کافیه. قاعدهٔ ۶۰-۳۰-۱۰ هم شروع خوبیه: ۶۰ درصد رنگ خنثی، ۳۰ درصد رنگ دوم و ۱۰ درصد رنگ تأکیدی.",
+  },
+  {
+    q: "نقش رنگ‌ها در پالت‌های آماده یعنی چی؟",
+    a: "هر پالت این صفحه می‌گه کدوم رنگ پس‌زمینه است، کدوم متن، کدوم رنگ اصلی (دکمه‌ها و لینک‌ها)، و کدوم‌ها ثانویه و تأکیدی‌ان. کنتراست متن روی پس‌زمینه و متن روی دکمه از روی همین نقش‌ها حساب می‌شه و با «کپی CSS» همه رو با اسم نقش برمی‌داری.",
   },
   {
     q: "کنتراست رنگ چقدر باید باشه؟",
@@ -84,7 +88,7 @@ export default async function ColorWheelPage({ searchParams }: { searchParams: P
         <ToolHero
           eyebrow="TOOLS · COLOR WHEEL"
           title="چرخهٔ رنگ و پالت‌ساز"
-          body={`یک رنگ انتخاب کن و پالت کاملش رو بگیر: ${toFa(HARMONIES.length)} هارمونی رنگ، طیف ده‌پله‌ای برای رابط کاربری، تست کنتراست و ${toFa(MOODS.length)} پالت آماده برای مودهای پرطرفدار.`}
+          body={`یک رنگ انتخاب کن و پالت کاملش رو بگیر: ${toFa(HARMONIES.length)} هارمونی رنگ، طیف ده‌پله‌ای برای رابط کاربری، تست کنتراست و ${toFa(MOODS.length)} پالت آماده در ${toFa(PALETTE_GROUPS.length)} گروه، با نقش هر رنگ و کنتراست حساب‌شده.`}
           back={{ href: "/tools", label: "ابزارها" }}
         />
 

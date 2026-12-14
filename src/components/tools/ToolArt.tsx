@@ -17,7 +17,12 @@ export type ToolArtKey =
   | "contrast"
   | "social-sizes"
   | "px-rem"
-  | "components";
+  | "components"
+  | "persian-text"
+  | "color-converter"
+  | "image-palette"
+  | "gradient"
+  | "box-shadow";
 
 const INK = "#1a1714";
 const PURPLE = "#7c5cfc";
@@ -284,6 +289,121 @@ const ART: Record<ToolArtKey, ReactNode> = {
       <rect x="82" y="149" width="60" height="6" rx="3" fill={LINE} />
       <rect x="244" y="34" width="36" height="128" rx="10" fill={SOFT} stroke={PURPLE} strokeWidth={2} strokeDasharray="5 4" />
       <Cursor x={250} y={110} color={PURPLE} />
+    </>
+  ),
+  "persian-text": (
+    <>
+      <rect x="54" y="30" width="212" height="112" rx="14" fill={PAPER} {...s} />
+      <text x="150" y="104" textAnchor="end" fontSize="54" fontWeight="900" fill={INK} fontFamily="inherit">
+        روم
+      </text>
+      <rect x="156" y="62" width="5" height="52" rx="2.5" fill={PURPLE} />
+      <text x="167" y="104" textAnchor="start" fontSize="54" fontWeight="900" fill={INK} fontFamily="inherit">
+        می
+      </text>
+      <rect x="54" y="154" width="98" height="30" rx="15" fill={INK} />
+      <text x="103" y="174" textAnchor="middle" fontSize="13" fontWeight="800" fill={PAPER} fontFamily="ui-monospace, monospace">
+        123 → ۱۲۳
+      </text>
+      <rect x="164" y="154" width="102" height="30" rx="15" fill={SOFT} stroke={PURPLE} strokeWidth={2} />
+      <text x="215" y="175" textAnchor="middle" fontSize="15" fontWeight="800" fill={PURPLE} fontFamily="inherit" direction="rtl" unicodeBidi="embed">
+        ي ← ی
+      </text>
+      <Spark x={262} y={28} r={9} />
+    </>
+  ),
+  "color-converter": (
+    <>
+      <circle cx="92" cy="100" r="52" fill={PURPLE} {...s} />
+      <circle cx="92" cy="100" r="20" fill={PAPER} opacity={0.25} />
+      {[
+        { y: 42, t: "#7C5CFC", dark: true },
+        { y: 86, t: "rgb(124 92 252)", dark: false },
+        { y: 130, t: "oklch(60% .23 287)", dark: false },
+      ].map(({ y, t, dark }) => (
+        <g key={t}>
+          <rect x="162" y={y} width="126" height="30" rx="8" fill={dark ? INK : PAPER} {...s} />
+          <text x="225" y={y + 19.5} textAnchor="middle" fontSize="10.5" fontWeight="700" fill={dark ? PAPER : INK} fontFamily="ui-monospace, monospace">
+            {t}
+          </text>
+        </g>
+      ))}
+      <path d="M146 100 h12 M152 94 l6 6 l-6 6" {...s} fill="none" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={40 + i * 22} y="168" width="20" height="14" rx="4" fill={`hsl(252 ${90 - i * 6}% ${86 - i * 12}%)`} stroke={INK} strokeWidth={1.5} />
+      ))}
+    </>
+  ),
+  "image-palette": (
+    <>
+      <rect x="44" y="26" width="160" height="112" rx="12" fill="#F2B134" {...s} />
+      <circle cx="160" cy="58" r="14" fill={PAPER} />
+      <path d="M45 120 L95 70 L130 104 L152 86 L203 128 L203 126 Q203 137 192 137 L56 137 Q45 137 45 126 Z" fill="#2CA6A4" />
+      <path d="M45 132 L95 96 L140 137 L56 137 Q45 137 45 128 Z" fill={INK} opacity={0.85} />
+      <rect x="44" y="26" width="160" height="112" rx="12" fill="none" {...s} />
+      {["#F2B134", "#2CA6A4", "#1A1714", PAPER, PURPLE].map((c, i) => (
+        <rect key={c} x={44 + i * 33} y="152" width="28" height="28" rx="7" fill={c} {...s} />
+      ))}
+      <rect x="226" y="40" width="58" height="96" rx="12" fill={PAPER} {...s} />
+      {["#F2B134", "#2CA6A4", INK].map((c, i) => (
+        <g key={c}>
+          <rect x="236" y={52 + i * 26} width="14" height="14" rx="4" fill={c} />
+          <rect x="256" y={57 + i * 26} width="18" height="5" rx="2.5" fill={LINE} />
+        </g>
+      ))}
+      <Cursor x={118} y={82} color={PURPLE} />
+    </>
+  ),
+  gradient: (
+    <>
+      <defs>
+        <linearGradient id="ta-gradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={PURPLE} />
+          <stop offset="1" stopColor="#F2B134" />
+        </linearGradient>
+        <linearGradient id="ta-gradient-bar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor={PURPLE} />
+          <stop offset="1" stopColor="#F2B134" />
+        </linearGradient>
+      </defs>
+      <rect x="50" y="24" width="220" height="112" rx="16" fill="url(#ta-gradient)" {...s} />
+      <circle cx="232" cy="62" r="20" fill="none" stroke={PAPER} strokeWidth={2} opacity={0.9} />
+      <path d="M232 62 L246 48" stroke={PAPER} strokeWidth={2.5} strokeLinecap="round" />
+      <circle cx="232" cy="62" r="3" fill={PAPER} />
+      <text x="232" y="98" textAnchor="middle" fontSize="11" fontWeight="800" fill={PAPER} fontFamily="ui-monospace, monospace">
+        135°
+      </text>
+      <rect x="50" y="156" width="220" height="12" rx="6" fill="url(#ta-gradient-bar)" {...s} />
+      {[
+        { x: 50, c: PURPLE },
+        { x: 270, c: "#F2B134" },
+      ].map(({ x, c }) => (
+        <circle key={x} cx={x} cy="162" r="10" fill={c} stroke={INK} strokeWidth={2} />
+      ))}
+      <circle cx="160" cy="162" r="7" fill={PAPER} stroke={INK} strokeWidth={2} strokeDasharray="3 3" />
+    </>
+  ),
+  "box-shadow": (
+    <>
+      <defs>
+        <filter id="ta-shadow" x="-40%" y="-40%" width="180%" height="200%">
+          <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor={INK} floodOpacity="0.28" />
+        </filter>
+      </defs>
+      <rect x="86" y="40" width="148" height="104" rx="16" fill={PAPER} filter="url(#ta-shadow)" />
+      <rect x="86" y="40" width="148" height="104" rx="16" fill="none" {...s} />
+      <rect x="104" y="108" width="80" height="7" rx="3.5" fill={LINE} />
+      <rect x="104" y="122" width="52" height="7" rx="3.5" fill={LINE} />
+      <rect x="104" y="58" width="34" height="34" rx="9" fill={SOFT} stroke={PURPLE} strokeWidth={2} />
+      <path d="M86 160 h148" stroke={PURPLE} strokeWidth={1.5} strokeDasharray="4 4" />
+      <path d="M252 46 v94" stroke={INK} strokeWidth={1.5} />
+      <path d="M248 46 h8 M248 140 h8" stroke={INK} strokeWidth={1.5} />
+      <text x="262" y="97" fontSize="11" fontWeight="800" fill={PURPLE} fontFamily="ui-monospace, monospace">
+        y
+      </text>
+      <text x="160" y="182" textAnchor="middle" fontSize="11" fontWeight="700" fill={INK} fontFamily="ui-monospace, monospace">
+        0 14px 24px
+      </text>
     </>
   ),
 };

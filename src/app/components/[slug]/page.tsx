@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Eye, ExternalLink, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ComponentArt from "@/components/ui-encyclopedia/ComponentArt";
@@ -54,9 +54,12 @@ const SECTIONS = [
   { id: "writing", label: "متن و نگارش" },
   { id: "rtl", label: "نکته‌های راست‌به‌چپ" },
   { id: "mistakes", label: "اشتباه‌های رایج" },
+  { id: "ideas", label: "ایده‌ها" },
   { id: "systems", label: "در Material و Fluent" },
   { id: "related", label: "کامپوننت‌های مرتبط" },
 ] as const;
+
+type SectionItem = (typeof SECTIONS)[number];
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc]";
 
@@ -115,10 +118,10 @@ function SystemCard({ system, label, color }: { system: SystemRef; label: string
   );
 }
 
-function Toc() {
+function Toc({ sections }: { sections: readonly SectionItem[] }) {
   return (
     <ol className="space-y-0.5">
-      {SECTIONS.map((s, i) => (
+      {sections.map((s, i) => (
         <li key={s.id}>
           <a
             href={`#${s.id}`}
@@ -143,6 +146,8 @@ export default async function ComponentPage({ params }: Props) {
   const next = COMPONENTS[idx + 1];
   const related = c.related.map(getComponent).filter((x): x is UIComponent => !!x);
   const specimen = SPECIMENS[c.slug];
+  const ideas = c.ideas ?? [];
+  const sections = SECTIONS.filter((s) => s.id !== "ideas" || ideas.length > 0);
   const url = absoluteUrl(`/components/${c.slug}`);
   const seen = new Set([normalizeQuery(c.nameFa), normalizeQuery(c.nameEn)]);
   const aliases = c.aliases.filter((a) => {
@@ -259,14 +264,14 @@ export default async function ComponentPage({ params }: Props) {
                 <ChevronLeft size={18} className="text-[#a09990] -rotate-90 group-open:rotate-90 transition-transform" aria-hidden />
               </summary>
               <nav aria-label="در این صفحه" className="px-2 pb-3">
-                <Toc />
+                <Toc sections={sections} />
               </nav>
             </details>
             <nav aria-label="در این صفحه" className="hidden lg:block sticky top-[calc(var(--nav-h)+24px)]">
               <p className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#a09990] px-3 mb-3" dir="ltr">
                 On this page
               </p>
-              <Toc />
+              <Toc sections={sections} />
             </nav>
           </aside>
 
@@ -436,6 +441,49 @@ export default async function ComponentPage({ params }: Props) {
                 ))}
               </ol>
             </Section>
+
+            {ideas.length > 0 && (
+              <Section id="ideas" title="ایده‌ها">
+                <p className="text-[#4a4540] leading-loose mb-5">
+                  چند ایدهٔ عملی برای اینکه {c.nameFa} رو توی یک محصول فارسی بهتر طراحی کنی؛ از ریزتعامل‌ها تا جزئیات
+                  مخصوص رابط راست‌به‌چپ.
+                </p>
+                <ol className="grid sm:grid-cols-2 gap-3">
+                  {ideas.map((idea, i) => (
+                    <li key={idea.title} className="flex flex-col rounded-3xl border border-[#e8e2d9] bg-white p-5 sm:p-6">
+                      <div className="flex items-start gap-3 mb-3">
+                        <span
+                          className="w-8 h-8 rounded-xl bg-[#efeaff] text-[#5b3fd9] font-display font-black text-sm inline-flex items-center justify-center shrink-0"
+                          aria-hidden
+                        >
+                          {toFa(i + 1)}
+                        </span>
+                        <h3 className="font-bold text-[#1a1714] leading-relaxed pt-1">
+                          <span className="sr-only">{toFa(i + 1)}. </span>
+                          {idea.title}
+                        </h3>
+                      </div>
+                      <p className="text-[15px] text-[#4a4540] leading-loose">{idea.text}</p>
+                      {idea.copy && (
+                        <p className="mt-4 self-start max-w-full rounded-xl border border-dashed border-[#d9cffd] bg-[#f7f4ff] px-3 py-2 text-sm text-[#1a1714] leading-relaxed">
+                          <span className="sr-only">نمونهٔ متن: </span>
+                          <bdi dir="auto">«{idea.copy}»</bdi>
+                        </p>
+                      )}
+                      {idea.seen && (
+                        <p className="mt-auto pt-4 flex items-start gap-1.5 text-xs text-[#a09990] leading-relaxed">
+                          <Eye size={14} className="shrink-0 mt-0.5" aria-hidden />
+                          <span>
+                            <span className="sr-only">کجا دیده می‌شه: </span>
+                            {idea.seen}
+                          </span>
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </Section>
+            )}
 
             <Section id="systems" title="در Material 3 و Fluent 2">
               <p className="text-[#4a4540] leading-loose mb-5">

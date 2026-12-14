@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Play, ArrowLeft, ArrowRight, Mic, FileText, Send, Download, BookOpen } from "lucide-react";
+import { Play, ArrowLeft, ArrowRight, Mic, FileText, Send, Download, BookOpen, Lock } from "lucide-react";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FadeIn from "@/components/FadeIn";
@@ -19,6 +21,8 @@ export async function generateMetadata() {
 
 export default async function FreePage() {
   const lang = await getLang();
+  // فایل‌ها فقط بعد از ورود دانلود می‌شن (نگهبانش توی proxy.ts هست)
+  const loggedIn = !!(await getServerSession(authOptions))?.user;
   const t = PAGES[lang].free;
   const resources = localizeFreeResources(freeResources, lang);
   const Forward = lang === "fa" ? ArrowLeft : ArrowRight;
@@ -78,7 +82,7 @@ export default async function FreePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {courses.map((item, i) => (
               <FadeIn key={item.id} delay={i * 0.08} className="h-full">
-                <ResourceCard item={item} lang={lang} />
+                <ResourceCard item={item} lang={lang} loggedIn={loggedIn} />
               </FadeIn>
             ))}
           </div>
@@ -97,7 +101,7 @@ export default async function FreePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {voices.map((item, i) => (
                 <FadeIn key={item.id} delay={i * 0.08} className="h-full">
-                  <ResourceCard item={item} lang={lang} />
+                  <ResourceCard item={item} lang={lang} loggedIn={loggedIn} />
                 </FadeIn>
               ))}
             </div>
@@ -116,7 +120,7 @@ export default async function FreePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {files.map((item, i) => (
               <FadeIn key={item.id} delay={i * 0.08} className="h-full">
-                <ResourceCard item={item} lang={lang} />
+                <ResourceCard item={item} lang={lang} loggedIn={loggedIn} />
               </FadeIn>
             ))}
           </div>
@@ -148,7 +152,7 @@ export default async function FreePage() {
   );
 }
 
-function ResourceCard({ item, lang }: { item: FreeResource; lang: Lang }) {
+function ResourceCard({ item, lang, loggedIn }: { item: FreeResource; lang: Lang; loggedIn: boolean }) {
   const t = PAGES[lang].free;
   const isVoice = item.type === "voice";
   const isCourse = item.type === "course";
@@ -229,14 +233,21 @@ function ResourceCard({ item, lang }: { item: FreeResource; lang: Lang }) {
       {/* فایل‌هایی که واقعاً روی سایت هستن مستقیم دانلود می‌شن؛ بقیه از طریق
           پشتیبانی تلگرام تحویل داده می‌شن و متن دکمه همون رو می‌گه */}
       <a
-        href={item.url}
-        {...(isDirect
+        href={isDirect && !loggedIn ? `/auth/register?callbackUrl=${encodeURIComponent(item.url ?? "/free")}` : item.url}
+        {...(isDirect && !loggedIn
+          ? {}
+          : isDirect
           ? { download: "" }
           : { target: "_blank", rel: "noopener noreferrer" })}
         className="inline-flex items-center justify-center gap-2 text-white font-body font-semibold text-xs px-4 py-2.5 rounded-xl transition-all w-full hover:opacity-90"
         style={{ backgroundColor: item.accent }}
       >
-        {isDirect ? (
+        {isDirect && !loggedIn ? (
+          <>
+            <Lock size={12} />
+            {lang === "fa" ? "ثبت‌نام رایگان و دانلود" : "Sign up free to download"}
+          </>
+        ) : isDirect ? (
           <>
             <Download size={12} />
             {t.download}

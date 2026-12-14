@@ -6,6 +6,8 @@ import { RESOURCE_CATEGORIES } from "@/lib/resources";
 import { ENGLISH_FONTS } from "@/lib/tools/english-fonts";
 import { UX_LAWS } from "@/lib/tools/ux-laws";
 import { COMPONENTS } from "@/lib/ui-components";
+import { LEARN_TRACKS, flatLessons } from "@/lib/learn";
+import { TOOLS } from "@/lib/tools/registry";
 
 /**
  * نقشهٔ سایت: فقط صفحه‌هایی که می‌خوایم ایندکس بشن. صفحه‌های داخلی،
@@ -30,6 +32,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/projects", priority: 0.6, freq: "monthly" },
     { path: "/certificates", priority: 0.4, freq: "monthly" },
   ];
+
+  /** مسیرهایی که پایین دستی اومدن، تا تکراری نشن */
+  const s_known = new Set([
+    "/tools/persian-fonts", "/tools/english-fonts", "/tools/prompts", "/tools/brief-generator",
+    "/tools/color-wheel", "/tools/persian-lorem", "/tools/type-scale", "/tools/contrast-checker",
+    "/tools/social-sizes", "/tools/px-rem", "/tools/ux-laws",
+  ]);
 
   return [
     ...pages.map((p) => ({
@@ -67,6 +76,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),
+    // ابزارهای تازه‌ای که فقط توی رجیستری ثبت شدن و بالا دستی نیومدن
+    ...TOOLS.filter((t) => t.href.startsWith("/tools/") && !s_known.has(t.href)).map((t) => ({
+      url: url(t.href),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    { url: url("/learn"), changeFrequency: "weekly" as const, priority: 0.9 },
+    ...LEARN_TRACKS.filter((t) => t.chapters.length).flatMap((t) => [
+      { url: url(`/learn/${t.slug}`), changeFrequency: "monthly" as const, priority: 0.8 },
+      ...flatLessons(t).map(({ lesson }) => ({
+        url: url(`/learn/${t.slug}/${lesson.slug}`),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
+    ]),
     { url: url("/components"), changeFrequency: "monthly" as const, priority: 0.9 },
     ...COMPONENTS.map((c) => ({
       url: url(`/components/${c.slug}`),

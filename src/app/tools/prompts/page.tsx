@@ -4,19 +4,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
 import PromptLibrary from "@/components/tools/PromptLibrary";
-import { DESIGN_PROMPTS, PROMPT_CATEGORIES } from "@/lib/tools/prompts";
+import { DESIGN_PROMPTS, PROMPT_CATEGORIES, PROMPT_MODELS } from "@/lib/tools/prompts";
 import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl } from "@/lib/seo";
 
 const URL = "/tools/prompts";
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 
 export const metadata: Metadata = {
-  title: "پرامپت برای طراح‌ها | پرامپت‌های آمادهٔ ChatGPT و Claude برای UI/UX | مدرسه دیزاین ملینا",
-  description: `${toFa(DESIGN_PROMPTS.length)} پرامپت آماده و قابل کپی برای طراح محصول: مصاحبهٔ کاربر، پیام خطا، نقد طرح، دیزاین سیستم، ساختن صفحه با Claude Code و نوشتن کیس‌استادی.`,
-  keywords: ["پرامپت برای طراح", "پرامپت UI UX", "پرامپت ChatGPT برای طراحی", "پرامپت نویسی برای طراح", "Claude Code برای طراح"],
+  title: "پرامپت برای طراح‌ها | پرامپت آمادهٔ ChatGPT، Claude، Midjourney و v0 برای UI/UX | مدرسه دیزاین ملینا",
+  description: `${toFa(DESIGN_PROMPTS.length)} پرامپت آماده و قابل کپی برای طراح محصول: تحقیق کاربر، پرسونا و فلو، متن رابط، نقد طرح، دسترس‌پذیری، ساختن رابط با v0 و Lovable، ماکاپ و تصویر با Midjourney و Nano Banana، برند، دیزاین سیستم و کیس‌استادی.`,
+  keywords: ["پرامپت برای طراح", "پرامپت UI UX", "پرامپت ChatGPT برای طراحی", "پرامپت نویسی برای طراح", "Claude Code برای طراح", "پرامپت میدجرنی", "پرامپت ساخت تصویر", "پرامپت پرسونا", "پرامپت UX writing"],
   openGraph: {
     title: "پرامپت‌های آماده برای طراح‌ها",
-    description: "از تحقیق کاربر تا کیس‌استادی؛ کپی کن، جاهای خالی رو پر کن، استفاده کن.",
+    description: "از تحقیق کاربر تا ماکاپ و کیس‌استادی؛ جاهای خالی رو همون‌جا پر کن و کپی کن.",
     type: "website",
     locale: "fa_IR",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "پرامپت برای طراح‌ها" }],
@@ -55,12 +55,12 @@ export default function PromptsPage() {
         <ToolHero
           eyebrow="TOOLS · PROMPTS FOR DESIGNERS"
           title="پرامپت‌های آماده برای طراح‌ها"
-          body={`${toFa(DESIGN_PROMPTS.length)} پرامپت برای کار روزمرهٔ طراح محصول؛ از مصاحبهٔ کاربر تا تحویل به کد و نوشتن کیس‌استادی. کپی کن، جاهای رنگی رو با اطلاعات خودت پر کن، و در ChatGPT یا Claude استفاده کن.`}
+          body={`${toFa(DESIGN_PROMPTS.length)} پرامپت در ${toFa(PROMPT_CATEGORIES.length)} دسته برای کار روزمرهٔ طراح محصول؛ از مصاحبهٔ کاربر و پرسونا تا ماکاپ، دیزاین سیستم و کیس‌استادی. جاهای رنگی رو همون‌جا پر کن، نسخهٔ پرشده رو کپی کن و در ابزار پیشنهادی استفاده کن.`}
           back={{ href: "/tools", label: "ابزارها" }}
         />
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
-          <PromptLibrary prompts={DESIGN_PROMPTS} categories={PROMPT_CATEGORIES} />
+          <PromptLibrary prompts={DESIGN_PROMPTS} categories={PROMPT_CATEGORIES} models={PROMPT_MODELS} />
         </section>
 
         <section className="bg-white border-t border-[#e8e2d9]">
@@ -72,9 +72,13 @@ export default function PromptsPage() {
             </p>
             <ul className="space-y-5 mb-14">
               {[
-                ["همهٔ جاهای خالی رو پر کن", "قسمت‌های رنگی [کروشه‌دار] جای اطلاعات خودته. خالی گذاشتنشون یعنی مدل حدس می‌زنه، و حدسش کلی‌ترین جواب ممکنه."],
+                ["همهٔ جاهای خالی رو پر کن", "قسمت‌های رنگی [کروشه‌دار] جای اطلاعات خودته؛ زیر هر پرامپت می‌تونی همون‌جا پرشون کنی و نسخهٔ پرشده رو کپی کنی. خالی گذاشتنشون یعنی مدل حدس می‌زنه، و حدسش کلی‌ترین جواب ممکنه."],
                 ["تصویر بفرست", "برای نقد طرح، مقایسه با پیاده‌سازی و بررسی دسترس‌پذیری، اسکرین‌شات خیلی دقیق‌تر از توصیفه. ChatGPT و Claude هر دو تصویر می‌خونن."],
                 ["جواب اول، پیش‌نویسه", "بعد از جواب اول بگو چی خوب بود و چی نه. دو سه دور گفت‌وگو تقریباً همیشه از یک پرامپت طولانی‌تر بهتر جواب می‌ده."],
+                ["نقش، بستر، کار، قالب خروجی", "پرامپت‌های این صفحه همین چهار تکه رو دارن: مدل کیه، دربارهٔ چه محصول و مخاطبی حرف می‌زنیم، دقیقاً چی می‌خوایم، و جواب به چه شکلی باشه (جدول، CSV، Mermaid). هر کدوم رو حذف کنی، جواب کلی‌تر می‌شه."],
+                ["به مدل اجازهٔ «نمی‌دونم» بده", "خیلی از پرامپت‌ها جمله‌ای مثل «اگه داده نداری، عدد نساز» یا «اول سؤال بپرس» دارن. مدل‌ها برای پر کردن جای خالی حدس می‌زنن؛ این جمله‌ها جلوی جواب‌های ساختگی رو می‌گیرن."],
+                ["پرامپت تصویر: توصیف کن، تعریف نکن", "به‌جای «زیبا و حرفه‌ای» بگو سوژه چیه، کجاست، نور از کدوم طرفه، کادر چطوره و چی نباید باشه. متن فارسی رو از مدل تصویر نخواه؛ بعداً در فیگما روی تصویر بذار."],
+                ["ابزارهای ساخت رابط: کوچیک و قدم‌به‌قدم", "در v0، Lovable و Figma Make هر پرامپت یک هدف داشته باشه: یک صفحه یا یک بخش. بعد از هر قدم نتیجه رو ببین و بگو چی بمونه و چی عوض بشه."],
                 ["اطلاعات حساس نفرست", "اسم، شماره و اطلاعات شخصی کاربرها رو از یادداشت مصاحبه‌ها حذف کن. اطلاعات محرمانهٔ شرکت هم همین‌طور."],
               ].map(([t, b]) => (
                 <li key={t}>

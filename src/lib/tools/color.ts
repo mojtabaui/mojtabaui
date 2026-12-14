@@ -120,35 +120,6 @@ export function scale(base: Hsl): { step: number; hex: string }[] {
   });
 }
 
-// ── پالت‌های آماده بر اساس مود ──
-
-export type Mood = {
-  id: string;
-  name: string;
-  en: string;
-  desc: string;
-  colors: string[];
-  /** رنگی که در چرخه به‌عنوان رنگ پایه باز می‌شه */
-  accent: number;
-};
-
-export const MOODS: Mood[] = [
-  { id: "pastel", name: "پاستلی", en: "Pastel", desc: "نرم و دوستانه؛ برای اپ‌های سلامت روان، کودک و برندهای ملایم.", colors: ["#FFD6E0", "#FFEFCF", "#D7F2E3", "#CFE3FF", "#E6D9FF"], accent: 4 },
-  { id: "earthy", name: "خاکی", en: "Earthy", desc: "گرم و صمیمی؛ برای کافه، صنایع‌دستی، محصولات طبیعی و ارگانیک.", colors: ["#5B4636", "#A0785A", "#D9B99B", "#8A9A5B", "#EFE6D8"], accent: 1 },
-  { id: "neon", name: "نئون و سایبرپانک", en: "Neon", desc: "پرانرژی و شب‌گونه؛ برای گیم، رویداد، موسیقی و محصولات تکنولوژی.", colors: ["#0D0221", "#7B2CBF", "#FF2A6D", "#05D9E8", "#D1F7FF"], accent: 2 },
-  { id: "retro", name: "رترو دههٔ هفتاد", en: "Retro 70s", desc: "نوستالژیک و گرم؛ برای برندهای خوراکی، پوستر و هویت‌های بازیگوش.", colors: ["#5C3D2E", "#D35400", "#E8A33D", "#F2D492", "#7A9E7E"], accent: 1 },
-  { id: "luxury", name: "لوکس مشکی‌طلایی", en: "Luxury", desc: "باوقار و گرون؛ برای جواهر، عطر، هتل و برندهای پریمیوم.", colors: ["#0B0B0B", "#1C1C1C", "#C9A24B", "#E8D5A3", "#F7F3EA"], accent: 2 },
-  { id: "forest", name: "سبز جنگلی", en: "Forest", desc: "آرام و قابل‌اعتماد؛ برای محیط‌زیست، کشاورزی، سلامت و گردشگری.", colors: ["#1E3A2B", "#2F5D3A", "#6A994E", "#A7C957", "#F2E8CF"], accent: 2 },
-  { id: "scandi", name: "مینیمال اسکاندیناوی", en: "Scandinavian", desc: "خنثی و تمیز؛ برای دکوراسیون، معماری، مد و رابط‌های مینیمال.", colors: ["#2E2D2B", "#6E6A63", "#B8B0A2", "#E4DFD7", "#F5F3EF"], accent: 1 },
-  { id: "ocean", name: "اقیانوسی", en: "Ocean", desc: "خنک و حرفه‌ای؛ برای سفر، بیمه، سلامت و محصولات نرم‌افزاری.", colors: ["#03256C", "#2541B2", "#1768AC", "#06BEE1", "#E0F7FA"], accent: 2 },
-  { id: "autumn", name: "پاییزی", en: "Autumn", desc: "گرم و دنج؛ برای کتاب، قهوه، کمپین‌های فصلی و برندهای سنتی.", colors: ["#7F2704", "#B5451B", "#E07A1F", "#F2B134", "#F5E6C8"], accent: 2 },
-  { id: "persian", name: "فیروزه و لاجورد", en: "Persian", desc: "الهام‌گرفته از کاشی ایرانی؛ برای فرهنگ، گردشگری، صنایع‌دستی و برندهای ایرانی.", colors: ["#0B2E59", "#1F4E9E", "#2CA6A4", "#C8A04A", "#F3E9D2"], accent: 2 },
-  { id: "dark-tech", name: "تکنولوژی تیره", en: "Dark tech", desc: "دقیق و مدرن؛ برای SaaS، ابزارهای برنامه‌نویسی و هوش مصنوعی.", colors: ["#0A0A0F", "#16161F", "#2A2A3A", "#7C5CFC", "#E6E6F0"], accent: 3 },
-  { id: "playful", name: "شاد و کودکانه", en: "Playful", desc: "رنگی و پرانرژی؛ برای آموزش کودک، اسباب‌بازی و اپ‌های سرگرمی.", colors: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF", "#F9F7F3"], accent: 3 },
-  { id: "brutalist", name: "نئوبروتالیسم", en: "Neo-brutalism", desc: "جسور و بی‌تعارف؛ رنگ‌های تخت با خط مشکی ضخیم، برای استارتاپ‌ها و پورتفولیو.", colors: ["#000000", "#FFFFFF", "#FF3B00", "#FFE600", "#0047FF"], accent: 2 },
-  { id: "fintech", name: "فین‌تک و اعتماد", en: "Fintech", desc: "جدی و مطمئن؛ برای بانک، کیف پول، صرافی و بیمه.", colors: ["#0F172A", "#1E3A8A", "#3B82F6", "#10B981", "#F8FAFC"], accent: 2 },
-  { id: "medical", name: "پزشکی و سلامت", en: "Medical", desc: "تمیز و آرام‌بخش؛ برای کلینیک، نوبت‌دهی آنلاین و داروخانه.", colors: ["#1F6F8B", "#2E9CCA", "#B8E0EC", "#E8F4F8", "#F7FAFC"], accent: 1 },
-  { id: "sunset", name: "غروب", en: "Sunset", desc: "گرم و احساسی؛ برای موسیقی، سفر، شبکه‌های اجتماعی و گرادیان‌های پس‌زمینه.", colors: ["#2D1E4F", "#7A2E6E", "#D9476B", "#F78C5A", "#FFD39A"], accent: 2 },
-];
-
-export const moodById = (id: string) => MOODS.find((m) => m.id === id);
+// ── پالت‌های آماده ──
+// داده‌شون جدا در palettes.ts نگه داشته شده؛ این‌جا فقط برای سازگاری دوباره export می‌شن.
+export { MOODS, PALETTE_GROUPS, ROLE_LABELS, moodById, type Mood, type PaletteGroup } from "./palettes";

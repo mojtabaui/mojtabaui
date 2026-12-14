@@ -47,6 +47,18 @@ export interface SystemRef {
   note?: string;
 }
 
+/** یک ایدهٔ طراحی برای کامپوننت در محصول فارسی */
+export interface ComponentIdea {
+  /** عنوان کوتاه ایده */
+  title: string;
+  /** یک تا سه جمله: کجا و چطور */
+  text: string;
+  /** کجا دیده می‌شه؛ فقط وقتی مطمئنیم */
+  seen?: string;
+  /** نمونهٔ متن کوتاه رابط، بدون گیومه */
+  copy?: string;
+}
+
 export interface UIComponent {
   slug: string;
   nameFa: string;
@@ -78,6 +90,8 @@ export interface UIComponent {
   material: SystemRef;
   fluent: SystemRef;
   related: string[];
+  /** ایده‌های طراحی؛ داده‌اش توی ideas.ts با slug وصل می‌شه */
+  ideas?: ComponentIdea[];
 }
 
 export interface Category {

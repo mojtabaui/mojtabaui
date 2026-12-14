@@ -5,7 +5,9 @@ import { NAVIGATION } from "./navigation";
 import { FEEDBACK } from "./feedback";
 import { DISPLAY } from "./display";
 
-export type { Category, CategoryId, UIComponent, StateKey, StateSpec, SystemRef } from "./types";
+import { IDEAS } from "./ideas";
+
+export type { Category, CategoryId, ComponentIdea, UIComponent, StateKey, StateSpec, SystemRef } from "./types";
 
 export const CATEGORIES: Category[] = [
   {
@@ -40,7 +42,10 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-export const COMPONENTS: UIComponent[] = [...ACTIONS, ...INPUTS, ...NAVIGATION, ...FEEDBACK, ...DISPLAY];
+export const COMPONENTS: UIComponent[] = [...ACTIONS, ...INPUTS, ...NAVIGATION, ...FEEDBACK, ...DISPLAY].map((c) => ({
+  ...c,
+  ideas: IDEAS[c.slug] ?? c.ideas,
+}));
 
 const BY_SLUG = new Map(COMPONENTS.map((c) => [c.slug, c]));
 

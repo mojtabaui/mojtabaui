@@ -1,28 +1,78 @@
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
+import { randomBytes } from "crypto";
 import { prisma } from "@/lib/prisma";
 import type { NextAuthOptions } from "next-auth";
+import { parseIdentity, normalizePhone, phoneEmail } from "@/lib/auth/identity";
+import { OTP_COOKIE, readCookie, verifyOtp } from "@/lib/auth/otp";
+import { smsEnabled } from "@/lib/auth/sms";
+
+type AuthUser = { id: string; email: string; name: string; role: string; phone: string | null };
+
+function toAuthUser(u: { id: string; email: string; name: string; role: string; phone: string | null }): AuthUser {
+  return { id: u.id, email: u.email, name: u.name, role: u.role, phone: u.phone };
+}
 
 export const authOptions: NextAuthOptions = {
   providers: [
+    // ورود با ایمیل یا موبایل + رمز عبور.
+    // فیلد هنوز اسمش email هست تا فرم‌ها و لینک‌های قدیمی نشکنن.
     CredentialsProvider({
+      id: "credentials",
       name: "credentials",
       credentials: {
-        email: { label: "Email", type: "email" },
+        email: { label: "Email or phone", type: "text" },
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
+        const id = parseIdentity(credentials.email);
+        if (!id) return null;
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email },
-        });
+        const user =
+          id.kind === "email"
+            ? await prisma.user.findUnique({ where: { email: id.email } })
+            : await prisma.user.findUnique({ where: { phone: id.phone } });
         if (!user) return null;
 
         const isValid = await bcrypt.compare(credentials.password, user.password);
         if (!isValid) return null;
 
-        return { id: user.id, email: user.email, name: user.name, role: user.role };
+        return toAuthUser(user);
+      },
+    }),
+
+    // ورود با کد پیامکی. اگه شماره حساب نداشته باشه، همین‌جا ساخته می‌شه.
+    CredentialsProvider({
+      id: "otp",
+      name: "otp",
+      credentials: {
+        phone: { label: "Phone", type: "tel" },
+        code: { label: "Code", type: "text" },
+        name: { label: "Name", type: "text" },
+      },
+      async authorize(credentials, req) {
+        if (!smsEnabled()) return null;
+        const phone = normalizePhone(credentials?.phone ?? "");
+        const code = (credentials?.code ?? "").replace(/[^\d۰-۹]/g, "");
+        if (!phone || !code) return null;
+
+        const cookieHeader = (req?.headers as Record<string, string> | undefined)?.cookie;
+        if (!verifyOtp(readCookie(cookieHeader, OTP_COOKIE), phone, code)) return null;
+
+        let user = await prisma.user.findUnique({ where: { phone } });
+        if (!user) {
+          const password = await bcrypt.hash(randomBytes(24).toString("hex"), 12);
+          user = await prisma.user.create({
+            data: {
+              name: credentials?.name?.trim() || "دانشجوی ملینا",
+              email: phoneEmail(phone),
+              phone,
+              password,
+            },
+          });
+        }
+        return toAuthUser(user);
       },
     }),
   ],
@@ -31,6 +81,7 @@ export const authOptions: NextAuthOptions = {
       if (user) {
         token.id = user.id;
         token.role = (user as { role?: string }).role;
+        token.phone = (user as { phone?: string | null }).phone ?? null;
       }
       return token;
     },
@@ -38,11 +89,12 @@ export const authOptions: NextAuthOptions = {
       if (token) {
         session.user.id = token.id as string;
         session.user.role = token.role as string;
+        session.user.phone = (token.phone as string | null) ?? null;
       }
       return session;
     },
   },
   pages: { signIn: "/auth/login", error: "/auth/login" },
-  session: { strategy: "jwt" },
+  session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 60 },
   secret: process.env.NEXTAUTH_SECRET,
 };
