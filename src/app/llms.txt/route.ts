@@ -6,6 +6,7 @@ import { FIELDS } from "@/lib/tools/briefs";
 import { HARMONIES, MOODS } from "@/lib/tools/color";
 import { RESOURCE_CATEGORIES } from "@/lib/resources";
 import { ENGLISH_FONTS } from "@/lib/tools/english-fonts";
+import { UX_LAWS } from "@/lib/tools/ux-laws";
 
 /**
  * llms.txt: خلاصهٔ سایت برای مدل‌های زبانی (llmstxt.org).
@@ -50,6 +51,8 @@ export function GET() {
     ...ENGLISH_FONTS.map((f) => `- [فونت ${f.family}](${link(`/tools/english-fonts/${f.slug}`)}): ${f.summary}`),
     `- [پرامپت برای طراح‌ها](${link("/tools/prompts")}): ${DESIGN_PROMPTS.length} پرامپت آماده برای تحقیق کاربر، متن رابط کاربری، نقد طرح، دیزاین سیستم، Claude Code و کیس‌استادی.`,
     `- [چرخهٔ رنگ](${link("/tools/color-wheel")}): ساخت پالت از یک رنگ با ${HARMONIES.length} هارمونی (${HARMONIES.map((h) => h.label).join("، ")})، طیف ده‌پله‌ای، تست کنتراست WCAG و ${MOODS.length} پالت آماده (${MOODS.map((m) => m.name).join("، ")}).`,
+    `- [قوانین تجربه کاربری](${link("/tools/ux-laws")}): ${UX_LAWS.length} قانون و اصل روان‌شناسی UX به فارسی (قانون فیتس، هیک، جیکوب، میلر، اثر زایگارنیک، اصول گشتالت و ...) با تعریف، نمودار، مثال و بایدها و نبایدها.`,
+    ...UX_LAWS.map((l) => `- [${l.nameFa} (${l.nameEn})](${link(`/tools/ux-laws/${l.slug}`)}): ${l.oneLine}`),
     "",
     "## منابع طراحی",
     "",

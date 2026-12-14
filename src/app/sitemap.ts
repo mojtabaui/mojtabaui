@@ -4,6 +4,7 @@ import { SITE_URL, jalaliToIso } from "@/lib/seo";
 import { PERSIAN_FONTS } from "@/lib/tools/fonts";
 import { RESOURCE_CATEGORIES } from "@/lib/resources";
 import { ENGLISH_FONTS } from "@/lib/tools/english-fonts";
+import { UX_LAWS } from "@/lib/tools/ux-laws";
 
 /**
  * نقشهٔ سایت: فقط صفحه‌هایی که می‌خوایم ایندکس بشن. صفحه‌های داخلی،
@@ -54,6 +55,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/tools/prompts"), changeFrequency: "weekly" as const, priority: 0.9 },
     { url: url("/tools/brief-generator"), changeFrequency: "monthly" as const, priority: 0.9 },
     { url: url("/tools/color-wheel"), changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: url("/tools/ux-laws"), changeFrequency: "monthly" as const, priority: 0.9 },
+    ...UX_LAWS.map((l) => ({
+      url: url(`/tools/ux-laws/${l.slug}`),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
     { url: url("/resources"), changeFrequency: "monthly" as const, priority: 0.8 },
     ...RESOURCE_CATEGORIES.map((c) => ({
       url: url(`/resources/${c.slug}`),

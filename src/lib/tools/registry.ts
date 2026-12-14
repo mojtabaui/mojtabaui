@@ -59,8 +59,8 @@ export const TOOLS: ToolEntry[] = [
     titleEn: "Laws of UX",
     body: "قانون‌های روان‌شناسی که هر طراح باید بشناسه، به زبان ساده، با مثال از اپ‌های ایرانی و کارهایی که باید و نباید کرد.",
     bodyEn: "The psychology principles every designer should know, in plain Persian, with examples and do's and don'ts.",
-    tag: "قانون و اصل",
-    tagEn: "Principles",
+    tag: "۲۱ قانون",
+    tagEn: "21 laws",
     featured: true,
   },
   {
