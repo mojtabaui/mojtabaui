@@ -30,15 +30,17 @@
 
 * { box-sizing: border-box; }
 
-/* نشانگر سیستم فقط جایی مخفی می‌شه که نشانگر سفارشی جایگزینش می‌شه */
-@media (hover: hover) and (pointer: fine) {
-  * { cursor: none !important; }
-}
-
-/* در کاهش حرکت، نشانگر سفارشی رندر نمی‌شه پس باید نشانگر سیستم برگرده */
-@media (prefers-reduced-motion: reduce) {
-  *, a, button { cursor: auto !important; }
-  a, button, summary, [role='button'] { cursor: pointer !important; }
+/* تیلویند ۴ نشانگر دکمه‌ها رو پیکان می‌کنه؛ هر چیز کلیک‌خور دست نشون بده */
+@layer base {
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  select,
+  label[for],
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='range'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
 }
 
 /* ── توکن‌های سطح تیرهٔ پنل و فرم‌های داخلی ──────────────────────────

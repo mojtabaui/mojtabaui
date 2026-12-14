@@ -100,7 +100,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-import CustomCursor from "@/components/CustomCursor";
 import Providers from "@/components/Providers";
 import { getCurrentCampaign } from "@/lib/campaign.server";
 
@@ -120,7 +119,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <body className="antialiased min-h-screen flex flex-col">
         <Providers lang={lang} campaign={{ campaign, serverNow: now }}>
-          <CustomCursor />
           <JsonLd data={{ "@graph": [organizationLd, personLd, websiteLd] }} />
           {children}
         </Providers>
