@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Clock, Layers } from "lucide-react";
+import { ArrowLeft, BookOpen, Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LEARN_TRACKS } from "@/lib/learn";
@@ -95,16 +95,16 @@ export default function LearnHub() {
           </div>
         </section>
 
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid md:grid-cols-2 gap-5">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {LEARN_TRACKS.map((track, i) => {
             const s = trackStats(track);
             const soon = s.lessons === 0;
             const body = (
               <>
-                <ToolArt art={trackArt(track.slug)} className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 mb-6" />
-                <div className="flex items-center justify-between gap-3 mb-5">
+                <ToolArt art={trackArt(track.slug)} className="-mx-2 -mt-2 mb-5" />
+                <div className="flex items-center justify-between gap-3 mb-4">
                   <span
-                    className="w-11 h-11 rounded-2xl inline-flex items-center justify-center text-white font-black"
+                    className="w-8 h-8 rounded-xl inline-flex items-center justify-center text-white text-sm font-black"
                     style={{ background: track.accent }}
                     aria-hidden
                   >
@@ -114,15 +114,12 @@ export default function LearnHub() {
                     {soon ? "به‌زودی" : track.level}
                   </span>
                 </div>
-                <h2 className="font-black text-2xl text-[#1a1714] mb-2 leading-snug">{track.title}</h2>
-                <p className="text-[#6b6560] leading-loose mb-6">
+                <h2 className="font-black text-lg text-[#1a1714] mb-2 leading-snug">{track.title}</h2>
+                <p className="text-[#6b6560] text-sm leading-7 mb-5 line-clamp-3">
                   {track.summary || "محتوای این دوره در حال نوشته شدنه و به‌زودی منتشر می‌شه."}
                 </p>
                 {!soon && (
-                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#6b6560]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Layers size={15} aria-hidden /> {toFa(s.chapters)} فصل
-                    </span>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#6b6560]">
                     <span className="inline-flex items-center gap-1.5">
                       <BookOpen size={15} aria-hidden /> {toFa(s.lessons)} درس
                     </span>
@@ -137,7 +134,7 @@ export default function LearnHub() {
                 )}
               </>
             );
-            const cls = "group flex flex-col rounded-3xl border border-[#e8e2d9] bg-white p-6 sm:p-7 relative overflow-hidden";
+            const cls = "group flex flex-col rounded-3xl border border-[#e8e2d9] bg-white p-5 relative overflow-hidden";
             const bar = (
               <span className="absolute top-0 inset-x-0 h-1" style={{ background: track.accent, opacity: soon ? 0.35 : 1 }} aria-hidden />
             );

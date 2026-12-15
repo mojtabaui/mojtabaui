@@ -11,6 +11,7 @@ import CampaignBanner from "@/components/CampaignBanner";
 import { COMMON } from "@/lib/i18n/dict/common";
 import AvatarArt from "@/components/account/AvatarArt";
 import { resolveAvatar } from "@/lib/avatars";
+import { DesktopNav, MobileGroups } from "@/components/nav/MegaMenu";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -41,12 +42,10 @@ export default function Navbar() {
   }, []);
   const dark = onDark && !isOpen;
 
-  const navLinks = [
-    { href: "/courses", label: t.nav.courses },
-    { href: "/learn", label: lang === "fa" ? "آموزش متنی" : "Text lessons" },
+  // لینک‌های ساده؛ آموزش متنی، منابع و ابزارها کشویی‌ان و از MegaMenu میان
+  const linksBefore = [{ href: "/courses", label: t.nav.courses }];
+  const linksAfter = [
     { href: "/projects", label: t.nav.projects },
-    { href: "/resources", label: lang === "fa" ? "منابع" : "Resources" },
-    { href: "/tools", label: t.nav.tools },
     { href: "/articles", label: t.nav.articles },
   ];
 
@@ -76,17 +75,7 @@ export default function Navbar() {
         {/* منو، دقیقاً وسط.
             عنوان‌ها بلندن، پس در lg فشرده‌تر می‌شن تا با نشان و دکمه تلاقی نکنن
             و از xl به بعد فاصله‌ی راحتشون رو می‌گیرن. */}
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-7 absolute left-1/2 -translate-x-1/2">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`transition-colors text-[13px] xl:text-sm font-body whitespace-nowrap ${dark ? "text-white/60 hover:text-white" : "text-[#6b6560] hover:text-[#1a1714]"}`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <DesktopNav lang={lang} dark={dark} before={linksBefore} after={linksAfter} />
 
         {/* دکمه‌ی اقدام و تعویض زبان — انتهای خط.
             آیکن حساب کاربری موقتاً برداشته شده چون هنوز کاری نمی‌کنه؛
@@ -129,13 +118,24 @@ export default function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="lg:hidden border-t border-[#e8e2d9] bg-[#f7f4ef] px-4 py-4 space-y-3">
-          {navLinks.map((link) => (
+        <div className="lg:hidden border-t border-[#e8e2d9] bg-[#f7f4ef] px-4 py-2 max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto">
+          {linksBefore.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="block text-[#6b6560] hover:text-[#1a1714] py-2 text-sm font-body transition-colors"
+              className="block border-b border-[#ece6dc] text-[#1a1714] py-3 text-sm font-body"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <MobileGroups lang={lang} onPick={() => setIsOpen(false)} />
+          {linksAfter.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="block border-b border-[#ece6dc] text-[#1a1714] py-3 text-sm font-body"
             >
               {link.label}
             </Link>
@@ -143,7 +143,7 @@ export default function Navbar() {
           <Link
             href="/courses"
             onClick={() => setIsOpen(false)}
-            className="md:hidden flex items-center justify-center gap-2 bg-[#1a1714] text-white font-body font-semibold text-sm py-3 rounded-xl mt-2"
+            className="md:hidden flex items-center justify-center gap-2 bg-[#1a1714] text-white font-body font-semibold text-sm py-3 rounded-xl my-3"
           >
             {t.cta.start}
             <Forward size={15} />
