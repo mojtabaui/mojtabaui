@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronLeft, Clock, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DetailCta } from "@/components/detail/Detail";
 import LessonBlocks from "@/components/learn/LessonBlocks";
 import LessonToc from "@/components/learn/LessonToc";
 import { FOCUS, lessonHeadings, toFa } from "@/components/learn/format";
@@ -11,6 +12,28 @@ import ToolArt from "@/components/tools/ToolArt";
 import { trackArt } from "@/lib/learn/art";
 import { LEARN_TRACKS, flatLessons, getLesson, getTrack } from "@/lib/learn";
 import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl } from "@/lib/seo";
+
+/** دورهٔ هم‌موضوعِ هر مسیر متنی، برای جعبهٔ پایانی */
+const COURSE_FOR: Record<string, { href: string; eyebrow: string; title: string; body: string }> = {
+  ux: {
+    href: "/courses/ux-infinity",
+    eyebrow: "UX DESIGN INFINITY",
+    title: "این‌ها رو روی پروژهٔ واقعی تمرین کن",
+    body: "توی دورهٔ طراحی تجربه کاربری از تحقیق تا تست روی پروژهٔ خودت کار می‌کنی و منتور هر هفته کارت رو می‌بینه و نظر می‌ده.",
+  },
+  ui: {
+    href: "/courses/ui-infinity",
+    eyebrow: "UI DESIGN INFINITY",
+    title: "این‌ها رو روی پروژهٔ واقعی تمرین کن",
+    body: "توی دورهٔ طراحی رابط کاربری از فیگما تا دیزاین سیستم پیش می‌ری و منتور هر هفته کارت رو می‌بینه و نظر می‌ده.",
+  },
+};
+const COURSE_DEFAULT = {
+  href: "/courses",
+  eyebrow: "MELINA DESIGN SCHOOL",
+  title: "یادگیری با بازخورد سریع‌تره",
+  body: "توی دوره‌های ملینا هر هفته تمرین تحویل می‌دی و منتور روی فایل خودت نظر می‌ده؛ آخرش پروژهٔ واقعی برای پرتفولیو داری.",
+};
 
 interface Props {
   params: Promise<{ track: string; lesson: string }>;
@@ -206,6 +229,14 @@ export default async function LessonPage({ params }: Props) {
                 </Link>
               )}
             </nav>
+
+            <DetailCta
+              className="mt-16"
+              eyebrow={(COURSE_FOR[track.slug] ?? COURSE_DEFAULT).eyebrow}
+              title={(COURSE_FOR[track.slug] ?? COURSE_DEFAULT).title}
+              body={(COURSE_FOR[track.slug] ?? COURSE_DEFAULT).body}
+              primary={{ href: (COURSE_FOR[track.slug] ?? COURSE_DEFAULT).href, label: "دیدن دوره" }}
+            />
           </article>
 
           {headings.length > 1 && (

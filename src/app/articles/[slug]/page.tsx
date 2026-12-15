@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, ChevronLeft, Tag, Calendar, Send } from "lucide-react";
+import { Clock, Tag, Calendar } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import FadeIn from "@/components/FadeIn";
-import ParallaxY from "@/components/ParallaxY";
+import { DetailCta, H2 } from "@/components/detail/Detail";
+import PageHero from "@/components/PageHero";
 import { articles } from "@/lib/mock-data";
 import { getLang } from "@/lib/i18n/server";
 import { PAGES } from "@/lib/i18n/dict/pages";
@@ -91,64 +91,29 @@ export default async function ArticleDetailPage({ params }: Props) {
           }}
         />
 
-        {/* Hero */}
-        <section
-          className="pt-12 pb-16 relative overflow-hidden"
-          style={{ backgroundColor: article.color }}
+        <PageHero
+          width="3xl"
+          crumbs={[{ href: "/articles", label: lang === "fa" ? "مقالات" : "Articles" }, { label: article.title }]}
+          eyebrow={article.category}
+          title={article.title}
+          body={article.excerpt}
         >
-          {/* واترمارک دسته‌بندی */}
-          <div className="absolute -bottom-8 left-0 pointer-events-none select-none hidden md:block" aria-hidden>
-            <ParallaxY speed={34}>
-              <span
-                className="font-display font-black leading-none block"
-                style={{ fontSize: "9rem", color: article.accent, opacity: 0.07 }}
-              >
-                {article.tags[0]}
-              </span>
-            </ParallaxY>
-          </div>
-
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 relative">
-            <Link
-              href="/articles"
-              className="inline-flex items-center gap-1.5 text-[#6b6560] hover:text-[#1a1714] text-sm font-body mb-10 transition-colors"
-            >
-              <ChevronLeft size={14} className="rtl:rotate-180" />
-              {t.back}
-            </Link>
-
-            <span
-              className="inline-block text-[11px] font-body font-bold px-3 py-1 rounded-full mb-5 text-white"
-              style={{ backgroundColor: article.accent }}
-            >
-              {article.category}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-body text-sm text-[#8a8279]">
+            <span className="flex items-center gap-1.5">
+              <Calendar size={14} aria-hidden />
+              {article.date}
             </span>
-
-            <h1 className="font-body font-black text-3xl md:text-[2.6rem] text-[#1a1714] leading-[1.35] mb-6">
-              {article.title}
-            </h1>
-
-            <p className="font-body text-[#6b6560] text-lg leading-relaxed mb-7 max-w-2xl">
-              {article.excerpt}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-5 text-sm font-body text-[#a09990] pt-5 border-t border-[#1a1714]/[0.07]">
-              <span className="flex items-center gap-1.5">
-                <Calendar size={13} />
-                {article.date}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock size={13} />
-                {num(article.readTime)} {t.readTime}
-              </span>
-              <span className="font-body text-[#6b6560]">{t.author}</span>
-            </div>
+            <span className="flex items-center gap-1.5">
+              <Clock size={14} aria-hidden />
+              {num(article.readTime)} {t.readTime}
+            </span>
+            <span className="text-[#6b6560]">{t.author}</span>
           </div>
-        </section>
+        </PageHero>
 
         {/* کاور مقاله */}
         {article.cover && (
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 -mt-10 relative z-10">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-10">
             <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-[#e8e2d9] shadow-[0_28px_60px_-30px_rgba(26,23,20,0.45)] bg-[#f7f4ef]">
               <Image
                 src={article.cover}
@@ -163,7 +128,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         )}
 
         {/* Body */}
-        <section className="py-16 max-w-3xl mx-auto px-4 sm:px-6">
+        <section className="pt-14 pb-20 max-w-3xl mx-auto px-4 sm:px-6">
           {/* بدنهٔ مقاله ترجمه نشده. جهت و زبانش رو صریح روی خودش می‌ذاریم تا
               وقتی صفحه انگلیسیه، متن فارسی همچنان راست‌چین و درست رندر شه. */}
           <article dir="rtl" lang="fa">
@@ -197,52 +162,15 @@ export default async function ArticleDetailPage({ params }: Props) {
             ))}
           </div>
 
-          {/* CTA پایان مقاله */}
-          <FadeIn><div
-            className="mt-10 rounded-3xl p-8 border relative overflow-hidden"
-            style={{ backgroundColor: article.color, borderColor: `${article.accent}26` }}
-          >
-            <h2 className="font-body font-black text-xl text-[#1a1714] leading-relaxed mb-2.5">
-              {t.cta.title}
-            </h2>
-            <p className="font-body text-[#6b6560] text-sm leading-relaxed mb-6 max-w-lg">
-              {t.cta.body}
-            </p>
-            <div className="flex items-center gap-3 flex-wrap">
-              <a
-                href="https://t.me/melina_support"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-white font-body font-bold text-sm px-5 py-3 rounded-2xl transition-transform hover:scale-[1.02]"
-                style={{ backgroundColor: article.accent }}
-              >
-                <Send size={15} />
-                {t.cta.telegram}
-              </a>
-              <Link
-                href="/courses"
-                className="inline-flex items-center gap-2 font-body font-semibold text-sm px-5 py-3 rounded-2xl bg-white/70 hover:bg-white transition-colors text-[#1a1714]"
-              >
-                {t.cta.courses}
-                <ChevronLeft size={14} className="ltr:rotate-180" />
-              </Link>
-            </div>
-          </div></FadeIn>
-
           {/* Related articles */}
           {others.length > 0 && (
             <div className="mt-16 pt-10 border-t border-[#e8e2d9]">
-              <div className="flex items-center gap-4 mb-6">
-                <h2 className="font-display text-[10px] font-bold tracking-[0.2em] uppercase text-[#a09990]">
-                  {t.keepReading}
-                </h2>
-                <span className="h-px flex-1 bg-[#e8e2d9]" />
-              </div>
+              <h2 className={`${H2} mb-6`}>{lang === "fa" ? "ادامه بده" : "Keep reading"}</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {others.map((other, i) => (
-                  <FadeIn key={other.id} delay={i * 0.08}>
+                {others.map((other) => (
                   <Link
+                    key={other.id}
                     href={`/articles/${other.slug}`}
                     className="group bg-white border border-[#e8e2d9] rounded-2xl p-5 hover:border-[#1a1714]/20 hover:-translate-y-0.5 transition-all block relative overflow-hidden"
                   >
@@ -264,11 +192,18 @@ export default async function ArticleDetailPage({ params }: Props) {
                       {num(other.readTime)} {t.minutes}
                     </span>
                   </Link>
-                  </FadeIn>
                 ))}
               </div>
             </div>
           )}
+
+          <DetailCta
+            className="mt-16"
+            title={t.cta.title}
+            body={t.cta.body}
+            primary={{ href: "/courses", label: t.cta.courses }}
+            telegramLabel={t.cta.telegram}
+          />
         </section>
       </main>
       <Footer />

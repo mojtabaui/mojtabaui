@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Breadcrumbs } from "@/components/PageHero";
 import BuyButton from "@/components/BuyButton";
 import WorkshopLanding from "@/components/WorkshopLanding";
 import CourseHeroVisual from "@/components/CourseHeroVisual";
@@ -208,13 +209,10 @@ export default async function CourseDetailPage({ params }: Props) {
           </div>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
-            <Link
-              href="/courses"
-              className="inline-flex items-center gap-1.5 text-[#6b6560] hover:text-[#1a1714] text-sm font-body mb-10 transition-colors"
-            >
-              <ChevronLeft size={14} className="rtl:rotate-180" />
-              {t.back}
-            </Link>
+            <Breadcrumbs
+              className="mb-10"
+              crumbs={[{ href: "/courses", label: lang === "fa" ? "دوره‌ها" : "Courses" }, { label: course.title }]}
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
               <div className="lg:col-span-3">

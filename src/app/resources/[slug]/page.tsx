@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DetailCta, H2 } from "@/components/detail/Detail";
 import ToolHero from "@/components/tools/ToolHero";
 import ResourceCard from "@/components/resources/ResourceCard";
 import { RESOURCE_CATEGORIES, resourceCategory } from "@/lib/resources";
@@ -68,7 +69,7 @@ export default async function ResourceCategoryPage({ params }: Props) {
           eyebrow={`RESOURCES · ${toFa(cat.items.length)}`}
           title={cat.seoTitle}
           body={cat.intro}
-          back={{ href: "/resources", label: "منابع طراحی" }}
+          back={{ href: "/resources", label: "منابع" }}
         />
 
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 flex flex-wrap gap-2" aria-label="دسته‌های منابع">
@@ -94,9 +95,9 @@ export default async function ResourceCategoryPage({ params }: Props) {
           ))}
         </section>
 
-        <section className="bg-white border-t border-[#e8e2d9]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 font-body text-[#1a1714]">
-            <h2 className="font-black text-2xl mb-6">چطور انتخاب کنیم؟</h2>
+        <section className="border-t border-[#e8e2d9]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-20 font-body text-[#1a1714]">
+            <h2 className={`${H2} mb-6`}>چطور انتخاب کنیم؟</h2>
             <ul className="space-y-4 mb-14">
               {cat.tips.map((t) => (
                 <li key={t} className="flex gap-3 text-[#4a4540] leading-loose">
@@ -106,19 +107,27 @@ export default async function ResourceCategoryPage({ params }: Props) {
               ))}
             </ul>
 
-            <h2 className="font-black text-xl mb-4">دسته‌های دیگه</h2>
+            <h2 className={`${H2} mb-6`}>دسته‌های دیگه</h2>
             <div className="grid sm:grid-cols-2 gap-3">
               {others.map((c) => (
                 <Link
                   key={c.slug}
                   href={`/resources/${c.slug}`}
-                  className="rounded-2xl border border-[#e8e2d9] px-5 py-4 hover:border-[#1a1714] transition-colors"
+                  className="rounded-2xl bg-white border border-[#e8e2d9] px-5 py-4 hover:border-[#1a1714] transition-colors"
                 >
                   <span className="font-bold block mb-1">{c.title}</span>
                   <span className="text-sm text-[#a09990]">{c.short}</span>
                 </Link>
               ))}
             </div>
+
+            <DetailCta
+              className="mt-16"
+              eyebrow="MELINA DESIGN SCHOOL"
+              title="ابزار خوب، نصف راهه"
+              body="نصف دیگه‌ش اینه که بدونی کجا و چطور ازش استفاده کنی. توی دوره‌ها هر هفته کارت رو منتور می‌بینه و نظر می‌ده."
+              primary={{ href: "/courses", label: "دیدن دوره‌ها" }}
+            />
           </div>
         </section>
       </main>

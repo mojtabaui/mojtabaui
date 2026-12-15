@@ -39,7 +39,7 @@ export default function PageHero({
   aside?: ReactNode;
   /** هرچی زیرِ متن می‌آد: دکمه، یادداشت، برچسب */
   children?: ReactNode;
-  width?: "7xl" | "5xl";
+  width?: "7xl" | "5xl" | "3xl";
 }) {
   return (
     <section className="relative overflow-hidden border-b border-[#ece5db] bg-[linear-gradient(180deg,#ffffff_0%,#FAF6F1_100%)]">
@@ -64,29 +64,12 @@ export default function PageHero({
       )}
 
       <div
-        className={`relative mx-auto grid items-center gap-10 px-4 py-10 sm:px-6 md:min-h-[392px] md:grid-cols-[minmax(0,1fr)_auto] md:py-14 ${
-          width === "5xl" ? "max-w-5xl" : "max-w-7xl"
+        className={`relative mx-auto grid items-center gap-10 px-4 py-10 sm:px-6 md:py-14 ${aside ? "md:min-h-[392px] md:grid-cols-[minmax(0,1fr)_auto]" : ""} ${
+          width === "5xl" ? "max-w-5xl" : width === "3xl" ? "max-w-3xl" : "max-w-7xl"
         }`}
       >
         <div className="min-w-0">
-          {crumbs && crumbs.length > 0 && (
-            <nav aria-label="مسیر صفحه" className="mb-6">
-              <ol className="flex flex-wrap items-center gap-1.5 font-body text-sm text-[#a09990]">
-                {crumbs.map((c, i) => (
-                  <li key={i} className="flex items-center gap-1.5" aria-current={c.href ? undefined : "page"}>
-                    {i > 0 && <ChevronLeft size={14} className="ltr:rotate-180" aria-hidden />}
-                    {c.href ? (
-                      <Link href={c.href} className={`rounded transition-colors hover:text-[#1a1714] ${FOCUS}`}>
-                        {c.label}
-                      </Link>
-                    ) : (
-                      <span className="max-w-[15rem] truncate text-[#6b6560]">{c.label}</span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          )}
+          {crumbs && crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} className="mb-6" />}
 
           {eyebrow && (
             <div className="mb-4 flex items-center gap-2.5">
@@ -133,6 +116,28 @@ export default function PageHero({
         )}
       </div>
     </section>
+  );
+}
+
+/** مسیر صفحه؛ آخرین تکه صفحهٔ فعلیه و لینک نداره */
+export function Breadcrumbs({ crumbs, className = "" }: { crumbs: Crumb[]; className?: string }) {
+  return (
+    <nav aria-label="مسیر صفحه" className={className}>
+      <ol className="flex flex-wrap items-center gap-1.5 font-body text-sm text-[#a09990]">
+        {crumbs.map((c, i) => (
+          <li key={i} className="flex items-center gap-1.5" aria-current={c.href ? undefined : "page"}>
+            {i > 0 && <ChevronLeft size={14} className="ltr:rotate-180" aria-hidden />}
+            {c.href ? (
+              <Link href={c.href} className={`rounded transition-colors hover:text-[#1a1714] ${FOCUS}`}>
+                {c.label}
+              </Link>
+            ) : (
+              <span className="max-w-[15rem] truncate text-[#6b6560]">{c.label}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 

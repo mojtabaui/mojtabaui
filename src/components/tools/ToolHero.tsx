@@ -37,7 +37,15 @@ export default async function ToolHero({
       eyebrow={eyebrow}
       title={title}
       body={body}
-      crumbs={back ? [{ href: back.href, label: back.label }, { label: title }] : undefined}
+      crumbs={
+        back
+          ? [
+              ...(back.href.startsWith("/tools/") ? [{ href: "/tools", label: "ابزارها" }] : []),
+              { href: back.href, label: back.label },
+              { label: title },
+            ]
+          : undefined
+      }
       aside={aside}
     />
   );

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DetailCta, H2 } from "@/components/detail/Detail";
 import ToolHero from "@/components/tools/ToolHero";
 import LawDiagram from "@/components/tools/ux-laws/LawDiagram";
 import LawCard from "@/components/tools/ux-laws/LawCard";
@@ -97,7 +98,7 @@ export default async function UxLawPage({ params }: Props) {
           back={{ href: INDEX, label: "قوانین تجربه کاربری" }}
         />
 
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 py-12 font-body text-[#1a1714]">
+        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-20 font-body text-[#1a1714]">
           <div className="grid lg:grid-cols-[1fr_1.15fr] gap-6 lg:gap-10 items-start mb-14">
             <figure className="rounded-3xl bg-white border border-[#e8e2d9] p-4 lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)]">
               <div className="rounded-2xl bg-[#FAF6F1]">
@@ -130,7 +131,7 @@ export default async function UxLawPage({ params }: Props) {
           </div>
 
           <section className="mb-14">
-            <h2 className="font-black text-2xl mb-5">کجا می‌بینیمش؟</h2>
+            <h2 className={`${H2} mb-6`}>کجا می‌بینیمش؟</h2>
             <ul className="grid md:grid-cols-3 gap-3">
               {law.examples.map((e) => (
                 <li key={e} className="rounded-2xl bg-white border border-[#e8e2d9] p-5 text-[#4a4540] leading-loose">
@@ -177,7 +178,7 @@ export default async function UxLawPage({ params }: Props) {
 
           {related.length > 0 && (
             <section className="mb-14">
-              <h2 className="font-black text-2xl mb-5">قوانین مرتبط</h2>
+              <h2 className={`${H2} mb-6`}>قوانین مرتبط</h2>
               <div className="grid sm:grid-cols-3 gap-4">
                 {related.map((r) => (
                   <LawCard key={r.slug} law={r} compact />
@@ -209,14 +210,23 @@ export default async function UxLawPage({ params }: Props) {
             </Link>
           </nav>
 
-          <div className="text-center mt-12">
+          <div className="text-center mt-8">
             <Link
               href={INDEX}
-              className="inline-flex rounded-xl bg-[#1a1714] text-white font-bold px-5 py-3 hover:bg-[#2c2722] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc]"
+              className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold text-[#1a1714] hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc]"
             >
               {`همهٔ ${UX_LAWS.length.toString().replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])} قانون تجربه کاربری`}
+              <ArrowLeft size={14} aria-hidden />
             </Link>
           </div>
+
+          <DetailCta
+            className="mt-16"
+            eyebrow="UX DESIGN INFINITY"
+            title="قانون‌ها رو روی محصول واقعی به کار ببر"
+            body="توی دورهٔ طراحی تجربه کاربری از تحقیق کاربر تا تست، همین قانون‌ها رو روی پروژهٔ خودت پیاده می‌کنی و منتور هر هفته کارت رو می‌بینه."
+            primary={{ href: "/courses/ux-infinity", label: "دربارهٔ دوره" }}
+          />
         </article>
       </main>
       <Footer />

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Download, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DetailCta, H2 } from "@/components/detail/Detail";
 import ToolHero from "@/components/tools/ToolHero";
 import CopyButton from "@/components/tools/CopyButton";
 import { UiPreview } from "@/components/tools/FontTester";
@@ -121,7 +122,7 @@ export default async function FontPage({ params }: Props) {
           back={{ href: "/tools/persian-fonts", label: "همهٔ فونت‌ها" }}
         />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 font-body text-[#1a1714]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-20 font-body text-[#1a1714]">
           {/* نمونهٔ بزرگ با خودِ فونت */}
           <section className="rounded-3xl bg-white border border-[#e8e2d9] p-8 md:p-12 mb-10" style={{ fontFamily: ff }}>
             <p className="text-5xl md:text-7xl leading-[1.5] mb-6" style={{ fontWeight: font.weights[Math.floor(font.weights.length / 2)] }}>
@@ -137,7 +138,7 @@ export default async function FontPage({ params }: Props) {
           <div className="grid md:grid-cols-[1fr_320px] gap-10 mb-14">
             {/* وزن‌ها */}
             <section>
-              <h2 className="font-black text-2xl mb-6">همهٔ وزن‌ها</h2>
+              <h2 className={`${H2} mb-6`}>همهٔ وزن‌ها</h2>
               <ul className="space-y-4" style={{ fontFamily: ff }}>
                 {font.weights.map((w) => (
                   <li key={w} className="flex items-baseline gap-4 border-b border-[#efe9e0] pb-3">
@@ -154,7 +155,7 @@ export default async function FontPage({ params }: Props) {
 
             {/* مشخصات */}
             <aside>
-              <h2 className="font-black text-2xl mb-6">مشخصات</h2>
+              <h2 className={`${H2} mb-6`}>مشخصات</h2>
               <dl className="rounded-2xl bg-white border border-[#e8e2d9] divide-y divide-[#efe9e0]">
                 {facts.map(([k, v]) => (
                   <div key={k} className="px-5 py-3">
@@ -177,7 +178,7 @@ export default async function FontPage({ params }: Props) {
 
           {/* در رابط کاربری */}
           <section className="mb-14">
-            <h2 className="font-black text-2xl mb-6">{`${font.nameFa} در رابط کاربری`}</h2>
+            <h2 className={`${H2} mb-6`}>{`${font.nameFa} در رابط کاربری`}</h2>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="rounded-3xl bg-white border border-[#e8e2d9] p-6">
                 <UiPreview font={{ ...font, ff }} dark={false} />
@@ -190,7 +191,7 @@ export default async function FontPage({ params }: Props) {
 
           {/* نکته‌ها */}
           <section className="mb-14">
-            <h2 className="font-black text-2xl mb-4">{`کِی از ${font.nameFa} استفاده کنیم؟`}</h2>
+            <h2 className={`${H2} mb-4`}>{`کِی از ${font.nameFa} استفاده کنیم؟`}</h2>
             <ul className="space-y-3 list-disc ps-5 text-[#4a4540] leading-loose">
               {font.notes.map((n) => (
                 <li key={n}>{n}</li>
@@ -201,7 +202,7 @@ export default async function FontPage({ params }: Props) {
           {/* کد */}
           <section className="mb-14">
             <div className="flex items-center justify-between gap-4 mb-4">
-              <h2 className="font-black text-2xl">استفاده در سایت</h2>
+              <h2 className={`${H2}`}>استفاده در سایت</h2>
               <CopyButton text={cssSnippet(font)} label="کپی کد" />
             </div>
             <pre dir="ltr" className="rounded-2xl bg-[#1a1714] text-[#e8e2d9] text-sm p-6 overflow-x-auto leading-relaxed">
@@ -217,7 +218,7 @@ export default async function FontPage({ params }: Props) {
           {/* فونت‌های مشابه */}
           {similar.length > 0 && (
             <section>
-              <h2 className="font-black text-2xl mb-6">فونت‌های هم‌دسته</h2>
+              <h2 className={`${H2} mb-6`}>فونت‌های هم‌دسته</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {similar.map((f) => (
                   <Link
@@ -235,6 +236,14 @@ export default async function FontPage({ params }: Props) {
               </div>
             </section>
           )}
+
+          <DetailCta
+            className="mt-16"
+            eyebrow="UI DESIGN INFINITY"
+            title={`${font.nameFa} رو توی یک رابط واقعی امتحان کن`}
+            body="تایپوگرافی رابط فارسی یکی از فصل‌های دورهٔ طراحی رابط کاربریه: از انتخاب فونت تا مقیاس تایپ و ترکیب فارسی و انگلیسی، روی پروژهٔ واقعی."
+            primary={{ href: "/courses/ui-infinity", label: "دربارهٔ دوره" }}
+          />
         </div>
       </main>
       <Footer />

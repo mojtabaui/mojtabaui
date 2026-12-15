@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Check, ChevronLeft, ChevronRight, Eye, ExternalLink, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DetailCta, H2 } from "@/components/detail/Detail";
 import PageHero, { HeroFrame } from "@/components/PageHero";
 import ComponentArt from "@/components/ui-encyclopedia/ComponentArt";
 import Keys from "@/components/ui-encyclopedia/Keys";
@@ -67,7 +68,7 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-[calc(var(--nav-h)+24px)] pt-14 first:pt-0">
-      <h2 id={`${id}-h`} className="font-black text-2xl md:text-[28px] text-[#1a1714] mb-6 leading-snug">
+      <h2 id={`${id}-h`} className={`${H2} mb-6`}>
         {title}
       </h2>
       {children}
@@ -526,22 +527,13 @@ export default async function ComponentPage({ params }: Props) {
               )}
             </nav>
 
-            <div className="rounded-3xl bg-[#1a1714] text-white p-8 mt-10">
-              <p className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#a48cff] mb-3" dir="ltr">
-                UI DESIGN INFINITY
-              </p>
-              <p className="font-black text-xl md:text-2xl mb-3 leading-snug">کامپوننت‌ها رو توی پروژهٔ واقعی بساز</p>
-              <p className="text-white/60 leading-loose mb-6">
-                توی دورهٔ «{COURSE.title}» از فیگما تا دیزاین سیستم پیش می‌ری و همین کامپوننت‌ها رو با حالت‌ها و
-                متغیرهاشون، روی پروژه‌های واقعی طراحی می‌کنی.
-              </p>
-              <Link
-                href={COURSE.href}
-                className={`inline-flex rounded-xl bg-white text-[#1a1714] font-bold px-5 py-3 hover:bg-[#f0ebe3] transition-colors ${FOCUS}`}
-              >
-                دربارهٔ دوره
-              </Link>
-            </div>
+            <DetailCta
+              className="mt-16"
+              eyebrow="UI DESIGN INFINITY"
+              title="کامپوننت‌ها رو توی پروژهٔ واقعی بساز"
+              body={`توی دورهٔ «${COURSE.title}» از فیگما تا دیزاین سیستم پیش می‌ری و همین کامپوننت‌ها رو با حالت‌ها و متغیرهاشون، روی پروژه‌های واقعی طراحی می‌کنی.`}
+              primary={{ href: COURSE.href, label: "دربارهٔ دوره" }}
+            />
           </article>
         </div>
       </main>
