@@ -77,7 +77,12 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
+      // ویرایش پروفایل: فقط اسم از سمت کاربر عوض می‌شه، بقیهٔ توکن دست‌نخورده
+      if (trigger === "update" && typeof session?.name === "string") {
+        const name = session.name.trim();
+        if (name.length >= 2 && name.length <= 60) token.name = name;
+      }
       if (user) {
         token.id = user.id;
         token.role = (user as { role?: string }).role;

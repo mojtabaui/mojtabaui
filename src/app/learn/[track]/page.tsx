@@ -7,6 +7,8 @@ import Footer from "@/components/Footer";
 import { LEARN_TRACKS, flatLessons, getTrack } from "@/lib/learn";
 import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl } from "@/lib/seo";
 import { FOCUS, formatDuration, toFa, trackStats } from "@/components/learn/format";
+import ToolArt from "@/components/tools/ToolArt";
+import { trackArt } from "@/lib/learn/art";
 
 interface Props {
   params: Promise<{ track: string }>;
@@ -98,6 +100,12 @@ export default async function TrackPage({ params }: Props) {
             aria-hidden
           />
           <div className="max-w-5xl mx-auto px-4 sm:px-6 relative">
+            {/* تصویر دوره، کنار متن هیرو */}
+            <div className="hidden lg:block absolute end-6 top-16 w-[300px] rotate-[-3deg]" aria-hidden>
+              <div className="rounded-[26px] p-2 bg-white/[0.06] ring-1 ring-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+                <ToolArt art={trackArt(track.slug)} className="rounded-[20px]" />
+              </div>
+            </div>
             <nav aria-label="مسیر صفحه" className="mb-8">
               <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/50">
                 <li>
@@ -116,8 +124,8 @@ export default async function TrackPage({ params }: Props) {
             <p className="text-sm font-bold mb-3" style={{ color: track.accent }}>
               دورهٔ متنی · {track.level}
             </p>
-            <h1 className="font-black text-3xl md:text-5xl text-white leading-[1.3] mb-5">{track.title}</h1>
-            <p className="text-white/70 text-lg leading-loose max-w-3xl mb-8">
+            <h1 className="font-black text-3xl md:text-5xl text-white leading-[1.3] mb-5 lg:max-w-[calc(100%-340px)]">{track.title}</h1>
+            <p className="text-white/70 text-lg leading-loose max-w-3xl lg:max-w-[calc(100%-340px)] mb-8">
               {track.intro || track.summary || "محتوای این دوره در حال نوشته شدنه و به‌زودی منتشر می‌شه."}
             </p>
             {first && (

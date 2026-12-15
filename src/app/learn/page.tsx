@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import { LEARN_TRACKS } from "@/lib/learn";
 import { JsonLd, ORG_ID, WEBSITE_ID, absoluteUrl } from "@/lib/seo";
 import { FOCUS, formatDuration, toFa, trackStats } from "@/components/learn/format";
+import ToolArt from "@/components/tools/ToolArt";
+import { trackArt } from "@/lib/learn/art";
 
 const URL = "/learn";
 const TITLE = "آموزش متنی رایگان طراحی محصول، UX و UI";
@@ -56,8 +58,14 @@ export default function LearnHub() {
         }}
       />
       <main dir="rtl" lang="fa" className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1] font-body">
-        <section className="dot-bg-dark bg-[#1a1714] pt-14 pb-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <section className="dot-bg-dark bg-[#1a1714] pt-14 pb-16 relative overflow-hidden">
+          <div
+            className="hidden md:block absolute top-1/2 end-[6%] -translate-y-1/2 w-[560px] h-[560px] rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle, rgba(124,92,252,0.22), transparent 65%)" }}
+            aria-hidden
+          />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 relative grid md:grid-cols-[1fr_auto] gap-10 items-center">
+            <div>
             <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#a48cff] mb-4" dir="ltr">
               LEARN · {toFa(LEARN_TRACKS.length)} TRACKS
             </div>
@@ -66,6 +74,24 @@ export default function LearnHub() {
               هر دوره چند فصل کوتاه داره و هر درس رو می‌شه توی یک نشست خوند: تعریف‌ها، مثال‌های واقعی، اشتباه‌های رایج
               و یک تمرین کوچیک آخرش. رایگانه و ثبت‌نام نمی‌خواد؛ از هر درسی خواستی شروع کن.
             </p>
+            </div>
+            {/* چهار دوره، روی هم مثل دسته‌کارت */}
+            <div className="hidden md:block relative w-[340px] lg:w-[460px] h-[240px] lg:h-[300px]" aria-hidden>
+              {LEARN_TRACKS.map((t, i) => (
+                <div
+                  key={t.slug}
+                  className="absolute w-[54%] rounded-2xl p-1.5 bg-white shadow-[0_30px_60px_-25px_rgba(0,0,0,0.7)]"
+                  style={{
+                    insetInlineStart: `${i * 15}%`,
+                    top: `${[22, 2, 34, 12][i]}%`,
+                    transform: `rotate(${[-8, 4, -3, 6][i]}deg)`,
+                    zIndex: i + 1,
+                  }}
+                >
+                  <ToolArt art={trackArt(t.slug)} className="rounded-xl" />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -75,6 +101,7 @@ export default function LearnHub() {
             const soon = s.lessons === 0;
             const body = (
               <>
+                <ToolArt art={trackArt(track.slug)} className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 mb-6" />
                 <div className="flex items-center justify-between gap-3 mb-5">
                   <span
                     className="w-11 h-11 rounded-2xl inline-flex items-center justify-center text-white font-black"

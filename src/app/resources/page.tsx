@@ -10,6 +10,7 @@ import ToolHero from "@/components/tools/ToolHero";
 import ToolArt, { type ToolArtKey } from "@/components/tools/ToolArt";
 import { RESOURCE_CATEGORIES, RESOURCE_COUNT } from "@/lib/resources";
 import { LEARN_TRACKS } from "@/lib/learn";
+import { trackArt } from "@/lib/learn/art";
 import { freeResources, type FreeResource } from "@/lib/mock-data";
 import { formatDuration, trackStats } from "@/components/learn/format";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
@@ -18,14 +19,6 @@ const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸�
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc]";
 const CARD = `group flex flex-col rounded-3xl bg-white border border-[#e8e2d9] p-3 hover:border-[#1a1714] transition-colors ${FOCUS}`;
-
-/** تصویر هر دورهٔ متنی */
-const TRACK_ART: Record<string, ToolArtKey> = {
-  ux: "learn-ux",
-  ui: "learn-ui",
-  prompt: "prompts",
-  "personal-brand": "learn-brand",
-};
 
 /** تصویر هر دستهٔ منابع بیرونی */
 const CATEGORY_ART: Record<string, ToolArtKey> = {
@@ -181,7 +174,7 @@ export default async function ResourcesPage() {
                 const st = trackStats(t);
                 return (
                   <Link key={t.slug} href={`/learn/${t.slug}`} className={CARD}>
-                    <ToolArt art={TRACK_ART[t.slug] ?? "book"} />
+                    <ToolArt art={trackArt(t.slug)} />
                     <div className="flex flex-col flex-1 px-3 pt-4 pb-3">
                       <span className="font-body text-xs font-bold mb-2" style={{ color: t.accent }}>
                         {t.level}

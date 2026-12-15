@@ -9,6 +9,8 @@ import LangSwitch from "@/components/LangSwitch";
 import { useLang, useCampaign } from "@/components/Providers";
 import CampaignBanner from "@/components/CampaignBanner";
 import { COMMON } from "@/lib/i18n/dict/common";
+import AvatarArt from "@/components/account/AvatarArt";
+import { AVATAR_COOKIE, readAvatar } from "@/lib/avatars";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -158,6 +160,19 @@ function AccountLink({ dark }: { dark: boolean }) {
   const lang = useLang();
   const name = data?.user?.name?.trim();
   const loggedIn = status === "authenticated";
+  const uid = data?.user?.id;
+  // آواتار انتخابی از کوکی؛ بعد از ذخیرهٔ پروفایل رویداد mui-avatar دوباره می‌خونه‌ش
+  const [avatar, setAvatar] = useState<string | null>(null);
+  useEffect(() => {
+    if (!uid) return;
+    const read = () => {
+      const raw = document.cookie.split("; ").find((c) => c.startsWith(AVATAR_COOKIE + "="))?.split("=")[1];
+      setAvatar(readAvatar(raw ? decodeURIComponent(raw) : undefined, uid));
+    };
+    read();
+    window.addEventListener("mui-avatar", read);
+    return () => window.removeEventListener("mui-avatar", read);
+  }, [uid]);
   const label = loggedIn
     ? lang === "fa" ? "حساب کاربری" : "My account"
     : lang === "fa" ? "ورود / ثبت‌نام" : "Sign in";
@@ -166,13 +181,19 @@ function AccountLink({ dark }: { dark: boolean }) {
       href={loggedIn ? "/dashboard" : "/auth/login"}
       aria-label={label}
       title={label}
-      className={`w-9 h-9 rounded-xl border flex items-center justify-center text-[13px] font-body font-bold transition-colors ${
+      className={`w-9 h-9 rounded-xl border overflow-hidden flex items-center justify-center text-[13px] font-body font-bold transition-colors ${
         dark
           ? "border-white/15 text-white/80 hover:text-white hover:border-white/35"
           : "border-[#e8e2d9] text-[#6b6560] hover:text-[#1a1714] hover:border-[#1a1714]/25"
       }`}
     >
-      {loggedIn && name ? name[0] : <UserRound size={16} />}
+      {loggedIn && avatar ? (
+        <AvatarArt id={avatar} className="w-full h-full" />
+      ) : loggedIn && name ? (
+        name[0]
+      ) : (
+        <UserRound size={16} />
+      )}
     </Link>
   );
 }

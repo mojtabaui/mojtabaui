@@ -422,8 +422,9 @@ const ART: Record<ToolArtKey, ReactNode> = {
     <>
       <path d="M94 100 H126 M194 100 H222" stroke={INK} strokeWidth={2} strokeDasharray="4 5" strokeLinecap="round" />
       <circle cx="66" cy="100" r="28" fill={PAPER} {...s} />
-      <circle cx="66" cy="92" r="8" fill={INK} />
-      <path d="M50 114 q16 -16 32 0" fill="none" {...s} />
+      <circle cx="57" cy="94" r="3" fill={INK} />
+      <circle cx="75" cy="94" r="3" fill={INK} />
+      <path d="M55 106 q11 10 22 0" fill="none" {...s} />
       <rect x="128" y="70" width="64" height="60" rx="12" fill={PAPER} {...s} />
       <rect x="140" y="84" width="40" height="7" rx="3.5" fill={INK} />
       <rect x="140" y="98" width="30" height="6" rx="3" fill={LINE} />

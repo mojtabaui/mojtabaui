@@ -7,6 +7,8 @@ import Footer from "@/components/Footer";
 import LessonBlocks from "@/components/learn/LessonBlocks";
 import LessonToc from "@/components/learn/LessonToc";
 import { FOCUS, lessonHeadings, toFa } from "@/components/learn/format";
+import ToolArt from "@/components/tools/ToolArt";
+import { trackArt } from "@/lib/learn/art";
 import { LEARN_TRACKS, flatLessons, getLesson, getTrack } from "@/lib/learn";
 import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl } from "@/lib/seo";
 
@@ -127,6 +129,7 @@ export default async function LessonPage({ params }: Props) {
             </nav>
 
             <header className="mb-10 pb-8 border-b border-[#e8e2d9]">
+              <ToolArt art={trackArt(track.slug)} className="mb-8 aspect-[16/6] sm:aspect-[16/5]" />
               <p className="text-sm font-bold mb-3" style={{ color: track.accent }}>
                 فصل {toFa(chapterIndex + 1)} · {chapter.title}
               </p>

@@ -1,6 +1,7 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { BookOpen, Key, User, ExternalLink, Clock, CheckCircle } from "lucide-react";
@@ -10,6 +11,12 @@ import { getLang } from "@/lib/i18n/server";
 import { PAGES } from "@/lib/i18n/dict/pages";
 import type { Lang } from "@/lib/i18n";
 import { displayIdentity } from "@/lib/auth/identity";
+import AvatarArt from "@/components/account/AvatarArt";
+import ProfileForm from "@/components/account/ProfileForm";
+import { AVATAR_COOKIE, readAvatar } from "@/lib/avatars";
+
+type Tab = "courses" | "licenses" | "profile";
+const TABS: Tab[] = ["courses", "licenses", "profile"];
 
 const courseColors: Record<string, { color: string; accent: string }> = {
   "ui-infinity": { color: "#FFF0EE", accent: "#dc2626" },
@@ -38,7 +45,7 @@ function PaymentBanner({ status, lang }: { status?: string; lang: Lang }) {
 }
 
 interface Props {
-  searchParams: Promise<{ payment?: string }>;
+  searchParams: Promise<{ payment?: string; tab?: string }>;
 }
 
 export default async function DashboardPage({ searchParams }: Props) {
@@ -51,7 +58,9 @@ export default async function DashboardPage({ searchParams }: Props) {
   // خونده نمی‌شه، و رقم فارسی وسط جمله‌ی انگلیسی هم همین‌طور
   const locale = lang === "fa" ? "fa-IR" : "en-GB";
 
-  const { payment } = await searchParams;
+  const { payment, tab: rawTab } = await searchParams;
+  const tab: Tab = TABS.includes(rawTab as Tab) ? (rawTab as Tab) : "courses";
+  const soon = lang === "fa" ? "به‌زودی" : "Soon";
 
   const user = await prisma.user.findUnique({
     where: { email: session.user.email },
@@ -70,10 +79,13 @@ export default async function DashboardPage({ searchParams }: Props) {
   const totalPaid = user.purchases.reduce((sum, p) => sum + p.amount, 0);
   const joinDate = user.createdAt.toLocaleDateString(locale);
 
-  const sidebarLinks = [
-    { icon: BookOpen, label: t.nav.courses,  active: true  },
-    { icon: Key,      label: t.nav.licenses, active: false },
-    { icon: User,     label: t.nav.profile,  active: false },
+  const avatar = readAvatar((await cookies()).get(AVATAR_COOKIE)?.value, user.id);
+
+  // هر تب آدرس خودش رو داره (?tab=) تا با دکمهٔ برگشت و لینک مستقیم هم کار کنه
+  const sidebarLinks: { tab: Tab; icon: typeof BookOpen; label: string; soon?: boolean }[] = [
+    { tab: "courses",  icon: BookOpen, label: t.nav.courses },
+    { tab: "licenses", icon: Key,      label: t.nav.licenses, soon: true },
+    { tab: "profile",  icon: User,     label: t.nav.profile },
   ];
 
   return (
@@ -87,30 +99,42 @@ export default async function DashboardPage({ searchParams }: Props) {
             <aside className="lg:col-span-1">
               <div className="bg-white border border-[#e8e2d9] rounded-2xl p-5 sticky top-24 shadow-sm">
                 <div className="flex items-center gap-3 mb-6 pb-6 border-b border-[#f0ebe4]">
-                  <div className="w-11 h-11 rounded-xl bg-[#f7f4ef] border border-[#e8e2d9] flex items-center justify-center">
-                    <span className="font-body font-bold text-[#1a1714] text-base">
-                      {user.name.charAt(0)}
-                    </span>
-                  </div>
-                  <div>
+                  <Link href="/dashboard?tab=profile" aria-label={t.nav.profile} className="shrink-0">
+                    <AvatarArt id={avatar} className="w-11 h-11 rounded-xl" />
+                  </Link>
+                  <div className="min-w-0">
                     <div className="font-body font-semibold text-[#1a1714] text-sm">{user.name}</div>
-                    <div className="font-body text-[#a09990] text-xs" dir="ltr">{displayIdentity(user)}</div>
+                    <div className="font-body text-[#a09990] text-xs truncate" dir="ltr">{displayIdentity(user)}</div>
                   </div>
                 </div>
                 <nav className="space-y-1">
-                  {sidebarLinks.map((link) => (
-                    <button
-                      key={link.label}
-                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-body transition-all text-start ${
-                        link.active
-                          ? "bg-[#1a1714] text-white"
-                          : "text-[#6b6560] hover:text-[#1a1714] hover:bg-[#f7f4ef]"
-                      }`}
-                    >
-                      <link.icon size={16} />
-                      {link.label}
-                    </button>
-                  ))}
+                  {sidebarLinks.map((link) => {
+                    const active = link.tab === tab;
+                    return (
+                      <Link
+                        key={link.tab}
+                        href={link.tab === "courses" ? "/dashboard" : `/dashboard?tab=${link.tab}`}
+                        aria-current={active ? "page" : undefined}
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-body transition-all text-start ${
+                          active
+                            ? "bg-[#1a1714] text-white"
+                            : "text-[#6b6560] hover:text-[#1a1714] hover:bg-[#f7f4ef]"
+                        }`}
+                      >
+                        <link.icon size={16} />
+                        {link.label}
+                        {link.soon && (
+                          <span
+                            className={`ms-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                              active ? "bg-white/15 text-white" : "bg-[#f3efff] text-[#5b3fd4]"
+                            }`}
+                          >
+                            {soon}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
                   <LogoutButton />
                 </nav>
               </div>
@@ -118,6 +142,33 @@ export default async function DashboardPage({ searchParams }: Props) {
 
             {/* Content */}
             <div className="lg:col-span-3 space-y-8">
+              {tab === "profile" ? (
+                <>
+                  <div>
+                    <h1 className="font-body font-bold text-2xl text-[#1a1714]">{t.nav.profile}</h1>
+                    <p className="text-[#a09990] font-body text-sm mt-1">{t.memberSince(joinDate)}</p>
+                  </div>
+                  <ProfileForm lang={lang} initialName={user.name} initialAvatar={avatar} identity={displayIdentity(user)} />
+                </>
+              ) : tab === "licenses" ? (
+                <>
+                  <div>
+                    <h1 className="font-body font-bold text-2xl text-[#1a1714]">{t.nav.licenses}</h1>
+                  </div>
+                  <div className="bg-white border border-dashed border-[#d9d1c5] rounded-2xl p-10 text-center">
+                    <span className="inline-flex w-12 h-12 rounded-2xl bg-[#f3efff] text-[#5b3fd4] items-center justify-center mb-4">
+                      <Key size={20} aria-hidden />
+                    </span>
+                    <div className="font-body font-bold text-[#1a1714] mb-2">{soon}</div>
+                    <p className="font-body text-sm text-[#8a837b] leading-7 max-w-md mx-auto">
+                      {lang === "fa"
+                        ? "مدیریت لایسنس‌ها به‌زودی این‌جا میاد. فعلاً کلید اسپات‌پلیر هر دوره زیر همون دوره در «دوره‌های من» هست."
+                        : "Licence management is coming here soon. For now, each course's SpotPlayer key sits under the course in My courses."}
+                    </p>
+                  </div>
+                </>
+              ) : (
+              <>
               <div>
                 <h1 className="font-body font-bold text-2xl text-[#1a1714]">
                   {t.greeting(user.name.split(" ")[0])}
@@ -273,7 +324,8 @@ export default async function DashboardPage({ searchParams }: Props) {
                 )}
               </div>
 
-              {/* Browse more */}
+              {/* دعوت به دورهٔ بیشتر؛ وقتی هنوز خریدی نیست، دکمهٔ بالا همین کار رو می‌کنه */}
+              {user.purchases.length > 0 && (
               <div className="bg-[#1a1714] rounded-2xl p-6 text-center">
                 <div className="text-white/60 font-body text-sm mb-1">{t.more.title}</div>
                 <p className="text-white/30 font-body text-xs mb-4">{t.more.body}</p>
@@ -284,6 +336,9 @@ export default async function DashboardPage({ searchParams }: Props) {
                   {t.more.button}
                 </Link>
               </div>
+              )}
+              </>
+              )}
             </div>
           </div>
         </div>
