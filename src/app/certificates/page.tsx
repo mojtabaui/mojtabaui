@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import Image from "next/image";
 import CertificateLookup from "@/components/CertificateLookup";
 import FadeIn from "@/components/FadeIn";
-import ParallaxY from "@/components/ParallaxY";
+import PageHero, { HeroArt } from "@/components/PageHero";
 import { getLang } from "@/lib/i18n/server";
 import { PAGES } from "@/lib/i18n/dict/pages";
 
@@ -26,29 +26,7 @@ export default async function CertificatesPage() {
       <main className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1]">
 
         {/* Header */}
-        <section className="dot-bg pt-16 pb-10 relative overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-            <ParallaxY speed={50}>
-              <span
-                className="font-display font-black leading-none block text-[#1a1714]"
-                style={{ fontSize: "clamp(7rem, 20vw, 15rem)", opacity: 0.035 }}
-              >
-                VERIFY
-              </span>
-            </ParallaxY>
-          </div>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center relative">
-            <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#7c5cfc] mb-4">
-              CERTIFICATE
-            </div>
-            <h1 className="font-body font-black text-4xl md:text-5xl text-[#1a1714] leading-[1.25] mb-4">
-              {t.title}
-            </h1>
-            <p className="text-[#6b6560] font-body text-lg max-w-lg mx-auto leading-relaxed">
-              {t.body}
-            </p>
-          </div>
-        </section>
+        <PageHero eyebrow="CERTIFICATE" title={t.title} body={t.body} aside={<HeroArt art="certificate" />} />
 
         {/* Lookup + info */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">

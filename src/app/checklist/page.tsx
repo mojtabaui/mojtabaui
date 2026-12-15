@@ -1,10 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Send, ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FadeIn from "@/components/FadeIn";
 import ParallaxY from "@/components/ParallaxY";
+import PageHero, { HeroPhoto } from "@/components/PageHero";
 import MarqueeBand from "@/components/MarqueeBand";
 import ChecklistTracks from "@/components/ChecklistTracks";
 import { tracks, totalItemsOf } from "@/lib/checklist";
@@ -34,66 +34,17 @@ export default async function ChecklistPage() {
       <main className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1]">
 
         {/* Header */}
-        <section className="dot-bg pt-16 pb-12 relative overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-start pointer-events-none select-none overflow-hidden">
-            <ParallaxY speed={50}>
-              <span
-                className="font-display font-black leading-none block text-[#1a1714]"
-                style={{ fontSize: "clamp(8rem, 22vw, 17rem)", opacity: 0.035, marginRight: "-1.5rem" }}
-              >
-                PATH
-              </span>
-            </ParallaxY>
-          </div>
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
-            <div className="flex items-end justify-between gap-8 flex-wrap">
-              <FadeIn className="max-w-2xl">
-                <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#7c5cfc] mb-4">
-                  LEARNING PATH
-                </div>
-                <h1 className="font-body font-black text-4xl md:text-5xl text-[#1a1714] leading-[1.25] mb-4">
-                  {t.title}
-                </h1>
-                <p className="text-[#6b6560] font-body text-lg leading-relaxed">
-                  {t.body}
-                </p>
-              </FadeIn>
-
-              <FadeIn delay={0.1} className="w-full max-w-[320px]">
-                <div className="relative w-full aspect-[3/2] rounded-3xl overflow-hidden border border-[#e8e2d9] shadow-[0_24px_50px_-30px_rgba(26,23,20,0.5)] bg-white">
-                  <Image
-                    src="/images/checklist-hero.jpg"
-                    alt=""
-                    fill
-                    priority
-                    sizes="320px"
-                    className="object-cover"
-                  />
-                </div>
-              </FadeIn>
-            </div>
-
-            {/* آمار */}
-            <FadeIn delay={0.12}>
-              <div className="grid grid-cols-3 max-w-md bg-white border border-[#e8e2d9] rounded-3xl overflow-hidden mt-10">
-                {[
-                  { num: num(tracks.length), label: t.stats.tracks },
-                  { num: num(totalStages), label: t.stats.stages },
-                  { num: num(totalItems), label: t.stats.items },
-                ].map((s, i) => (
-                  <div
-                    key={s.label}
-                    className={`px-5 py-5 text-center ${i < 2 ? "border-e border-[#f0ebe4]" : ""}`}
-                  >
-                    <div className="font-display font-black text-2xl text-[#1a1714]">{s.num}</div>
-                    <div className="font-body text-[#a09990] text-xs mt-1">{s.label}</div>
-                  </div>
-                ))}
-              </div>
-            </FadeIn>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="LEARNING PATH"
+          title={t.title}
+          body={t.body}
+          stats={[
+            { num: num(tracks.length), label: t.stats.tracks },
+            { num: num(totalStages), label: t.stats.stages },
+            { num: num(totalItems), label: t.stats.items },
+          ]}
+          aside={<HeroPhoto src="/images/checklist-hero.jpg" />}
+        />
 
         <MarqueeBand />
 

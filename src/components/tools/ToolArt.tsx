@@ -34,7 +34,9 @@ export type ToolArtKey =
   | "ai-tools"
   | "video"
   | "voice"
-  | "book";
+  | "book"
+  | "certificate"
+  | "graduates";
 
 const INK = "#1a1714";
 const PURPLE = "#7c5cfc";
@@ -604,6 +606,29 @@ const ART: Record<ToolArtKey, ReactNode> = {
       <path d="M176 80 q28 -10 60 -4 M176 98 q28 -10 60 -4" fill="none" stroke={PURPLE} strokeWidth={5} strokeLinecap="round" opacity={0.45} />
       <path d="M214 40 v52 l11 -9 l11 9 v-52 z" fill="#e0783f" {...s} />
       <Spark x={52} y={44} r={8} color={INK} />
+    </>
+  ),
+  certificate: (
+    <>
+      <rect x="70" y="40" width="180" height="120" rx="10" fill={PAPER} {...s} />
+      <rect x="82" y="52" width="156" height="96" rx="5" fill="none" stroke={LINE} strokeWidth={2} />
+      <path d="M112 76 h96" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      <path d="M124 96 h72 M134 110 h52" fill="none" stroke={LINE} strokeWidth={5} strokeLinecap="round" />
+      <path d="M212 148 l-8 32 l16 -10 l16 10 l-8 -32" fill="#e0783f" {...s} />
+      <circle cx="220" cy="138" r="19" fill={PURPLE} {...s} />
+      <path d="M211 138 l6 6 l11 -12" fill="none" stroke={PAPER} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+      <Spark x={50} y={40} r={7} color={INK} />
+    </>
+  ),
+  graduates: (
+    <>
+      <ellipse cx="160" cy="166" rx="74" ry="7" fill={LINE} opacity={0.6} />
+      <path d="M116 104 v32 q44 26 88 0 v-32" fill={SOFT} {...s} />
+      <path d="M160 58 l88 36 l-88 36 l-88 -36 z" fill={INK} {...s} />
+      <path d="M248 94 v38" fill="none" {...s} />
+      <path d="M241 132 h14 l-3 20 h-8 z" fill="#e0783f" {...s} />
+      <Spark x={60} y={50} r={8} />
+      <Spark x={270} y={56} r={5} color={INK} />
     </>
   ),
 };

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, BookOpen, Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero, { HeroArtStack } from "@/components/PageHero";
 import { LEARN_TRACKS } from "@/lib/learn";
 import { JsonLd, ORG_ID, WEBSITE_ID, absoluteUrl } from "@/lib/seo";
 import { FOCUS, formatDuration, toFa, trackStats } from "@/components/learn/format";
@@ -58,42 +59,12 @@ export default function LearnHub() {
         }}
       />
       <main dir="rtl" lang="fa" className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1] font-body">
-        <section className="dot-bg-dark bg-[#1a1714] pt-14 pb-16 relative overflow-hidden">
-          <div
-            className="hidden md:block absolute top-1/2 end-[6%] -translate-y-1/2 w-[560px] h-[560px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(circle, rgba(124,92,252,0.22), transparent 65%)" }}
-            aria-hidden
-          />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 relative grid md:grid-cols-[1fr_auto] gap-10 items-center">
-            <div>
-            <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#a48cff] mb-4" dir="ltr">
-              LEARN · {toFa(LEARN_TRACKS.length)} TRACKS
-            </div>
-            <h1 className="font-black text-3xl md:text-5xl text-white leading-[1.3] mb-4">آموزش متنی</h1>
-            <p className="text-white/65 text-lg leading-loose max-w-2xl">
-              هر دوره چند فصل کوتاه داره و هر درس رو می‌شه توی یک نشست خوند: تعریف‌ها، مثال‌های واقعی، اشتباه‌های رایج
-              و یک تمرین کوچیک آخرش. رایگانه و ثبت‌نام نمی‌خواد؛ از هر درسی خواستی شروع کن.
-            </p>
-            </div>
-            {/* چهار دوره، روی هم مثل دسته‌کارت */}
-            <div className="hidden md:block relative w-[340px] lg:w-[460px] h-[240px] lg:h-[300px]" aria-hidden>
-              {LEARN_TRACKS.map((t, i) => (
-                <div
-                  key={t.slug}
-                  className="absolute w-[54%] rounded-2xl p-1.5 bg-white shadow-[0_30px_60px_-25px_rgba(0,0,0,0.7)]"
-                  style={{
-                    insetInlineStart: `${i * 15}%`,
-                    top: `${[22, 2, 34, 12][i]}%`,
-                    transform: `rotate(${[-8, 4, -3, 6][i]}deg)`,
-                    zIndex: i + 1,
-                  }}
-                >
-                  <ToolArt art={trackArt(t.slug)} className="rounded-xl" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow={`LEARN · ${toFa(LEARN_TRACKS.length)} TRACKS`}
+          title="آموزش متنی"
+          body="هر دوره چند فصل کوتاه داره و هر درس رو می‌شه توی یک نشست خوند: تعریف‌ها، مثال‌های واقعی، اشتباه‌های رایج و یک تمرین کوچیک آخرش. رایگانه و ثبت‌نام نمی‌خواد؛ از هر درسی خواستی شروع کن."
+          aside={<HeroArtStack arts={LEARN_TRACKS.map((t) => trackArt(t.slug))} />}
+        />
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {LEARN_TRACKS.map((track, i) => {

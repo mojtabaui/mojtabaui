@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Check, ChevronLeft, ChevronRight, Eye, ExternalLink, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero, { HeroFrame } from "@/components/PageHero";
 import ComponentArt from "@/components/ui-encyclopedia/ComponentArt";
 import Keys from "@/components/ui-encyclopedia/Keys";
 import { SPECIMENS } from "@/components/ui-encyclopedia/registry";
@@ -204,56 +205,35 @@ export default async function ComponentPage({ params }: Props) {
       />
       <main className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1] font-body">
         {/* هیرو */}
-        <section className="dot-bg-dark bg-[#1a1714] pt-10 pb-14 relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 relative grid lg:grid-cols-[minmax(0,1fr)_420px] gap-10 items-center">
-            <div>
-              <nav aria-label="مسیر صفحه" className="mb-8">
-                <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/50">
-                  <li>
-                    <Link href="/components" className={`hover:text-white transition-colors rounded ${FOCUS}`}>
-                      دانشنامهٔ کامپوننت‌ها
-                    </Link>
-                  </li>
-                  <li aria-hidden>
-                    <ChevronLeft size={14} />
-                  </li>
-                  <li>
-                    <Link href={`/components#${cat.id}`} className={`hover:text-white transition-colors rounded ${FOCUS}`}>
-                      {cat.title}
-                    </Link>
-                  </li>
-                  <li aria-hidden>
-                    <ChevronLeft size={14} />
-                  </li>
-                  <li aria-current="page" className="text-white/80">
-                    {c.nameFa}
-                  </li>
-                </ol>
-              </nav>
-              <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#a48cff] mb-4" dir="ltr">
-                COMPONENTS · {cat.en}
+        <PageHero
+          crumbs={[
+            { href: "/components", label: "دانشنامهٔ کامپوننت‌ها" },
+            { href: `/components#${cat.id}`, label: cat.title },
+            { label: c.nameFa },
+          ]}
+          eyebrow={`COMPONENTS · ${cat.en}`}
+          title={c.nameFa}
+          sub={c.nameEn}
+          body={c.definition}
+          aside={
+            <HeroFrame>
+              <div className="rounded-[20px] bg-[#FAF6F1]">
+                <ComponentArt slug={c.slug} />
               </div>
-              <h1 className="font-black text-4xl md:text-6xl text-white leading-[1.2] mb-3">{c.nameFa}</h1>
-              <p className="font-display text-xl md:text-2xl text-white/40 mb-6" dir="ltr">
-                {c.nameEn}
-              </p>
-              <p className="text-white/70 text-lg leading-loose max-w-2xl mb-6">{c.definition}</p>
-              {aliases.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm text-white/40">اسم‌های دیگه:</span>
-                  {aliases.map((a) => (
-                    <bdi key={a} className="rounded-full border border-white/15 px-3 py-1 text-sm text-white/70">
-                      {a}
-                    </bdi>
-                  ))}
-                </div>
-              )}
+            </HeroFrame>
+          }
+        >
+          {aliases.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm text-[#8a8279]">اسم‌های دیگه:</span>
+              {aliases.map((a) => (
+                <bdi key={a} className="rounded-full border border-[#e3dbcf] bg-white px-3 py-1 text-sm text-[#4a4540]">
+                  {a}
+                </bdi>
+              ))}
             </div>
-            <div className="rounded-3xl bg-[#FAF6F1] p-3 hidden sm:block">
-              <ComponentArt slug={c.slug} />
-            </div>
-          </div>
-        </section>
+          )}
+        </PageHero>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
           {/* فهرست مطالب */}

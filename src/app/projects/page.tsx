@@ -7,7 +7,7 @@ import { ExternalLink, Send, Layers, ArrowLeft, ArrowRight, Monitor, ClipboardLi
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FadeIn from "@/components/FadeIn";
-import ParallaxY from "@/components/ParallaxY";
+import PageHero, { HeroPhotoStack } from "@/components/PageHero";
 import { studentProjects, type StudentProject } from "@/lib/mock-data";
 import { useLang } from "@/components/Providers";
 import { PAGES } from "@/lib/i18n/dict/pages";
@@ -36,38 +36,16 @@ export default function ProjectsPage() {
       <main className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1]">
 
         {/* Header */}
-        <section className="dot-bg pt-16 pb-12 relative overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-start pointer-events-none select-none overflow-hidden">
-            <ParallaxY speed={50}>
-              <span
-                className="font-display font-black leading-none block text-[#1a1714]"
-                style={{ fontSize: "clamp(8rem, 22vw, 17rem)", opacity: 0.035, marginRight: "-1.5rem" }}
-              >
-                WORK
-              </span>
-            </ParallaxY>
-          </div>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
-            <div className="flex items-end justify-between gap-8 flex-wrap">
-              <FadeIn className="max-w-xl">
-                <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#7c5cfc] mb-4">
-                  STUDENT WORK
-                </div>
-                <h1 className="font-body font-black text-4xl md:text-5xl text-[#1a1714] leading-[1.25] mb-4">
-                  {t.title}
-                </h1>
-                <p className="text-[#6b6560] font-body text-lg leading-relaxed">
-                  {t.body}
-                </p>
-              </FadeIn>
-              <div className="font-display font-black text-[#1a1714]/[0.07] text-7xl leading-none select-none">
-                {lang === "fa"
-                  ? String(projects.length).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])
-                  : projects.length}
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow={`STUDENT WORK · ${lang === "fa" ? String(projects.length).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]) : projects.length}`}
+          title={t.title}
+          body={t.body}
+          aside={
+            <HeroPhotoStack
+              srcs={projects.flatMap((p) => (p.coverImage ? [p.coverImage] : [])).slice(0, 3)}
+            />
+          }
+        />
 
         {/* Filter tabs */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 mb-10">

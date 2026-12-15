@@ -155,7 +155,7 @@ export default async function ResourcesPage() {
         />
 
         {/* ویژه: منابع آموزشی خودِ مدرسه */}
-        <section id="ours" className="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative scroll-mt-24">
+        <section id="ours" className="max-w-7xl mx-auto px-4 sm:px-6 mt-10 relative scroll-mt-24">
           <div className="rounded-[32px] bg-[#f3efff] border border-[#e0d6ff] p-5 sm:p-8 lg:p-10">
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1a1714] text-white font-body text-xs font-bold px-3 py-1.5">

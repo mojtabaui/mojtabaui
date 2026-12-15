@@ -4,7 +4,7 @@ import { Clock, ChevronLeft, Calendar } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FadeIn from "@/components/FadeIn";
-import ParallaxY from "@/components/ParallaxY";
+import PageHero, { HeroArt } from "@/components/PageHero";
 import MarqueeBand from "@/components/MarqueeBand";
 import { articles } from "@/lib/mock-data";
 import { getLang } from "@/lib/i18n/server";
@@ -29,48 +29,20 @@ export default async function ArticlesPage() {
       <main className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1]">
 
         {/* Header */}
-        <section className="dot-bg pt-16 pb-12 relative overflow-hidden">
-          {/* واژه‌ی تزئینیِ بزرگ پس‌زمینه، با پارالاکس */}
-          <div className="absolute inset-0 flex items-center justify-start pointer-events-none select-none overflow-hidden">
-            <ParallaxY speed={50}>
-              <span
-                className="font-display font-black leading-none block text-[#1a1714]"
-                style={{ fontSize: "clamp(8rem, 22vw, 17rem)", opacity: 0.035, marginRight: "-1.5rem" }}
-              >
-                JOURNAL
-              </span>
-            </ParallaxY>
-          </div>
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
-            <div className="flex items-end justify-between gap-8 flex-wrap">
-              <FadeIn className="max-w-xl">
-                <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#7c5cfc] mb-4">
-                  JOURNAL
-                </div>
-                <h1 className="font-body font-black text-4xl md:text-5xl text-[#1a1714] leading-[1.25] mb-4">
-                  {t.title}
-                </h1>
-                <p className="text-[#6b6560] font-body text-lg leading-relaxed">
-                  {t.body}
-                </p>
-                {/* مقاله‌ها ترجمه نشدن. توی نسخه‌ی انگلیسی همین‌جا صریح گفته
-                    می‌شه، به‌جای اینکه کسی روی تیتر انگلیسی کلیک کنه و به متن
-                    فارسی برسه. */}
-                {t.persianOnly && (
-                  <p className="mt-4 inline-block rounded-xl border border-[#e8e2d9] bg-white/70 px-4 py-2.5 font-body text-sm text-[#6b6560] leading-relaxed">
-                    {t.persianOnly}
-                  </p>
-                )}
-              </FadeIn>
-              <ParallaxY speed={26}>
-                <div className="font-display font-black text-[#1a1714]/[0.07] text-7xl leading-none select-none">
-                  {String(articles.length).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])}
-                </div>
-              </ParallaxY>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow={`JOURNAL · ${num(articles.length)}`}
+          title={t.title}
+          body={t.body}
+          aside={<HeroArt art="blogs" />}
+        >
+          {/* مقاله‌ها ترجمه نشدن. توی نسخه‌ی انگلیسی همین‌جا صریح گفته می‌شه،
+              به‌جای اینکه کسی روی تیتر انگلیسی کلیک کنه و به متن فارسی برسه. */}
+          {t.persianOnly && (
+            <p className="inline-block rounded-xl border border-[#e8e2d9] bg-white/70 px-4 py-2.5 font-body text-sm text-[#6b6560] leading-relaxed">
+              {t.persianOnly}
+            </p>
+          )}
+        </PageHero>
 
         {/* Featured */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-4">
