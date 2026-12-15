@@ -86,11 +86,11 @@ export default function RobotypePromo({
         className={
           panel
             ? "relative grid grid-cols-1 items-center gap-10 px-5 py-10 sm:px-10 md:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14"
-            : "relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16"
+            : "relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14"
         }
       >
         <FadeIn>
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5">
+          <div className={`${panel ? "mb-7" : "mb-5"} inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5`}>
             <span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />
             <span className="font-body text-xs text-white/70">{c.badge}</span>
           </div>
@@ -103,7 +103,7 @@ export default function RobotypePromo({
           <h2 className="mt-4 font-body text-2xl font-extrabold leading-snug md:text-3xl">{c.title}</h2>
           <p className="mt-4 max-w-xl font-body text-base leading-loose text-white/60">{c.lede}</p>
 
-          <dl className="mt-9 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3">
+          <dl className={`${panel ? "mt-9" : "mt-7"} grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3`}>
             {c.facts.map((f) => (
               <div key={f.k} className={`${panel ? "bg-[#0d0b0a]" : "bg-[#0a0908]"} px-5 py-4`}>
                 <dt className="font-body text-sm font-bold">{fill(f.k)}</dt>
@@ -113,7 +113,7 @@ export default function RobotypePromo({
           </dl>
 
           {/* قیمت و ظرفیت — همان دو خبری که لندینگ بالای صفحه دارد */}
-          <div className="mt-9 flex flex-wrap items-end gap-x-8 gap-y-5">
+          <div className={`${panel ? "mt-9" : "mt-7"} flex flex-wrap items-end gap-x-8 gap-y-5`}>
             <div>
               <p className="flex flex-wrap items-baseline gap-x-2 font-body">
                 <span className="text-3xl font-light tabular-nums">{offer?.price ?? tier.price}</span>
@@ -152,7 +152,7 @@ export default function RobotypePromo({
           </div>
 
           {/* شمار شرکت‌کننده‌ها — یک خط، نه یک کارت: خبر است، نه ادعا */}
-          <p className="mt-7 font-body text-sm text-white/70">{fill(c.students)}</p>
+          <p className={`${panel ? "mt-7" : "mt-5"} font-body text-sm text-white/70`}>{fill(c.students)}</p>
 
           <Link
             href="/robotype"
@@ -171,8 +171,10 @@ export default function RobotypePromo({
               alt={c.posterAlt}
               width={900}
               height={1350}
-              sizes="(min-width: 1024px) 520px, 100vw"
-              className="aspect-[4/5] w-full object-cover object-[50%_40%] transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-[2/3]"
+              sizes={panel ? "(min-width: 1024px) 520px, 100vw" : "(min-width: 1024px) 420px, 100vw"}
+              className={`w-full object-cover object-[50%_40%] transition-transform duration-700 group-hover:scale-[1.03] ${
+                panel ? "aspect-[4/5] lg:aspect-[2/3]" : "aspect-[4/3] lg:aspect-[4/5]"
+              }`}
             />
           </Link>
         </FadeIn>
