@@ -12,6 +12,8 @@ model User {
   phone     String?  @unique
   name      String
   password  String
+  /// آواتار انتخابی از بین تصویرسازی‌های سایت (a1 تا a12)؛ خالی یعنی پیش‌فرض
+  avatar    String?
   role      Role     @default(USER)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

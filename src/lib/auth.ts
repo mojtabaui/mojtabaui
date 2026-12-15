@@ -6,11 +6,12 @@ import type { NextAuthOptions } from "next-auth";
 import { parseIdentity, normalizePhone, phoneEmail } from "@/lib/auth/identity";
 import { OTP_COOKIE, readCookie, verifyOtp } from "@/lib/auth/otp";
 import { smsEnabled } from "@/lib/auth/sms";
+import { isAvatarId } from "@/lib/avatars";
 
-type AuthUser = { id: string; email: string; name: string; role: string; phone: string | null };
+type AuthUser = { id: string; email: string; name: string; role: string; phone: string | null; avatar: string | null };
 
-function toAuthUser(u: { id: string; email: string; name: string; role: string; phone: string | null }): AuthUser {
-  return { id: u.id, email: u.email, name: u.name, role: u.role, phone: u.phone };
+function toAuthUser(u: { id: string; email: string; name: string; role: string; phone: string | null; avatar?: string | null }): AuthUser {
+  return { id: u.id, email: u.email, name: u.name, role: u.role, phone: u.phone, avatar: u.avatar ?? null };
 }
 
 export const authOptions: NextAuthOptions = {
@@ -78,15 +79,20 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async jwt({ token, user, trigger, session }) {
-      // ویرایش پروفایل: فقط اسم از سمت کاربر عوض می‌شه، بقیهٔ توکن دست‌نخورده
-      if (trigger === "update" && typeof session?.name === "string") {
-        const name = session.name.trim();
-        if (name.length >= 2 && name.length <= 60) token.name = name;
+      // ویرایش پروفایل: فقط اسم و آواتار از سمت کاربر عوض می‌شن، بقیهٔ توکن دست‌نخورده.
+      // خودِ ذخیره توی دیتابیس کار /api/account هست؛ این‌جا فقط توکن هم‌گام می‌شه.
+      if (trigger === "update") {
+        if (typeof session?.name === "string") {
+          const name = session.name.trim();
+          if (name.length >= 2 && name.length <= 60) token.name = name;
+        }
+        if (isAvatarId(session?.avatar)) token.avatar = session.avatar;
       }
       if (user) {
         token.id = user.id;
         token.role = (user as { role?: string }).role;
         token.phone = (user as { phone?: string | null }).phone ?? null;
+        token.avatar = (user as { avatar?: string | null }).avatar ?? null;
       }
       return token;
     },
@@ -95,6 +101,7 @@ export const authOptions: NextAuthOptions = {
         session.user.id = token.id as string;
         session.user.role = token.role as string;
         session.user.phone = (token.phone as string | null) ?? null;
+        session.user.avatar = (token.avatar as string | null) ?? null;
       }
       return session;
     },

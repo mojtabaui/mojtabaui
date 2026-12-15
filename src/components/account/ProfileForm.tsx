@@ -75,8 +75,7 @@ export default function ProfileForm({
     }
     setState("saved");
     // اسم توی توکن هم به‌روز بشه تا نوار بالا درست نشونش بده
-    await update?.({ name: clean }).catch(() => {});
-    window.dispatchEvent(new Event("mui-avatar"));
+    await update?.({ name: clean, avatar }).catch(() => {});
     router.refresh();
   }
 

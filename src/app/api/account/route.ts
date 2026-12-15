@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { AVATAR_COOKIE, isAvatarId } from "@/lib/avatars";
+import { isAvatarId } from "@/lib/avatars";
 
-/** ویرایش پروفایل: اسم توی دیتابیس، آواتار توی کوکی (توضیحش در lib/avatars) */
+/** ویرایش پروفایل: اسم و آواتار */
 export async function PATCH(req: Request) {
   const session = await getServerSession(authOptions);
   const userId = session?.user?.id;
@@ -21,16 +21,10 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "avatar" }, { status: 400 });
   }
 
-  if (name) await prisma.user.update({ where: { id: userId }, data: { name } });
+  const data: { name?: string; avatar?: string } = {};
+  if (name) data.name = name;
+  if (isAvatarId(body.avatar)) data.avatar = body.avatar;
+  if (Object.keys(data).length) await prisma.user.update({ where: { id: userId }, data });
 
-  const res = NextResponse.json({ ok: true });
-  if (isAvatarId(body.avatar)) {
-    res.cookies.set(AVATAR_COOKIE, `${userId}.${body.avatar}`, {
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-    });
-  }
-  return res;
+  return NextResponse.json({ ok: true });
 }

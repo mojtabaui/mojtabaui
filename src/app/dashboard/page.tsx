@@ -1,10 +1,9 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { BookOpen, Key, User, ExternalLink, Clock, CheckCircle } from "lucide-react";
+import { BookOpen, Key, User, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import LogoutButton from "@/components/LogoutButton";
 import { getLang } from "@/lib/i18n/server";
@@ -13,7 +12,7 @@ import type { Lang } from "@/lib/i18n";
 import { displayIdentity } from "@/lib/auth/identity";
 import AvatarArt from "@/components/account/AvatarArt";
 import ProfileForm from "@/components/account/ProfileForm";
-import { AVATAR_COOKIE, readAvatar } from "@/lib/avatars";
+import { resolveAvatar } from "@/lib/avatars";
 
 type Tab = "courses" | "licenses" | "profile";
 const TABS: Tab[] = ["courses", "licenses", "profile"];
@@ -79,7 +78,7 @@ export default async function DashboardPage({ searchParams }: Props) {
   const totalPaid = user.purchases.reduce((sum, p) => sum + p.amount, 0);
   const joinDate = user.createdAt.toLocaleDateString(locale);
 
-  const avatar = readAvatar((await cookies()).get(AVATAR_COOKIE)?.value, user.id);
+  const avatar = resolveAvatar(user.avatar, user.id);
 
   // هر تب آدرس خودش رو داره (?tab=) تا با دکمهٔ برگشت و لینک مستقیم هم کار کنه
   const sidebarLinks: { tab: Tab; icon: typeof BookOpen; label: string; soon?: boolean }[] = [
@@ -162,8 +161,8 @@ export default async function DashboardPage({ searchParams }: Props) {
                     <div className="font-body font-bold text-[#1a1714] mb-2">{soon}</div>
                     <p className="font-body text-sm text-[#8a837b] leading-7 max-w-md mx-auto">
                       {lang === "fa"
-                        ? "مدیریت لایسنس‌ها به‌زودی این‌جا میاد. فعلاً کلید اسپات‌پلیر هر دوره زیر همون دوره در «دوره‌های من» هست."
-                        : "Licence management is coming here soon. For now, each course's SpotPlayer key sits under the course in My courses."}
+                        ? "کلید اسپات‌پلیر به‌زودی همین‌جا نمایش داده می‌شه. فعلاً کلید هر دوره بعد از خرید در تلگرام برات ارسال شده."
+                        : "Your SpotPlayer key will show here soon. For now, each course's key has been sent to you on Telegram."}
                     </p>
                   </div>
                 </>
@@ -247,7 +246,6 @@ export default async function DashboardPage({ searchParams }: Props) {
                 ) : (
                   <div className="space-y-4">
                     {user.purchases.map((purchase) => {
-                      const license = user.licenses.find((l) => l.courseId === purchase.courseId);
                       const c = courseColors[purchase.course.slug] ?? { color: "#F5F0FF", accent: "#7c5cfc" };
                       const purchaseDate = purchase.createdAt.toLocaleDateString(locale);
 
@@ -276,42 +274,23 @@ export default async function DashboardPage({ searchParams }: Props) {
                             </div>
                           </div>
 
-                          {license ? (
-                            <div className="bg-[#FAF6F1] border border-[#e8e2d9] rounded-xl p-4">
-                              <div className="flex items-center gap-2 mb-2">
-                                <Key size={13} className="text-[#7c5cfc]" />
-                                <span className="font-body text-xs text-[#6b6560] font-semibold">{t.license}</span>
+                          {/* نمایش کلید توی پنل هنوز آماده نیست؛ کلید بعد از خرید در تلگرام فرستاده می‌شه */}
+                          <div className="bg-[#FAF6F1] border border-[#e8e2d9] rounded-xl p-4 flex items-start gap-3">
+                            <span className="w-8 h-8 rounded-lg bg-[#f3efff] text-[#5b3fd4] flex items-center justify-center shrink-0">
+                              <Key size={14} aria-hidden />
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-2 mb-1">
+                                <span className="font-body text-sm font-semibold text-[#1a1714]">{t.license}</span>
+                                <span className="rounded-full bg-[#f3efff] text-[#5b3fd4] font-body text-[10px] font-bold px-2 py-0.5">{soon}</span>
                               </div>
-                              <div
-                                className="font-body text-sm text-[#1a1714] tracking-wider mb-3 bg-white border border-[#e8e2d9] rounded-lg px-3 py-2 select-all text-start"
-                                dir="ltr"
-                              >
-                                {license.licenseKey}
-                              </div>
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-1.5 text-[#a09990] text-xs font-body">
-                                  <Clock size={11} />
-                                  {t.expires}{" "}
-                                  {license.expiresAt
-                                    ? license.expiresAt.toLocaleDateString(locale)
-                                    : t.lifetime}
-                                </div>
-                                <a
-                                  href="https://spotplayer.ir"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[#7c5cfc] hover:text-[#5b3fd4] text-xs font-body transition-colors"
-                                >
-                                  {t.spotplayer}
-                                  <ExternalLink size={11} />
-                                </a>
-                              </div>
+                              <p className="font-body text-xs text-[#6b6560] leading-6">
+                                {lang === "fa"
+                                  ? "کلید اسپات‌پلیر به‌زودی همین‌جا نمایش داده می‌شه. فعلاً کلیدت در تلگرام برات ارسال شده."
+                                  : "Your SpotPlayer key will show here soon. For now, it has been sent to you on Telegram."}
+                              </p>
                             </div>
-                          ) : (
-                            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs font-body text-amber-700">
-                              {t.pending}
-                            </div>
-                          )}
+                          </div>
 
                           <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#f0ebe4] text-xs font-body text-[#a09990]">
                             <span>{t.purchasedOn(purchaseDate)}</span>

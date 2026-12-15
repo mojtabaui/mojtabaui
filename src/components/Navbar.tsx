@@ -10,7 +10,7 @@ import { useLang, useCampaign } from "@/components/Providers";
 import CampaignBanner from "@/components/CampaignBanner";
 import { COMMON } from "@/lib/i18n/dict/common";
 import AvatarArt from "@/components/account/AvatarArt";
-import { AVATAR_COOKIE, readAvatar } from "@/lib/avatars";
+import { resolveAvatar } from "@/lib/avatars";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -161,18 +161,7 @@ function AccountLink({ dark }: { dark: boolean }) {
   const name = data?.user?.name?.trim();
   const loggedIn = status === "authenticated";
   const uid = data?.user?.id;
-  // آواتار انتخابی از کوکی؛ بعد از ذخیرهٔ پروفایل رویداد mui-avatar دوباره می‌خونه‌ش
-  const [avatar, setAvatar] = useState<string | null>(null);
-  useEffect(() => {
-    if (!uid) return;
-    const read = () => {
-      const raw = document.cookie.split("; ").find((c) => c.startsWith(AVATAR_COOKIE + "="))?.split("=")[1];
-      setAvatar(readAvatar(raw ? decodeURIComponent(raw) : undefined, uid));
-    };
-    read();
-    window.addEventListener("mui-avatar", read);
-    return () => window.removeEventListener("mui-avatar", read);
-  }, [uid]);
+  const avatar = uid ? resolveAvatar(data?.user?.avatar, uid) : null;
   const label = loggedIn
     ? lang === "fa" ? "حساب کاربری" : "My account"
     : lang === "fa" ? "ورود / ثبت‌نام" : "Sign in";
