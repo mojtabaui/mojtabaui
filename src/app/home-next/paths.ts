@@ -141,7 +141,7 @@ export function getPaths(lang: Lang, offer?: RobotypeOffer | null): PathData[] {
         title: fa ? "رایگان" : "Free",
         items: [
           ...(fa && freeStart?.url ? [{ title: freeStart.title, meta: freeStart.meta, href: freeStart.url, external: true }] : []),
-          { title: fa ? "همه‌ی آموزش‌های رایگان" : "All free resources", meta: fa ? "ویدیو، ویس و فایل" : "Videos, voice notes and files", href: "/free" },
+          { title: fa ? "همه‌ی آموزش‌های رایگان" : "All free resources", meta: fa ? "ویدیو، ویس و فایل" : "Videos, voice notes and files", href: "/resources#ours" },
           { title: fa ? "چک‌لیست یادگیری از صفر" : "The learning checklist", meta: fa ? "ببین چی در انتظارته" : "See what's ahead", href: "/checklist" },
         ],
       },

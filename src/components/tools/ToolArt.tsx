@@ -22,7 +22,19 @@ export type ToolArtKey =
   | "color-converter"
   | "image-palette"
   | "gradient"
-  | "box-shadow";
+  | "box-shadow"
+  | "learn-ux"
+  | "learn-ui"
+  | "learn-brand"
+  | "icons"
+  | "mockups"
+  | "illustrations"
+  | "inspiration"
+  | "blogs"
+  | "ai-tools"
+  | "video"
+  | "voice"
+  | "book";
 
 const INK = "#1a1714";
 const PURPLE = "#7c5cfc";
@@ -404,6 +416,193 @@ const ART: Record<ToolArtKey, ReactNode> = {
       <text x="160" y="182" textAnchor="middle" fontSize="11" fontWeight="700" fill={INK} fontFamily="ui-monospace, monospace">
         0 14px 24px
       </text>
+    </>
+  ),
+  "learn-ux": (
+    <>
+      <path d="M94 100 H126 M194 100 H222" stroke={INK} strokeWidth={2} strokeDasharray="4 5" strokeLinecap="round" />
+      <circle cx="66" cy="100" r="28" fill={PAPER} {...s} />
+      <circle cx="66" cy="92" r="8" fill={INK} />
+      <path d="M50 114 q16 -16 32 0" fill="none" {...s} />
+      <rect x="128" y="70" width="64" height="60" rx="12" fill={PAPER} {...s} />
+      <rect x="140" y="84" width="40" height="7" rx="3.5" fill={INK} />
+      <rect x="140" y="98" width="30" height="6" rx="3" fill={LINE} />
+      <rect x="140" y="110" width="36" height="6" rx="3" fill={LINE} />
+      <path d="M254 68 l32 32 l-32 32 l-32 -32 z" fill={SOFT} stroke={PURPLE} strokeWidth={2} strokeLinejoin="round" />
+      <path d="M243 100 l8 8 l14 -16" fill="none" stroke={PURPLE} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+      <Spark x={104} y={52} r={8} />
+      <Spark x={206} y={150} r={6} color={INK} />
+    </>
+  ),
+  "learn-ui": (
+    <>
+      <rect x="108" y="22" width="104" height="160" rx="18" fill={PAPER} {...s} />
+      <rect x="146" y="30" width="28" height="6" rx="3" fill={INK} />
+      <rect x="120" y="48" width="80" height="44" rx="10" fill="#fde5d6" />
+      <circle cx="140" cy="70" r="10" fill="#e0783f" />
+      <rect x="120" y="102" width="52" height="7" rx="3.5" fill={INK} />
+      <rect x="120" y="116" width="72" height="6" rx="3" fill={LINE} />
+      <rect x="120" y="128" width="60" height="6" rx="3" fill={LINE} />
+      <rect x="120" y="146" width="80" height="24" rx="12" fill={PURPLE} />
+      <rect x="146" y="155" width="28" height="6" rx="3" fill={PAPER} />
+      <rect x="40" y="60" width="48" height="48" rx="12" fill={SOFT} stroke={PURPLE} strokeWidth={2} />
+      <text x="64" y="92" textAnchor="middle" fontSize="24" fontWeight="800" fill={PURPLE} fontFamily="ui-sans-serif, system-ui">Aa</text>
+      {["#1a1714", "#7c5cfc", "#e0783f"].map((c, i) => (
+        <circle key={c} cx="252" cy={64 + i * 30} r="11" fill={c} stroke={PAPER} strokeWidth={2} />
+      ))}
+      <Cursor x={196} y={158} />
+    </>
+  ),
+  "learn-brand": (
+    <>
+      <rect x="84" y="36" width="152" height="132" rx="16" fill={PAPER} {...s} />
+      <circle cx="160" cy="76" r="22" fill={SOFT} stroke={PURPLE} strokeWidth={2} />
+      <circle cx="160" cy="70" r="7" fill={PURPLE} />
+      <path d="M147 88 q13 -13 26 0" fill="none" stroke={PURPLE} strokeWidth={2} strokeLinecap="round" />
+      <rect x="130" y="108" width="60" height="8" rx="4" fill={INK} />
+      <rect x="118" y="124" width="84" height="6" rx="3" fill={LINE} />
+      <rect x="126" y="142" width="68" height="18" rx="9" fill={INK} />
+      <circle cx="244" cy="50" r="18" fill={PURPLE} stroke={PAPER} strokeWidth={3} />
+      <text x="244" y="57" textAnchor="middle" fontSize="19" fontWeight="800" fill={PAPER} fontFamily="ui-sans-serif, system-ui">@</text>
+      <rect x="40" y="118" width="58" height="28" rx="14" fill="#fde5d6" stroke="#e0783f" strokeWidth={2} />
+      <path d="M57 129 c-4 -5 -10 1 0 9 c10 -8 4 -14 0 -9 z" fill="#e0783f" />
+      <rect x="70" y="128" width="18" height="6" rx="3" fill="#e0783f" />
+      <Spark x={262} y={140} r={8} color={INK} />
+    </>
+  ),
+  icons: (
+    <>
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const x = 76 + (i % 3) * 60;
+        const y = 44 + Math.floor(i / 3) * 60;
+        const hot = i === 4;
+        const c = hot ? PAPER : INK;
+        return (
+          <g key={i}>
+            <rect x={x} y={y} width="48" height="48" rx="13" fill={hot ? PURPLE : PAPER} stroke={hot ? PURPLE : INK} strokeWidth={2} />
+            <g fill="none" stroke={c} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" transform={`translate(${x + 24} ${y + 24})`}>
+              {i === 0 && <path d="M0 9 c-14 -9 -8 -20 0 -12 c8 -8 14 3 0 12 z" />}
+              {i === 1 && <path d="M0 -10 l3 7 l7.5 .8 l-5.6 5 l1.7 7.4 l-6.6 -3.9 l-6.6 3.9 l1.7 -7.4 l-5.6 -5 l7.5 -.8 z" />}
+              {i === 2 && <><circle r="7" cx="-2" cy="-2" /><path d="M3.5 3.5 l6 6" /></>}
+              {i === 3 && <path d="M-9 0 l9 -8 l9 8 M-6 -2 v10 h12 v-10" />}
+              {i === 4 && <path d="M-8 0 h16 M0 -8 v16" />}
+              {i === 5 && <><circle r="4" cy="-4" /><path d="M-8 9 q8 -10 16 0" /></>}
+            </g>
+          </g>
+        );
+      })}
+    </>
+  ),
+  mockups: (
+    <>
+      <rect x="62" y="48" width="170" height="104" rx="10" fill={PAPER} {...s} />
+      <rect x="74" y="60" width="146" height="80" rx="4" fill={SOFT} />
+      <rect x="86" y="74" width="60" height="8" rx="4" fill={PURPLE} />
+      <rect x="86" y="90" width="90" height="6" rx="3" fill={PURPLE} opacity={0.35} />
+      <rect x="86" y="102" width="70" height="6" rx="3" fill={PURPLE} opacity={0.35} />
+      <path d="M44 152 h206 l-10 14 h-186 z" fill={PAPER} {...s} />
+      <rect x="216" y="78" width="60" height="104" rx="12" fill={PAPER} {...s} />
+      <rect x="224" y="92" width="44" height="50" rx="6" fill="#fde5d6" />
+      <rect x="224" y="150" width="30" height="6" rx="3" fill={INK} />
+      <rect x="224" y="162" width="44" height="10" rx="5" fill={PURPLE} />
+      <Spark x={48} y={52} r={8} color={INK} />
+    </>
+  ),
+  illustrations: (
+    <>
+      <rect x="70" y="42" width="160" height="116" rx="12" fill={PAPER} {...s} transform="rotate(-3 150 100)" />
+      <g transform="rotate(-3 150 100)">
+        <rect x="82" y="54" width="136" height="92" rx="6" fill={SOFT} />
+        <circle cx="188" cy="80" r="13" fill="#F2B134" />
+        <path d="M82 146 l38 -46 l26 30 l18 -18 l54 34 z" fill={PURPLE} />
+        <path d="M82 146 l38 -46 l26 30" fill="none" stroke={PAPER} strokeWidth={2} strokeLinejoin="round" />
+      </g>
+      <g transform="rotate(35 250 120)">
+        <rect x="243" y="70" width="14" height="78" rx="3" fill="#e0783f" {...s} />
+        <path d="M243 148 l7 16 l7 -16 z" fill={PAPER} {...s} />
+        <rect x="243" y="70" width="14" height="12" rx="3" fill={INK} />
+      </g>
+      <Spark x={54} y={64} r={8} />
+    </>
+  ),
+  inspiration: (
+    <>
+      <rect x="52" y="54" width="88" height="104" rx="10" fill="#fde5d6" {...s} transform="rotate(-7 96 106)" />
+      <rect x="182" y="50" width="88" height="104" rx="10" fill={SOFT} {...s} transform="rotate(6 226 102)" />
+      <rect x="112" y="38" width="96" height="124" rx="12" fill={PAPER} {...s} />
+      <rect x="122" y="48" width="76" height="60" rx="7" fill={PURPLE} />
+      <circle cx="146" cy="72" r="9" fill={PAPER} opacity={0.9} />
+      <path d="M122 108 l24 -20 l18 14 l14 -10 l20 16 z" fill={PAPER} opacity={0.35} />
+      <rect x="122" y="118" width="48" height="7" rx="3.5" fill={INK} />
+      <rect x="122" y="132" width="66" height="6" rx="3" fill={LINE} />
+      <rect x="122" y="144" width="40" height="6" rx="3" fill={LINE} />
+      <circle cx="160" cy="36" r="6" fill="#e0783f" stroke={INK} strokeWidth={2} />
+      <Spark x={274} y={44} r={8} color={INK} />
+    </>
+  ),
+  blogs: (
+    <>
+      <rect x="56" y="40" width="130" height="124" rx="12" fill={PAPER} {...s} />
+      <rect x="70" y="56" width="70" height="10" rx="5" fill={INK} />
+      <rect x="70" y="76" width="102" height="34" rx="6" fill={SOFT} />
+      <rect x="70" y="120" width="102" height="6" rx="3" fill={LINE} />
+      <rect x="70" y="132" width="84" height="6" rx="3" fill={LINE} />
+      <rect x="70" y="144" width="94" height="6" rx="3" fill={LINE} />
+      <rect x="218" y="52" width="36" height="62" rx="18" fill={PURPLE} {...s} />
+      <path d="M206 100 q0 32 30 32 q30 0 30 -32 M236 132 v22 M220 154 h32" fill="none" {...s} />
+      <path d="M228 70 h16 M228 82 h16" stroke={PAPER} strokeWidth={2} strokeLinecap="round" />
+      <Spark x={202} y={44} r={7} color={INK} />
+    </>
+  ),
+  "ai-tools": (
+    <>
+      <rect x="60" y="46" width="170" height="92" rx="16" fill={PAPER} {...s} />
+      <path d="M96 138 l-4 24 l28 -24 z" fill={PAPER} {...s} />
+      <path d="M92 137 h30" stroke={PAPER} strokeWidth={4} />
+      <rect x="78" y="66" width="96" height="8" rx="4" fill={INK} />
+      <rect x="78" y="84" width="134" height="6" rx="3" fill={LINE} />
+      <rect x="78" y="98" width="110" height="6" rx="3" fill={LINE} />
+      <rect x="78" y="112" width="60" height="6" rx="3" fill={LINE} />
+      <circle cx="244" cy="60" r="30" fill={PURPLE} stroke={PAPER} strokeWidth={4} />
+      <Spark x={244} y={60} r={16} color={PAPER} />
+      <Spark x={262} y={118} r={9} />
+      <Spark x={46} y={40} r={7} color={INK} />
+    </>
+  ),
+  video: (
+    <>
+      <rect x="56" y="36" width="208" height="128" rx="14" fill={INK} {...s} />
+      <rect x="66" y="46" width="188" height="92" rx="8" fill="#2d2926" />
+      <circle cx="160" cy="92" r="24" fill={PURPLE} />
+      <path d="M153 80 l20 12 l-20 12 z" fill={PAPER} />
+      <rect x="70" y="148" width="180" height="5" rx="2.5" fill="#4a4540" />
+      <rect x="70" y="148" width="74" height="5" rx="2.5" fill={PURPLE} />
+      <circle cx="144" cy="150.5" r="6" fill={PAPER} />
+      <Spark x={278} y={40} r={8} color={INK} />
+      <Spark x={42} y={150} r={7} />
+    </>
+  ),
+  voice: (
+    <>
+      <rect x="50" y="62" width="220" height="76" rx="38" fill={PAPER} {...s} />
+      <circle cx="88" cy="100" r="24" fill={PURPLE} />
+      <path d="M81 89 l18 11 l-18 11 z" fill={PAPER} />
+      {[14, 26, 18, 34, 22, 40, 16, 30, 20, 36, 12, 24].map((h, i) => (
+        <rect key={i} x={126 + i * 11} y={100 - h / 2} width="5" height={h} rx="2.5" fill={i < 5 ? PURPLE : LINE} />
+      ))}
+      <rect x="216" y="34" width="52" height="24" rx="12" fill={INK} />
+      <text x="242" y="50" textAnchor="middle" fontSize="11" fontWeight="700" fill={PAPER} fontFamily="ui-monospace, monospace">07:24</text>
+      <Spark x={60} y={46} r={8} color={INK} />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M160 58 q-44 -18 -92 -6 v104 q48 -12 92 6 z" fill={PAPER} {...s} />
+      <path d="M160 58 q44 -18 92 -6 v104 q-48 -12 -92 6 z" fill={SOFT} {...s} />
+      <path d="M84 76 q32 -6 60 4 M84 94 q32 -6 60 4 M84 112 q32 -6 60 4" fill="none" stroke={LINE} strokeWidth={5} strokeLinecap="round" />
+      <path d="M176 80 q28 -10 60 -4 M176 98 q28 -10 60 -4" fill="none" stroke={PURPLE} strokeWidth={5} strokeLinecap="round" opacity={0.45} />
+      <path d="M214 40 v52 l11 -9 l11 9 v-52 z" fill="#e0783f" {...s} />
+      <Spark x={52} y={44} r={8} color={INK} />
     </>
   ),
 };

@@ -147,16 +147,26 @@ export default async function DashboardPage({ searchParams }: Props) {
               <div className="grid sm:grid-cols-3 gap-3">
                 {(lang === "fa"
                   ? [
-                      { href: "/learn", title: "آموزش متنی", body: "مبانی UX، UI، پرامپت‌نویسی و برند شخصی" },
-                      { href: "/free", title: "فایل‌های رایگان", body: "دانلود جزوه‌ها و مجموعه‌های پرامپت" },
+                      { href: "", title: "آموزش", body: "پیگیری درس‌ها و پیشرفتت، همین‌جا توی پنل" },
+                      { href: "/resources#ours", title: "فایل‌های رایگان", body: "دانلود جزوه‌ها و مجموعه‌های پرامپت" },
                       { href: "/tools", title: "ابزارها", body: "ابزارهای رایگان طراحی و رنگ" },
                     ]
                   : [
-                      { href: "/learn", title: "Text lessons", body: "UX, UI, prompting and personal brand basics" },
-                      { href: "/free", title: "Free files", body: "Download handbooks and prompt packs" },
+                      { href: "", title: "Learning", body: "Track your lessons and progress, right here" },
+                      { href: "/resources#ours", title: "Free files", body: "Download handbooks and prompt packs" },
                       { href: "/tools", title: "Tools", body: "Free design and colour tools" },
                     ]
-                ).map((x) => (
+                ).map((x) =>
+                  !x.href ? (
+                    // بخش آموزشِ پنل هنوز آماده نیست
+                    <div key={x.title} className="relative bg-white/60 border border-dashed border-[#d9d1c5] rounded-2xl p-4">
+                      <span className="absolute top-3 end-3 rounded-full bg-[#f3efff] text-[#5b3fd4] font-body text-[11px] font-bold px-2.5 py-1">
+                        {lang === "fa" ? "به‌زودی" : "Soon"}
+                      </span>
+                      <div className="font-body font-semibold text-sm text-[#8a837b] mb-1">{x.title}</div>
+                      <div className="font-body text-xs text-[#a09990] leading-relaxed pe-14">{x.body}</div>
+                    </div>
+                  ) : (
                   <Link
                     key={x.href}
                     href={x.href}
@@ -165,7 +175,8 @@ export default async function DashboardPage({ searchParams }: Props) {
                     <div className="font-body font-semibold text-sm text-[#1a1714] mb-1">{x.title}</div>
                     <div className="font-body text-xs text-[#8a837b] leading-relaxed">{x.body}</div>
                   </Link>
-                ))}
+                  )
+                )}
               </div>
 
               {/* Courses & Licenses */}

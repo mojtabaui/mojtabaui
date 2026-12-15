@@ -21,24 +21,29 @@ export default function Navbar() {
   // همین که هیرو از زیر نوار رد بشه، به حالت روشنِ همیشگی برمی‌گرده.
   const [onDark, setOnDark] = useState(false);
   useEffect(() => {
-    const hero = document.querySelector<HTMLElement>("[data-nav-dark]");
-    if (!hero) return setOnDark(false);
-    const update = () => setOnDark(hero.getBoundingClientRect().bottom > 72);
+    // هر بار از نو می‌گردیم: وقتی هیرو عوض می‌شه (مثلاً ?hero=) نوار نباید روی حالت قبلی بمونه
+    const update = () => {
+      const hero = document.querySelector<HTMLElement>("[data-nav-dark]");
+      setOnDark(!!hero && hero.getBoundingClientRect().bottom > 72);
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    const mo = new MutationObserver(update);
+    mo.observe(document.body, { childList: true, subtree: true });
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      mo.disconnect();
     };
   }, []);
   const dark = onDark && !isOpen;
 
   const navLinks = [
     { href: "/courses", label: t.nav.courses },
-    { href: "/learn", label: lang === "fa" ? "آموزش" : "Learn" },
+    { href: "/learn", label: lang === "fa" ? "آموزش متنی" : "Text lessons" },
     { href: "/projects", label: t.nav.projects },
-    { href: "/free", label: t.nav.free },
+    { href: "/resources", label: lang === "fa" ? "منابع" : "Resources" },
     { href: "/tools", label: t.nav.tools },
     { href: "/articles", label: t.nav.articles },
   ];
