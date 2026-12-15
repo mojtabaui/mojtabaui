@@ -6,6 +6,13 @@ import HeroEditorial from "./HeroEditorial";
 import HeroPath from "./HeroPath";
 import HeroDark from "./HeroDark";
 import HeroEclipse from "./HeroEclipse";
+import HeroGallery from "./HeroGallery";
+import HeroReview from "./HeroReview";
+import HeroSwiss from "./HeroSwiss";
+import HeroWall from "./HeroWall";
+import HeroStage from "./HeroStage";
+import HeroPoster from "./HeroPoster";
+import HeroCompare from "./HeroCompare";
 
 export type HeroEntry = {
   name: string;
@@ -15,6 +22,13 @@ export type HeroEntry = {
 };
 
 export const HEROES: Record<string, HeroEntry> = {
+  stage: { name: "Stage · تیره", Component: HeroStage },
+  poster: { name: "Poster · روشن", Component: HeroPoster },
+  compare: { name: "Compare · روشن", Component: HeroCompare },
+  gallery: { name: "Gallery · روشن", Component: HeroGallery },
+  review: { name: "Review · تیره", Component: HeroReview },
+  swiss: { name: "Swiss · روشن", Component: HeroSwiss },
+  wall: { name: "Wall · تیره", Component: HeroWall },
   eclipse: { name: "Eclipse", Component: HeroEclipse, robotypeNext: true },
   canvas: { name: "Canvas", Component: HeroCanvas },
   editorial: { name: "Editorial", Component: HeroEditorial },

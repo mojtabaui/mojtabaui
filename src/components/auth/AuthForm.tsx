@@ -5,6 +5,7 @@ import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { Eye, EyeOff, Download, MessageSquareText, KeyRound } from "lucide-react";
 import BrandMark from "@/components/BrandMark";
+import AuthAside from "@/components/auth/AuthAside";
 import { useLang } from "@/components/Providers";
 
 /**
@@ -294,7 +295,8 @@ export default function AuthForm({
   const isLogin = mode === "login";
 
   return (
-    <div className="min-h-screen bg-[#FAF6F1] flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-[#FAF6F1] lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
       <div className="w-full max-w-[400px]">
         <div className="text-center mb-7">
           <Link href="/" className="inline-flex mb-5" aria-label="mojtabaui">
@@ -499,6 +501,8 @@ export default function AuthForm({
           </Link>
         </p>
       </div>
+      </div>
+      <AuthAside mode={mode} />
     </div>
   );
 }
