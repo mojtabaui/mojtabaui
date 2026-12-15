@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
 import { HeroCtas, TrustLine } from "./shared";
 import { NEW_HERO_COPY, WORK_DARK, WORK_LIGHT } from "./work";
+import { studentProjects } from "@/lib/mock-data";
 import s from "./heroes.module.css";
 
 /*
@@ -13,21 +14,50 @@ import s from "./heroes.module.css";
 
 const ALL = { fa: "همهٔ نمونه‌کارها", en: "All student work" } as const;
 
-function Row({ items, className }: { items: string[]; className: string }) {
-  // دو نسخه پشت هم؛ حرکتِ ۵۰٪ دقیقاً یک دور کامله، پس حلقه درز نداره
+type Work = { src: string; title: string; url: string };
+
+/** هر تصویرِ دیوار به پروژهٔ خودش وصله؛ تصویری که پروژه نداره کنار گذاشته می‌شه */
+const PROJECT_BY_COVER = new Map(
+  studentProjects.filter((p) => p.coverImage).map((p) => [p.coverImage as string, p]),
+);
+const toWork = (src: string): Work[] => {
+  const p = PROJECT_BY_COVER.get(src);
+  return p ? [{ src, title: p.projectTitle, url: p.url }] : [];
+};
+
+function Row({ items, className }: { items: Work[]; className: string }) {
+  // دو نسخه پشت هم؛ حرکتِ ۵۰٪ دقیقاً یک دور کامله، پس حلقه درز نداره.
+  // نسخهٔ دوم فقط برای حلقه‌ست: از صفحه‌خوان و تب پنهانه تا هر پروژه یک‌بار شنیده بشه.
   const list = [...items, ...items];
   return (
     <div className={`flex w-max ${className}`}>
-      {list.map((src, i) => (
-        <div
-          key={i}
-          className="relative me-4 h-[140px] w-[224px] shrink-0 overflow-hidden rounded-2xl bg-white p-1 shadow-[0_0_0_1px_rgba(26,23,20,0.06),0_22px_44px_-26px_rgba(26,23,20,0.35)] sm:h-[184px] sm:w-[296px]"
-        >
-          <div className="relative h-full w-full overflow-hidden rounded-xl">
-            <Image src={src} alt="" fill sizes="296px" className="object-cover" />
-          </div>
-        </div>
-      ))}
+      {list.map((w, i) => {
+        const copy = i >= items.length;
+        return (
+          <a
+            key={i}
+            href={w.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={w.title}
+            aria-label={copy ? undefined : w.title}
+            aria-hidden={copy || undefined}
+            tabIndex={copy ? -1 : undefined}
+            className="group/card relative me-4 block h-[140px] w-[224px] shrink-0 overflow-hidden rounded-2xl bg-white p-1 shadow-[0_0_0_1px_rgba(26,23,20,0.06),0_22px_44px_-26px_rgba(26,23,20,0.35)] transition-shadow hover:shadow-[0_0_0_2px_#1a1714,0_22px_44px_-26px_rgba(26,23,20,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc] sm:h-[184px] sm:w-[296px]"
+          >
+            <span className="relative block h-full w-full overflow-hidden rounded-xl">
+              <Image src={w.src} alt="" fill sizes="296px" className="object-cover transition-transform duration-500 group-hover/card:scale-[1.04]" />
+              {/* اسم پروژه با هاور/فوکوس؛ روی لمسی همیشه پنهانه ولی title و aria-label هست */}
+              <span
+                dir="auto"
+                className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-[#1a1714]/85 to-transparent px-3 pb-2.5 pt-8 text-start font-body text-[12.5px] font-semibold text-white transition-transform duration-300 group-hover/card:translate-y-0 group-focus-visible/card:translate-y-0"
+              >
+                {w.title}
+              </span>
+            </span>
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -35,7 +65,7 @@ function Row({ items, className }: { items: string[]; className: string }) {
 export default function HeroWall({ lang }: { lang: Lang }) {
   const c = NEW_HERO_COPY[lang];
   // تیره و روشن یکی‌درمیون، تا دیوار یکنواخت نشه
-  const mix = (a: string[], b: string[]) => a.flatMap((v, i) => (b[i] ? [v, b[i]] : [v]));
+  const mix = (a: string[], b: string[]) => a.flatMap((v, i) => (b[i] ? [v, b[i]] : [v])).flatMap(toWork);
   const rowA = mix(WORK_LIGHT.slice(0, 5), WORK_DARK.slice(0, 5));
   const rowB = mix(WORK_DARK.slice(5, 10), WORK_LIGHT.slice(5, 10));
 
@@ -98,7 +128,7 @@ export default function HeroWall({ lang }: { lang: Lang }) {
 
       {/* dir=ltr روی خودِ قاب: در صفحهٔ راست‌به‌چپ ردیف از چپ شروع می‌شه و حلقه خالی نمی‌مونه */}
       <div
-        role="img"
+        role="group"
         aria-label={c.workCaption}
         dir="ltr"
         className={`relative mt-5 space-y-4 overflow-hidden pb-16 pt-2 lg:pb-20 ${s.fadeX} ${s.pauseOnHover}`}
