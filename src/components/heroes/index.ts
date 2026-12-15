@@ -28,7 +28,7 @@ export const HEROES: Record<string, HeroEntry> = {
   gallery: { name: "Gallery · روشن", Component: HeroGallery },
   review: { name: "Review · تیره", Component: HeroReview },
   swiss: { name: "Swiss · روشن", Component: HeroSwiss },
-  wall: { name: "Wall · تیره", Component: HeroWall },
+  wall: { name: "Wall · روشن", Component: HeroWall },
   eclipse: { name: "Eclipse", Component: HeroEclipse, robotypeNext: true },
   canvas: { name: "Canvas", Component: HeroCanvas },
   editorial: { name: "Editorial", Component: HeroEditorial },
