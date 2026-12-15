@@ -39,7 +39,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
   // هیروی پیش‌فرض wall هست (دیوار متحرکِ پروژه‌های دانشجوها)؛ ?hero=classic (یا هر کلید ناموجود) هیروی قدیمی رو نشون می‌ده
   const heroEntry = HEROES[(await searchParams).hero ?? "wall"];
   const Hero = heroEntry?.Component;
-  const robotypeFirst = !!heroEntry?.robotypeNext;
+  const robotypeNext = heroEntry?.robotypeNext;
+  const robotypeFirst = !!robotypeNext;
   const t = HOME[lang];
   const rtl = lang === "fa";
   // پیکانِ «جلو» توی خط انگلیسی سمت راسته و توی فارسی سمت چپ
@@ -171,7 +172,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
         </section>
         )}
 
-        {robotypeFirst && <RobotypePromo lang={lang} offer={robotypeOffer(campaign, now, lang)} variant="panel" />}
+        {robotypeFirst && <RobotypePromo lang={lang} offer={robotypeOffer(campaign, now, lang)} variant={robotypeNext} />}
 
         {/* ─── Stats band ─── */}
         <section className="bg-[#1a1714] border-b border-[#2a2520]">

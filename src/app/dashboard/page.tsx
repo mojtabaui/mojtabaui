@@ -3,7 +3,7 @@ import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { BookOpen, Key, User, CheckCircle } from "lucide-react";
+import { BookOpen, Key, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import LogoutButton from "@/components/LogoutButton";
 import { getLang } from "@/lib/i18n/server";
@@ -16,13 +16,6 @@ import { resolveAvatar } from "@/lib/avatars";
 
 type Tab = "courses" | "licenses" | "profile";
 const TABS: Tab[] = ["courses", "licenses", "profile"];
-
-const courseColors: Record<string, { color: string; accent: string }> = {
-  "ui-infinity": { color: "#FFF0EE", accent: "#dc2626" },
-  "ux-infinity": { color: "#EEF3FF", accent: "#1d4ed8" },
-  "ui-offline":  { color: "#FFF0EE", accent: "#dc2626" },
-  "ux-offline":  { color: "#EEF3FF", accent: "#1d4ed8" },
-};
 
 function PaymentBanner({ status, lang }: { status?: string; lang: Lang }) {
   if (!status) return null;
@@ -82,7 +75,7 @@ export default async function DashboardPage({ searchParams }: Props) {
 
   // هر تب آدرس خودش رو داره (?tab=) تا با دکمهٔ برگشت و لینک مستقیم هم کار کنه
   const sidebarLinks: { tab: Tab; icon: typeof BookOpen; label: string; soon?: boolean }[] = [
-    { tab: "courses",  icon: BookOpen, label: t.nav.courses },
+    { tab: "courses",  icon: BookOpen, label: t.nav.courses, soon: true },
     { tab: "licenses", icon: Key,      label: t.nav.licenses, soon: true },
     { tab: "profile",  icon: User,     label: t.nav.profile },
   ];
@@ -229,93 +222,30 @@ export default async function DashboardPage({ searchParams }: Props) {
                 )}
               </div>
 
-              {/* Courses & Licenses */}
+              {/* «دوره‌های من» هنوز آماده نیست؛ دسترسی به دوره و کلیدش فعلاً از تلگرام */}
               <div>
-                <h2 className="font-body font-bold text-lg text-[#1a1714] mb-4">{t.sectionTitle}</h2>
-
-                {user.purchases.length === 0 ? (
-                  <div className="bg-white border border-[#e8e2d9] rounded-2xl p-10 text-center">
-                    <p className="text-[#a09990] font-body text-sm mb-4">{t.empty}</p>
-                    <Link
-                      href="/courses"
-                      className="inline-flex items-center gap-2 bg-[#1a1714] text-white font-body text-sm font-semibold px-6 py-2.5 rounded-xl"
-                    >
-                      {t.browse}
-                    </Link>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {user.purchases.map((purchase) => {
-                      const c = courseColors[purchase.course.slug] ?? { color: "#F5F0FF", accent: "#7c5cfc" };
-                      const purchaseDate = purchase.createdAt.toLocaleDateString(locale);
-
-                      return (
-                        <div key={purchase.id} className="bg-white border border-[#e8e2d9] rounded-2xl p-5 shadow-sm">
-                          <div className="flex items-start justify-between gap-4 mb-4">
-                            <div className="flex items-center gap-3">
-                              <div
-                                className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                                style={{ backgroundColor: c.color }}
-                              >
-                                <BookOpen size={16} style={{ color: c.accent }} />
-                              </div>
-                              <div>
-                                <div className="font-body text-[10px] text-[#a09990] tracking-wider uppercase mb-0.5">
-                                  {purchase.course.subtitle}
-                                </div>
-                                <div className="font-body font-semibold text-[#1a1714] text-sm">
-                                  {purchase.course.title}
-                                </div>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-1.5 text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full flex-shrink-0">
-                              <CheckCircle size={12} />
-                              <span className="text-xs font-body">{t.paid}</span>
-                            </div>
-                          </div>
-
-                          {/* نمایش کلید توی پنل هنوز آماده نیست؛ کلید بعد از خرید در تلگرام فرستاده می‌شه */}
-                          <div className="bg-[#FAF6F1] border border-[#e8e2d9] rounded-xl p-4 flex items-start gap-3">
-                            <span className="w-8 h-8 rounded-lg bg-[#f3efff] text-[#5b3fd4] flex items-center justify-center shrink-0">
-                              <Key size={14} aria-hidden />
-                            </span>
-                            <div className="min-w-0 flex-1">
-                              <div className="flex flex-wrap items-center gap-2 mb-1">
-                                <span className="font-body text-sm font-semibold text-[#1a1714]">{t.license}</span>
-                                <span className="rounded-full bg-[#f3efff] text-[#5b3fd4] font-body text-[10px] font-bold px-2 py-0.5">{soon}</span>
-                              </div>
-                              <p className="font-body text-xs text-[#6b6560] leading-6">
-                                {lang === "fa"
-                                  ? "کلید اسپات‌پلیر به‌زودی همین‌جا نمایش داده می‌شه. فعلاً کلیدت در تلگرام برات ارسال شده."
-                                  : "Your SpotPlayer key will show here soon. For now, it has been sent to you on Telegram."}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#f0ebe4] text-xs font-body text-[#a09990]">
-                            <span>{t.purchasedOn(purchaseDate)}</span>
-                            <span>{purchase.amount.toLocaleString(locale)} {t.currency}</span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
+                <div className="flex items-center gap-2 mb-4">
+                  <h2 className="font-body font-bold text-lg text-[#1a1714]">{t.nav.courses}</h2>
+                  <span className="rounded-full bg-[#f3efff] text-[#5b3fd4] font-body text-[11px] font-bold px-2.5 py-1">{soon}</span>
+                </div>
+                <div className="bg-white border border-dashed border-[#d9d1c5] rounded-2xl p-10 text-center">
+                  <span className="inline-flex w-12 h-12 rounded-2xl bg-[#f3efff] text-[#5b3fd4] items-center justify-center mb-4">
+                    <BookOpen size={20} aria-hidden />
+                  </span>
+                  <div className="font-body font-bold text-[#1a1714] mb-2">{soon}</div>
+                  <p className="font-body text-sm text-[#8a837b] leading-7 max-w-md mx-auto mb-5">
+                    {lang === "fa"
+                      ? "به‌زودی دوره‌هایی که خریدی و کلید اسپات‌پلیرشون همین‌جا نمایش داده می‌شه. فعلاً دسترسی و کلید هر دوره بعد از خرید در تلگرام برات ارسال شده."
+                      : "Soon the courses you bought and their SpotPlayer keys will show here. For now, access and the key for each course have been sent to you on Telegram."}
+                  </p>
+                  <Link
+                    href="/courses"
+                    className="inline-flex items-center gap-2 bg-[#1a1714] text-white font-body text-sm font-semibold px-6 py-2.5 rounded-xl"
+                  >
+                    {t.browse}
+                  </Link>
+                </div>
               </div>
-
-              {/* دعوت به دورهٔ بیشتر؛ وقتی هنوز خریدی نیست، دکمهٔ بالا همین کار رو می‌کنه */}
-              {user.purchases.length > 0 && (
-              <div className="bg-[#1a1714] rounded-2xl p-6 text-center">
-                <div className="text-white/60 font-body text-sm mb-1">{t.more.title}</div>
-                <p className="text-white/30 font-body text-xs mb-4">{t.more.body}</p>
-                <Link
-                  href="/courses"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-white/90 text-[#1a1714] font-body text-sm font-semibold px-6 py-2.5 rounded-xl transition-all"
-                >
-                  {t.more.button}
-                </Link>
-              </div>
-              )}
               </>
               )}
             </div>
