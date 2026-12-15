@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1, freq: "weekly" },
     { path: "/courses", priority: 0.9, freq: "weekly" },
     { path: "/robotype", priority: 0.9, freq: "weekly" },
+    { path: "/courses/robotype", priority: 0.9, freq: "weekly" },
     { path: "/articles", priority: 0.8, freq: "weekly" },
     { path: "/checklist", priority: 0.6, freq: "monthly" },
     { path: "/projects", priority: 0.6, freq: "monthly" },

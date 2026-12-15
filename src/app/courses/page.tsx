@@ -9,8 +9,10 @@ import FormatCompare from "@/components/FormatCompare";
 import { infinityCourses, videoCourses, workshopCourses, courses } from "@/lib/mock-data";
 import { getLang } from "@/lib/i18n/server";
 import { PAGES } from "@/lib/i18n/dict/pages";
-import { getCurrentCampaign } from "@/lib/campaign.server";
+import { getCurrentCampaign, getRobotypeOffer } from "@/lib/campaign.server";
 import { applyCampaignPrices } from "@/lib/campaign";
+import RobotypeCourseCard from "@/components/robotype/RobotypeCourseCard";
+import { ROBOTYPE_PRICE } from "@/lib/ai7-curriculum";
 
 export async function generateMetadata() {
   const t = PAGES[await getLang()].courses;
@@ -25,6 +27,8 @@ export default async function CoursesPage() {
   const t = PAGES[lang].courses;
   const num = (n: number | string) => (lang === "fa" ? fa(n) : String(n));
   const { campaign, now } = await getCurrentCampaign();
+  const robotypeOffer = await getRobotypeOffer(lang);
+  const robotypeFull = ROBOTYPE_PRICE.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
 
   const visible = courses.filter((c) => !c.hidden);
   const totalHours = visible.reduce((sum, c) => sum + (c.videoHours ?? 0), 0);
@@ -112,6 +116,12 @@ export default async function CoursesPage() {
 
         {/* Grid */}
         <section className="pb-24 pt-16 max-w-7xl mx-auto px-4 sm:px-6">
+          <RobotypeCourseCard
+            lang={lang}
+            price={robotypeOffer?.price ?? robotypeFull}
+            original={robotypeOffer ? robotypeFull : undefined}
+            off={robotypeOffer?.off}
+          />
           <CoursesClient
             infinityCourses={applyCampaignPrices(infinityCourses, campaign, now)}
             videoCourses={applyCampaignPrices(videoCourses, campaign, now)}

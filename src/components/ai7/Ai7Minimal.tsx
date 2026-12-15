@@ -51,6 +51,7 @@ import {
   PRICING,
   ROBOTYPE_STUDENTS,
   ROBOTYPE_PRICE,
+  ROBOTYPE_FAQ,
   currentTier,
   type RobotypeOffer,
 } from "@/lib/ai7-curriculum";
@@ -367,40 +368,7 @@ const T = {
       },
     ],
     faqTitle: "سؤال‌هایی که معمولاً می‌پرسید",
-    faq: [
-      {
-        q: "باید برنامه‌نویسی بلد باشم؟",
-        a: "نه. ولی قرار هم نیست از کد فرار کنیم! توی دوره یاد می‌گیری کد رو بخونی، بفهمی چه کاری انجام می‌ده و در صورت نیاز تغییرش بدی؛ حتی اگر قرار نباشه خودت از صفر برنامه بنویسی.",
-      },
-      {
-        q: "با چه ابزارهایی کار می‌کنیم؟",
-        a: "با Claude، ChatGPT، Codex و Figma کار می‌کنیم و یک فصل کامل هم به همین ابزارها اختصاص دارد. ولی هدف دوره حفظ کردن اسم ابزارها نیست. روش کار کردن را یاد می‌گیریم، چون ابزارها بالاخره عوض می‌شوند.",
-      },
-      {
-        q: "چقدر زمان می‌بره؟",
-        a: "بستگی به سرعت خودت داره. هر فصل چند ساعت ویدیو و یک‌سری تمرین دارد و قرار است خروجی تمرین‌ها مستقیماً به پروژهٔ نهایی اضافه شود.",
-      },
-      {
-        q: "همهٔ فصل‌ها آماده‌ان؟",
-        a: "فصل‌های اول ضبط شده‌اند و بقیه در حال نهایی شدن‌اند. وضعیت هر فصل را هم کنارش نوشته‌ایم تا دقیقاً بدانی چه چیزی آماده است و چه چیزی در راهه.",
-      },
-      {
-        q: "بعد از دوره چی دارم؟",
-        a: "یک محصول واقعی که خودت ساختی و می‌تونی نشونش بدی. قرار نیست مدرک و گواهی را به‌عنوان دستاورد اصلی دوره تحویلت بدیم؛ چیزی که ساختی، خیلی بیشتر از یک گواهی دربارهٔ توانایی‌هات حرف می‌زنه.",
-      },
-      {
-        q: "چرا اسم فصل‌ها و درس‌ها انگلیسیه؟",
-        a: "چون خیلی از این‌ها اسم و اصطلاح تخصصی‌اند. مثلاً «Agentic UX Design» را در منابع، بازار کار و رزومه‌ها با همین اسم می‌بینی. ترجمه کردنشان گاهی فقط پیدا کردن و استفاده کردن از منابع بعدی را سخت‌تر می‌کند. توضیحات، ویدیوها و جزوه‌ها فارسی‌اند.",
-      },
-      {
-        q: "پرداخت چطوریه؟",
-        a: "فعلاً کارت‌به‌کارت و از طریق پشتیبانی. درگاه پرداخت سایت هنوز فعال نیست. قیمت هم شفاف همین صفحه نوشته شده و چیزی پشت پرده نیست.",
-      },
-      {
-        q: "دسترسی تا کی دارم؟",
-        a: "همیشگیه. حتی فصل‌هایی که بعداً به دوره اضافه می‌شوند هم بدون پرداخت اضافه برایت باز خواهند شد.",
-      },
-    ],
+    faq: ROBOTYPE_FAQ.fa,
     finalTitle: "از همین‌جا شروع می‌کنیم.",
     finalBody: "هفت فصل؛ از اولین پرامپت تا محصولی که منتشرش می‌کنی.",
     cta: "می‌خوام شروع کنم",
@@ -515,40 +483,7 @@ const T = {
     joinCta: "Enrol in the course",
     joinNote: "Questions? Ask on Telegram. We usually reply within a day.",
     faqTitle: "The usual questions",
-    faq: [
-      {
-        q: "Do I need to code?",
-        a: "No. But we're not running from code either. You'll learn to read it and change it, even if you never write it from scratch.",
-      },
-      {
-        q: "Which tools do we use?",
-        a: "Claude, ChatGPT and Codex, and Figma — a whole chapter is about exactly these. But the course is about method, so when the tools move, the lessons still hold.",
-      },
-      {
-        q: "How long does it take?",
-        a: "At your own pace. Each chapter is a few hours of video plus one exercise whose output feeds the final project.",
-      },
-      {
-        q: "Is every chapter ready?",
-        a: "The early chapters are recorded and the rest are still being finished. Each chapter says where it stands.",
-      },
-      {
-        q: "What do I walk away with?",
-        a: "A working product you built yourself and can show — not a certificate of attendance.",
-      },
-      {
-        q: "Why are the chapter and lesson names in English?",
-        a: "Because they are terms, not sentences. “Agentic UX Design” is what the market and your CV will call it, and translating it only makes your own work harder. The explanations, the videos and the handouts are in Persian.",
-      },
-      {
-        q: "How does payment work?",
-        a: "Bank transfer, handled through support. There is no checkout on the site. The price is written above — nothing is held back.",
-      },
-      {
-        q: "How long does access last?",
-        a: "Permanently. Chapters recorded later open up for you without a new charge.",
-      },
-    ],
+    faq: ROBOTYPE_FAQ.en,
     finalTitle: "It starts here.",
     finalBody: "Seven chapters, from first contact to launch.",
     cta: "I want to start",
