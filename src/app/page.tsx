@@ -1,25 +1,21 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Star, ChevronLeft, ChevronRight, ExternalLink, Send, Layers, Clock, Calendar, Check, Plus, Gift, MonitorPlay, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Star, ChevronLeft, ChevronRight, Send, Plus, Gift, MonitorPlay, MessageCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CoursesClient from "@/components/CoursesClient";
-import MarqueeBand from "@/components/MarqueeBand";
 import FadeIn from "@/components/FadeIn";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import HeroImage from "@/components/HeroImage";
-import HeroDecor from "@/components/HeroDecor";
 import ParallaxY from "@/components/ParallaxY";
 import ArticleRow from "@/components/ArticleRow";
 import DiscountNotifyForm from "@/components/DiscountNotifyForm";
-import Model3D from "@/components/Model3D";
-import PersonalNote from "@/components/PersonalNote";
 import TestimonialsGrid from "@/components/TestimonialsGrid";
 import RobotypePromo from "@/components/RobotypePromo";
 import { HEROES } from "@/components/heroes";
 import GraduatesSection from "@/components/graduates/GraduatesSection";
 import ToolsSection from "@/components/tools/ToolsSection";
-import { infinityCourses, videoCourses, formatPrice, articles, featuredProjects } from "@/lib/mock-data";
+import { infinityCourses, videoCourses, formatPrice, articles } from "@/lib/mock-data";
 import { getLang } from "@/lib/i18n/server";
 import { HOME } from "@/lib/i18n/dict/home";
 import { TESTIMONIALS } from "@/lib/i18n/dict/testimonials";
@@ -28,10 +24,6 @@ import { getCurrentCampaign } from "@/lib/campaign.server";
 import { robotypeOffer } from "@/lib/ai7-curriculum";
 import { applyCampaignPrices } from "@/lib/campaign";
 
-
-/** اعلان دورهٔ پرامپت تا پروداکت روی صفحهٔ اصلی. تا وقتی روی خودِ دوره کار
- *  می‌کنیم خاموشه؛ برای برگردوندنش کافیه true بشه. */
-const SHOW_COURSE_PROMO = false;
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   const lang = await getLang();
@@ -187,9 +179,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
           </div>
         </section>
 
-        {/* ─── Marquee ─── */}
-        <MarqueeBand />
-
         {/* ─── دورهٔ ROBOTYPE ───
             سومین چیزی که دیده می‌شود: بعد از هیرو و عددها، قبل از اینکه
             صفحه وارد توضیحِ مدرسه شود. */}
@@ -245,92 +234,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
           </div>
         </section>
 
-        {/* ─── اعلان دورهٔ پرامپت تا پروداکت ───
-            سکشن مستقل و بالای صفحه، جدا از داده‌ی دوره (که هنوز مخفیه). محتوا
-            این‌جا صریح نوشته شده تا بدون باز کردنِ صفحه‌ی دوره دیده بشه. CTA
-            چون هنوز ثبت‌نام باز نیست «به زودی» می‌گه و لینک نمی‌ره. */}
-        {SHOW_COURSE_PROMO && (
-        <section className="relative overflow-hidden bg-black border-y border-white/10">
-          <div className="grain-static absolute inset-0 pointer-events-none mix-blend-overlay" style={{ opacity: 0.12 }} />
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[640px] h-[640px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(124,92,252,0.18), transparent 70%)" }} />
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20 relative">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-
-              {/* متن — راست در RTL */}
-              <FadeIn>
-                <div>
-                  <div className="inline-flex items-center gap-2 bg-white/[0.06] border border-[#7c5cfc]/30 rounded-full px-3.5 py-1.5 mb-6">
-                    <span className="w-2 h-2 rounded-full bg-[#a78bfa] pulse-dot" />
-                    <span className="font-body text-xs font-semibold text-[#a78bfa]">{t.workshop.badge}</span>
-                  </div>
-
-                  <div className="font-display text-[10px] font-bold tracking-[0.28em] uppercase text-white/40 mb-3">
-                    {t.workshop.kicker}
-                  </div>
-                  <h2 className="font-body font-black text-3xl md:text-[2.6rem] text-white leading-[1.2] mb-5">
-                    {t.workshop.title}
-                  </h2>
-                  <p className="text-white/55 font-body leading-[1.9] mb-8 max-w-md">
-                    {t.workshop.body}
-                  </p>
-
-                  {/* آنچه یاد می‌گیری */}
-                  <ul className="space-y-2.5 mb-8">
-                    {t.workshop.bullets.map((li) => (
-                      <li key={li} className="flex items-start gap-3 text-white/70 font-body text-sm leading-relaxed">
-                        <span className="w-5 h-5 rounded-md bg-[#7c5cfc]/15 text-[#a78bfa] flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <Check size={12} />
-                        </span>
-                        {li}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* متا: زمان، تاریخ، قیمت */}
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-9">
-                    <span className="flex items-center gap-2 text-sm font-body text-white/70">
-                      <Clock size={15} className="text-[#a78bfa]" /> {t.workshop.duration}
-                    </span>
-                    <span className="flex items-center gap-2 text-sm font-body text-white/70">
-                      <Calendar size={15} className="text-[#a78bfa]" /> {t.workshop.date}
-                    </span>
-                    <span className="flex items-center gap-2 text-sm font-body">
-                      <span className="font-body font-black text-white text-lg">{t.workshop.price}</span>
-                      <span className="text-white/40 text-xs">{t.workshop.currency}</span>
-                    </span>
-                  </div>
-
-                  {/* CTA — هنوز ثبت‌نام باز نیست */}
-                  <button
-                    type="button"
-                    disabled
-                    className="inline-flex items-center gap-2 bg-white/[0.08] border border-white/15 text-white/90 font-body font-semibold px-7 py-3.5 rounded-2xl cursor-not-allowed"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#a78bfa] pulse-dot" />
-                    {t.workshop.cta}
-                  </button>
-                </div>
-              </FadeIn>
-
-              {/* عکس کارگاه — چپ در RTL. بنر مربعیه، پس قاب هم مربعه. */}
-              <FadeIn delay={0.12}>
-                <div className="relative rounded-3xl overflow-hidden border border-white/10 aspect-square bg-black">
-                  <Image
-                    src="/images/workshop_banner.jpg"
-                    alt={t.workshop.bannerAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-              </FadeIn>
-
-            </div>
-          </div>
-        </section>
-        )}
-
         {/* ─── دوره‌ها (تب‌دار) ─── */}
         {/* دو سکشنِ جدا (بی‌نهایت و ویدیویی) شدن یک سکشنِ تب‌دار تا صفحه کوتاه‌تر
             بشه. تبِ کارگاه چون workshopCourses خالیه اصلاً نشون داده نمی‌شه. */}
@@ -358,44 +261,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             </div>
           </FadeIn>
           <CoursesClient infinityCourses={infinity} videoCourses={videos} workshopCourses={[]} />
-        </section>
-
-        {/* ─── Why Infinity ─── */}
-        <section className="py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="max-w-2xl mb-16">
-              <FadeIn>
-                <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#a09990] mb-3">
-                  {t.whyCourses.kicker}
-                </div>
-                <h2 className="font-body font-extrabold text-3xl md:text-4xl lg:text-[2.75rem] text-[#1a1714] leading-[1.3] mb-4">
-                  {t.whyCourses.title}
-                </h2>
-                <p className="text-[#6b6560] font-body text-base leading-relaxed max-w-lg">
-                  {t.whyCourses.body}
-                </p>
-              </FadeIn>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0">
-              {t.whyCourses.items.map((item, i) => (
-                <FadeIn key={i} delay={i * 0.07}>
-                  <div className="group border-t border-[#e8e2d9] pt-7 pb-8 px-1 hover:bg-[#faf8f5] transition-colors rounded-xl p-4">
-                    <ParallaxY speed={18}>
-                      <div
-                        className="font-display font-black text-5xl leading-none mb-5 transition-colors duration-300"
-                        style={{ color: "#e8e2d9" }}
-                      >
-                        {item.num}
-                      </div>
-                    </ParallaxY>
-                    <div className="font-body font-bold text-[#1a1714] text-sm mb-1.5">{item.title}</div>
-                    <div className="text-[#a09990] text-xs font-body leading-relaxed">{item.desc}</div>
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
-          </div>
         </section>
 
         {/* ─── روند دوره‌ها ─── */}
@@ -496,97 +361,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             </FadeIn>
 
             <TestimonialsGrid testimonials={TESTIMONIALS[lang]} />
-          </div>
-        </section>
-
-        {/* ─── Student Projects ─── */}
-        <section className="py-24 bg-[#1a1714]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <FadeIn>
-              <div className="flex items-end justify-between mb-12">
-                <div>
-                  <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-white/20 mb-2">
-                    {t.studentWork.kicker}
-                  </div>
-                  <h2 className="font-body font-extrabold text-3xl text-white">{t.studentWork.title}</h2>
-                  <p className="text-white/30 text-sm font-body mt-1">{t.studentWork.subtitle}</p>
-                </div>
-                <Link
-                  href="/projects"
-                  className="hidden md:flex items-center gap-1.5 text-white/40 hover:text-white text-sm font-body transition-colors"
-                >
-                  {t.studentWork.all}
-                  <Next size={14} />
-                </Link>
-              </div>
-            </FadeIn>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {featuredProjects.map((project, i) => {
-                const isUI    = project.courseType === "ui";
-                const isFigma = project.linkType   === "figma";
-                const color   = isUI ? "#FFF0EE" : "#EEF3FF";
-                const accent  = isUI ? "#dc2626"  : "#1d4ed8";
-                return (
-                  <FadeIn key={project.id} delay={i * 0.08}>
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden group hover:bg-white/10 hover:border-white/20 transition-all block"
-                    >
-                      <div className="relative aspect-[16/9] overflow-hidden">
-                        {project.coverImage ? (
-                          <Image
-                            src={project.coverImage}
-                            alt={project.projectTitle}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        ) : (
-                          <div
-                            className="w-full h-full flex items-center justify-center text-3xl"
-                            style={{ backgroundColor: color + "22" }}
-                          >
-                            <span className="opacity-20">{isUI ? "🖥" : "📋"}</span>
-                          </div>
-                        )}
-                        <div className="absolute top-3 right-3 flex gap-1.5">
-                          <span
-                            className="text-[10px] font-body font-semibold px-2.5 py-1 rounded-full"
-                            style={{ backgroundColor: color + "ee", color: accent }}
-                          >
-                            {isUI ? "UI" : "UX"}
-                          </span>
-                          <span className="flex items-center gap-1 text-[10px] font-body text-[#6b6560] bg-white/90 px-2.5 py-1 rounded-full">
-                            {isFigma ? <><Layers size={9} />Figma</> : <><Send size={9} />PDF</>}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="p-4">
-                        <h3 className="font-body font-bold text-white text-sm mb-1">{project.projectTitle}</h3>
-                        <div className="flex items-center justify-between">
-                          <span className="text-white/40 text-xs font-body">{t.studentWork.groupProject}</span>
-                          <ExternalLink size={12} className="text-white/25 group-hover:text-white/60 transition-colors" />
-                        </div>
-                      </div>
-                    </a>
-                  </FadeIn>
-                );
-              })}
-            </div>
-
-            <FadeIn delay={0.2}>
-              <div className="mt-10 text-center">
-                <Link
-                  href="/projects"
-                  className="inline-flex items-center gap-2 border border-white/15 hover:border-white/35 text-white/60 hover:text-white font-body text-sm px-6 py-2.5 rounded-xl transition-all"
-                >
-                  {t.studentWork.allLong}
-                  <Forward size={14} />
-                </Link>
-              </div>
-            </FadeIn>
           </div>
         </section>
 
@@ -774,7 +548,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
 
         {/* یادداشت شخصی نزدیک انتها می‌شینه: بعد از اینکه کاربر همه‌چیز رو دید،
             درست قبل از دعوت نهایی، دلیلِ وجودِ مدرسه و معنیِ اسم ملینا رو می‌خونه. */}
-        <PersonalNote />
 
         {/* ─── CTA ─── */}
         <section className="py-28 md:py-32 bg-[#1a1714] relative overflow-hidden">
@@ -878,7 +651,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
         </section>
 
         {/* ─── Contact ─── */}
-        <section id="contact" className="py-20 max-w-7xl mx-auto px-4 sm:px-6">
+        <section id="contact" className="py-16 max-w-7xl mx-auto px-4 sm:px-6">
           <FadeIn>
             <div className="text-center mb-12">
               <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#8b5cf6] mb-3">
@@ -893,17 +666,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
             </div>
           </FadeIn>
 
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-
-            {/* 3D element — DOM first = RIGHT in RTL */}
-            <FadeIn>
-              <Model3D />
-            </FadeIn>
-
-            {/* Notify form — DOM second = LEFT in RTL */}
-            <FadeIn>
-              <DiscountNotifyForm />
-            </FadeIn>
+          {/* فرم خبرِ تخفیف؛ مدل سه‌بعدیِ کنارش برداشته شد چون سنگین‌ترین اسکریپتِ صفحه بود */}
+          <div className="max-w-xl mx-auto">
+            <DiscountNotifyForm />
           </div>
         </section>
 
