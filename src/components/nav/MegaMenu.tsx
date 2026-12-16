@@ -110,6 +110,7 @@ export function menuGroups(lang: Lang): MenuGroup[] {
         items: [
           { href: "/learn", title: fa ? "آموزش متنی" : "Text lessons", note: fa ? "۴ دوره، ۷۲ درس" : "4 tracks, 72 lessons", icon: BookOpen },
           { href: "/resources#ours", title: fa ? "ویدیو، ویس و فایل" : "Videos, voice notes, files", note: fa ? "رایگان" : "Free", icon: Download },
+          { href: "/ai-for-designers", title: fa ? "هوش مصنوعی برای طراح‌ها" : "AI for designers", note: fa ? "ابزار و پرامپت آماده" : "Tools and ready prompts", icon: Sparkles },
           { href: "/checklist", title: fa ? "چک‌لیست یادگیری" : "Learning checklist", note: fa ? "نقشهٔ راه از صفر" : "A roadmap from zero", icon: ListChecks },
         ],
       },

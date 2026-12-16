@@ -7,6 +7,7 @@ import { authOptions } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
+import AiGuideBanner from "@/components/resources/AiGuideBanner";
 import ToolArt, { type ToolArtKey } from "@/components/tools/ToolArt";
 import { RESOURCE_CATEGORIES, RESOURCE_COUNT } from "@/lib/resources";
 import { LEARN_TRACKS } from "@/lib/learn";
@@ -228,6 +229,7 @@ export default async function ResourcesPage() {
 
         {/* منابع بیرونی، دسته‌بندی‌شده */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-20">
+          <AiGuideBanner className="mb-14" />
           <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#7c5cfc] mb-3">FROM THE WEB</div>
           <h2 className="font-body font-black text-2xl md:text-3xl text-[#1a1714] mb-3">منابع دست‌چین از وب</h2>
           <p className="font-body text-[#4a4540] leading-8 max-w-2xl mb-8">

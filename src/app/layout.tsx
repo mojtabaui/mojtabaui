@@ -61,7 +61,7 @@ const META = {
  * کاربر انگلیسی‌زبان پیشنهاد نده.
  */
 // صفحه‌هایی که فقط فارسی دارن؛ courses/robotype صفحهٔ تکیِ روبوتایپه
-const FA_ONLY = /^\/(articles|tools|resources|components|learn|courses\/robotype)(\/|$)/;
+const FA_ONLY = /^\/(articles|tools|resources|components|learn|ai-for-designers|courses\/robotype)(\/|$)/;
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();

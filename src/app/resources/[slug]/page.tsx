@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { DetailCta, H2 } from "@/components/detail/Detail";
 import ToolHero from "@/components/tools/ToolHero";
 import ResourceCard from "@/components/resources/ResourceCard";
+import AiGuideBanner from "@/components/resources/AiGuideBanner";
 import { RESOURCE_CATEGORIES, resourceCategory } from "@/lib/resources";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
 
@@ -88,6 +89,12 @@ export default async function ResourceCategoryPage({ params }: Props) {
             </Link>
           ))}
         </nav>
+
+        {cat.slug === "ai-tools" && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+            <AiGuideBanner />
+          </div>
+        )}
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {cat.items.map((item) => (
