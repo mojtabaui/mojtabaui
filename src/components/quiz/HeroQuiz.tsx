@@ -103,7 +103,7 @@ async function drawStory(r: HeroResult): Promise<Blob> {
   ctx.drawImage(logo, gx + sw + 14, 51, lw, lw * 0.9);
   ctx.fillStyle = "#ffffff";
   ctx.font = font(700, 54);
-  ctx.fillText("شخصیت طراحی من", W / 2, 170);
+  ctx.fillText("هویت ابرقهرمانی تو چیه؟", W / 2, 170);
 
   // کارت، کمی کج و با سایه
   const cw = 620;
@@ -366,7 +366,7 @@ export default function HeroQuiz() {
       <main className={shell} style={{ background: BG }}>
         <Backdrop tint={result.color} />
         <div className="relative mx-auto flex w-full max-w-2xl flex-col items-center px-5 pt-8 text-center sm:pt-12">
-          <p className="font-body text-sm font-bold text-white/70">شخصیت طراحی تو</p>
+          <p className="font-body text-sm font-bold text-white/70">هویت ابرقهرمانی تو</p>
           <Image
             src={heroImage(result.id)}
             alt={`کارت ${result.name}، ${result.title}`}
