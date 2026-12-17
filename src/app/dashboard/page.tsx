@@ -3,14 +3,13 @@ import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { BookOpen, Key, User } from "lucide-react";
+import { BookOpen, Key, User, UserRound } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import LogoutButton from "@/components/LogoutButton";
 import { getLang } from "@/lib/i18n/server";
 import { PAGES } from "@/lib/i18n/dict/pages";
 import type { Lang } from "@/lib/i18n";
 import { displayIdentity } from "@/lib/auth/identity";
-import AvatarArt from "@/components/account/AvatarArt";
 import ProfileForm from "@/components/account/ProfileForm";
 import { resolveAvatar } from "@/lib/avatars";
 
@@ -92,7 +91,7 @@ export default async function DashboardPage({ searchParams }: Props) {
               <div className="bg-white border border-[#e8e2d9] rounded-2xl p-5 sticky top-24 shadow-sm">
                 <div className="flex items-center gap-3 mb-6 pb-6 border-b border-[#f0ebe4]">
                   <Link href="/dashboard?tab=profile" aria-label={t.nav.profile} className="shrink-0">
-                    <AvatarArt id={avatar} className="w-11 h-11 rounded-xl" />
+                    <span className="w-11 h-11 rounded-xl border border-[#e8e2d9] bg-[#FAF6F1] text-[#6b6560] flex items-center justify-center"><UserRound size={20} aria-hidden /></span>
                   </Link>
                   <div className="min-w-0">
                     <div className="font-body font-semibold text-[#1a1714] text-sm">{user.name}</div>

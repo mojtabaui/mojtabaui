@@ -45,37 +45,36 @@ export default async function ArticlesPage() {
         </PageHero>
 
         {/* Featured */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-4">
-          <FadeIn>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-4">
           <Link href={`/articles/${featured.slug}`} className="group block">
             <article
-              className="relative overflow-hidden rounded-[2rem] border transition-all hover:shadow-[0_28px_60px_-30px_rgba(26,23,20,0.4)]"
+              className="relative grid overflow-hidden rounded-[2rem] border transition-all md:grid-cols-[1fr_1.1fr] md:items-center hover:shadow-[0_28px_60px_-30px_rgba(26,23,20,0.4)]"
               style={{ backgroundColor: featured.color, borderColor: `${featured.accent}26` }}
             >
               {/* عدد تزئینی بزرگ */}
               <span
-                className="absolute -bottom-10 left-4 font-display font-black leading-none select-none pointer-events-none"
-                style={{ fontSize: "12rem", color: featured.accent, opacity: 0.09 }}
+                className="absolute -bottom-6 end-4 font-display font-black leading-none select-none pointer-events-none"
+                style={{ fontSize: "8rem", color: featured.accent, opacity: 0.08 }}
                 aria-hidden
               >
                 {num(1).padStart(2, lang === "fa" ? "۰" : "0")}
               </span>
 
               {featured.cover && (
-                <div className="relative w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden">
+                <div className="relative w-full aspect-[16/9] md:aspect-auto md:h-full md:min-h-[300px] overflow-hidden md:order-2">
                   <Image
                     src={featured.cover}
                     alt=""
                     fill
                     priority
-                    sizes="(max-width: 1280px) 100vw, 1280px"
+                    sizes="(max-width: 768px) 100vw, 640px"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                   />
                 </div>
               )}
 
-              <div className="relative p-8 md:p-12 max-w-3xl">
-                <div className="flex items-center gap-2.5 mb-5 flex-wrap">
+              <div className="relative p-6 md:p-10">
+                <div className="flex items-center gap-2.5 mb-4 flex-wrap">
                   <span
                     className="text-[11px] font-body font-bold px-3 py-1 rounded-full text-white"
                     style={{ backgroundColor: featured.accent }}
@@ -90,10 +89,10 @@ export default async function ArticlesPage() {
                   </span>
                 </div>
 
-                <h2 className="font-body font-black text-2xl md:text-4xl text-[#1a1714] leading-[1.3] mb-4 group-hover:opacity-80 transition-opacity">
+                <h2 className="font-body font-black text-xl md:text-[1.75rem] text-[#1a1714] leading-[1.4] mb-3 text-balance group-hover:opacity-80 transition-opacity">
                   {featured.title}
                 </h2>
-                <p className="font-body text-[#6b6560] leading-relaxed mb-7 max-w-2xl">
+                <p className="font-body text-[#6b6560] leading-relaxed mb-6 line-clamp-3">
                   {featured.excerpt}
                 </p>
 
@@ -117,7 +116,6 @@ export default async function ArticlesPage() {
               </div>
             </article>
           </Link>
-          </FadeIn>
         </section>
 
         {/* نوار متحرک، همون زبان بصری صفحه‌ی اصلی */}

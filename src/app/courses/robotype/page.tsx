@@ -29,13 +29,13 @@ import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
 const URL = "/courses/robotype";
 const TITLE = "دورهٔ روبوتایپ: طراحی محصول AI-Native";
 const DESCRIPTION =
-  "دورهٔ روبوتایپ مدرسه دیزاین ملینا: هفت فصل از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. کار با Claude، ChatGPT، Codex و Figma AI روی یک پروژهٔ واقعی، با دسترسی همیشگی.";
+  "آموزش طراحی با هوش مصنوعی در دورهٔ روبوتایپ مدرسه دیزاین ملینا: هفت فصل از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. کار با Claude، ChatGPT، Codex و Figma AI روی یک پروژهٔ واقعی، با دسترسی همیشگی.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | مدرسه دیزاین ملینا`,
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  keywords: ["دوره طراحی با هوش مصنوعی", "روبوتایپ", "ROBOTYPE", "AI Native Product Design", "آموزش Claude برای طراح", "Figma AI"],
+  keywords: ["دوره طراحی با هوش مصنوعی", "آموزش طراحی با هوش مصنوعی", "طراحی سایت با هوش مصنوعی", "طراحی محصول با هوش مصنوعی", "روبوتایپ", "ROBOTYPE", "AI Native Product Design", "آموزش Claude برای طراح", "Figma AI"],
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,

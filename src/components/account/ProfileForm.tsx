@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { Check, Loader2 } from "lucide-react";
-import AvatarArt from "./AvatarArt";
-import { AVATAR_IDS, type AvatarId } from "@/lib/avatars";
+import { Check, Loader2, UserRound } from "lucide-react";
+import type { AvatarId } from "@/lib/avatars";
 import type { Lang } from "@/lib/i18n";
 
 const T = {
@@ -50,7 +49,7 @@ export default function ProfileForm({
   const router = useRouter();
   const { update } = useSession();
   const [name, setName] = useState(initialName);
-  const [avatar, setAvatar] = useState<AvatarId>(initialAvatar);
+  const [avatar] = useState<AvatarId>(initialAvatar);
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -81,11 +80,9 @@ export default function ProfileForm({
 
   return (
     <form onSubmit={save} className="bg-white border border-[#e8e2d9] rounded-2xl p-5 sm:p-7 space-y-8">
-      <fieldset>
-        <legend className="font-body font-bold text-[#1a1714] mb-1">{t.avatar}</legend>
-        <p className="font-body text-sm text-[#8a837b] mb-5">{t.avatarHint}</p>
-        <div className="flex items-center gap-5 mb-6">
-          <AvatarArt id={avatar} className="w-20 h-20 rounded-3xl shrink-0" />
+      <div>
+        <div className="flex items-center gap-5">
+          <span className="w-16 h-16 rounded-2xl shrink-0 border border-[#e8e2d9] bg-[#FAF6F1] text-[#6b6560] flex items-center justify-center"><UserRound size={26} aria-hidden /></span>
           <div className="min-w-0">
             <div className="font-body font-bold text-lg text-[#1a1714] truncate">{name.trim() || initialName}</div>
             <div className="font-body text-sm text-[#a09990] truncate" dir="ltr">
@@ -93,34 +90,7 @@ export default function ProfileForm({
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
-          {AVATAR_IDS.map((id, i) => {
-            const on = id === avatar;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => {
-                  setAvatar(id);
-                  setState("idle");
-                }}
-                aria-pressed={on}
-                aria-label={t.pick(i + 1)}
-                className={`relative aspect-square rounded-2xl overflow-hidden transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc] ${
-                  on ? "ring-[3px] ring-[#1a1714] ring-offset-2" : "ring-1 ring-[#e8e2d9] hover:ring-[#1a1714]/30"
-                }`}
-              >
-                <AvatarArt id={id} className="w-full h-full" />
-                {on && (
-                  <span className="absolute bottom-1.5 end-1.5 w-5 h-5 rounded-full bg-[#1a1714] text-white flex items-center justify-center">
-                    <Check size={12} strokeWidth={3} aria-hidden />
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
+      </div>
 
       <div className="grid sm:grid-cols-2 gap-5">
         <div>

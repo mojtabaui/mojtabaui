@@ -9,8 +9,6 @@ import LangSwitch from "@/components/LangSwitch";
 import { useLang, useCampaign } from "@/components/Providers";
 import CampaignBanner from "@/components/CampaignBanner";
 import { COMMON } from "@/lib/i18n/dict/common";
-import AvatarArt from "@/components/account/AvatarArt";
-import { resolveAvatar } from "@/lib/avatars";
 import { DesktopNav, MobileGroups } from "@/components/nav/MegaMenu";
 
 export default function Navbar() {
@@ -154,14 +152,11 @@ export default function Navbar() {
   );
 }
 
-/** ورود / حساب کاربری. وقتی کاربر وارد شده، حرف اول اسمش رو نشون می‌ده. */
+/** ورود / حساب کاربری */
 function AccountLink({ dark }: { dark: boolean }) {
-  const { data, status } = useSession();
+  const { status } = useSession();
   const lang = useLang();
-  const name = data?.user?.name?.trim();
   const loggedIn = status === "authenticated";
-  const uid = data?.user?.id;
-  const avatar = uid ? resolveAvatar(data?.user?.avatar, uid) : null;
   const label = loggedIn
     ? lang === "fa" ? "حساب کاربری" : "My account"
     : lang === "fa" ? "ورود / ثبت‌نام" : "Sign in";
@@ -176,13 +171,7 @@ function AccountLink({ dark }: { dark: boolean }) {
           : "border-[#e8e2d9] text-[#6b6560] hover:text-[#1a1714] hover:border-[#1a1714]/25"
       }`}
     >
-      {loggedIn && avatar ? (
-        <AvatarArt id={avatar} className="w-full h-full" />
-      ) : loggedIn && name ? (
-        name[0]
-      ) : (
-        <UserRound size={16} />
-      )}
+      <UserRound size={16} />
     </Link>
   );
 }
