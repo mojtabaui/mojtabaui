@@ -36,7 +36,10 @@ export type ToolArtKey =
   | "voice"
   | "book"
   | "certificate"
-  | "graduates";
+  | "graduates"
+  | "contract"
+  | "client-brief"
+  | "quiz";
 
 const INK = "#1a1714";
 const PURPLE = "#7c5cfc";
@@ -629,6 +632,53 @@ const ART: Record<ToolArtKey, ReactNode> = {
       <path d="M241 132 h14 l-3 20 h-8 z" fill="#e0783f" {...s} />
       <Spark x={60} y={50} r={8} />
       <Spark x={270} y={56} r={5} color={INK} />
+    </>
+  ),
+  contract: (
+    <>
+      <rect x="112" y="30" width="128" height="150" rx="8" fill={SOFT} {...s} transform="rotate(5 176 105)" />
+      <rect x="92" y="26" width="128" height="152" rx="8" fill={PAPER} {...s} />
+      <path d="M126 48 h60" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      {[70, 84, 98, 112].map((y, i) => (
+        <path key={y} d={`M108 ${y} h${[96, 80, 92, 64][i]}`} fill="none" stroke={LINE} strokeWidth={5} strokeLinecap="round" />
+      ))}
+      <path d="M108 146 q10 -14 18 -2 t18 -4 t16 2" fill="none" stroke={PURPLE} strokeWidth={3} strokeLinecap="round" />
+      <path d="M108 158 h48" fill="none" stroke={INK} strokeWidth={2} strokeDasharray="4 4" />
+      <path d="M232 70 l14 14 l-46 46 l-18 4 l4 -18 z" fill="#F2B134" {...s} />
+      <path d="M232 70 l14 14" fill="none" {...s} />
+      <Spark x={64} y={62} r={8} color={INK} />
+    </>
+  ),
+  "client-brief": (
+    <>
+      <rect x="70" y="32" width="180" height="136" rx="14" fill={PAPER} {...s} />
+      <rect x="86" y="48" width="70" height="8" rx="4" fill={INK} />
+      {[68, 104].map((y, i) => (
+        <g key={y}>
+          <rect x="86" y={y} width="148" height="26" rx="8" fill={i ? SOFT : PAPER} stroke={i ? PURPLE : LINE} strokeWidth={2} />
+          <rect x="96" y={y + 10} width={i ? 70 : 96} height="6" rx="3" fill={i ? PURPLE : LINE} opacity={i ? 0.6 : 1} />
+        </g>
+      ))}
+      <rect x="86" y="140" width="148" height="8" rx="4" fill={LINE} />
+      <rect x="86" y="140" width="96" height="8" rx="4" fill={PURPLE} />
+      <circle cx="252" cy="44" r="20" fill={PURPLE} {...s} />
+      <text x="252" y="51" textAnchor="middle" fontSize="20" fontWeight="900" fill={PAPER} fontFamily="inherit">؟</text>
+      <Cursor x={196} y={112} />
+    </>
+  ),
+  quiz: (
+    <>
+      <rect x="96" y="22" width="96" height="160" rx="16" fill={INK} {...s} />
+      <rect x="104" y="34" width="80" height="136" rx="10" fill={SOFT} />
+      <circle cx="144" cy="78" r="22" fill={PURPLE} {...s} />
+      <path d="M134 78 l7 7 l13 -14" fill="none" stroke={PAPER} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="116" y="112" width="56" height="7" rx="3.5" fill={INK} />
+      <rect x="122" y="126" width="44" height="5" rx="2.5" fill={PURPLE} opacity={0.5} />
+      <rect x="208" y="54" width="62" height="24" rx="12" fill={PAPER} {...s} />
+      <rect x="208" y="88" width="62" height="24" rx="12" fill="#F2B134" {...s} />
+      <rect x="208" y="122" width="62" height="24" rx="12" fill={PAPER} {...s} />
+      <Spark x={64} y={60} r={9} />
+      <Spark x={70} y={150} r={6} color={INK} />
     </>
   ),
 };
