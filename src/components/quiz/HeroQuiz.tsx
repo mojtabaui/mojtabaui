@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Download, RotateCcw, Share2, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, Gem, RotateCcw, Share2, Users, Zap } from "lucide-react";
 import {
   HEROES,
   HERO_ORDER,
@@ -81,57 +81,63 @@ async function drawStory(r: HeroResult, handle: string): Promise<Blob> {
   const font = (weight: 300 | 700, size: number) => `${weight} ${size}px ${family}`;
   const soft = "rgba(255,255,255,0.72)";
 
-  // پوستر کاراکتر بالای استوری، پایینش در زمینهٔ تیره محو می‌شه
+  // زمینهٔ تیره با نورِ رنگ کارت
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, W, H);
-  ctx.drawImage(art, 0, 0, W, 1350);
-  const fade = ctx.createLinearGradient(0, 900, 0, 1350);
-  fade.addColorStop(0, "rgba(11,9,16,0)");
-  fade.addColorStop(1, BG);
-  ctx.fillStyle = fade;
-  ctx.fillRect(0, 900, W, 452);
-  const topFade = ctx.createLinearGradient(0, 0, 0, 300);
-  topFade.addColorStop(0, "rgba(11,9,16,0.75)");
-  topFade.addColorStop(1, "rgba(11,9,16,0)");
-  ctx.fillStyle = topFade;
-  ctx.fillRect(0, 0, W, 300);
+  const glow = ctx.createRadialGradient(W / 2, 640, 80, W / 2, 640, 980);
+  glow.addColorStop(0, `${r.color}cc`);
+  glow.addColorStop(1, "rgba(11,9,16,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
 
   // سرتیتر
   ctx.fillStyle = soft;
-  ctx.font = font(700, 36);
-  ctx.fillText("مدرسه دیزاین ملینا", W / 2, 110);
+  ctx.font = font(700, 34);
+  ctx.fillText("مدرسه دیزاین ملینا", W / 2, 96);
   ctx.fillStyle = "#ffffff";
-  ctx.font = font(700, 58);
-  ctx.fillText("شخصیت طراحی من", W / 2, 196);
+  ctx.font = font(700, 56);
+  ctx.fillText("شخصیت طراحی من", W / 2, 172);
 
-  // اسم
-  let size = 136;
+  // کارت، کمی کج و با سایه
+  const cw = 600;
+  const ch = 900;
+  ctx.save();
+  ctx.translate(W / 2, 215 + ch / 2);
+  ctx.rotate((-2.5 * Math.PI) / 180);
+  ctx.shadowColor = "rgba(0,0,0,0.55)";
+  ctx.shadowBlur = 60;
+  ctx.shadowOffsetY = 26;
+  roundRect(ctx, -cw / 2, -ch / 2, cw, ch, 30);
+  ctx.fillStyle = "#F6EDDD";
+  ctx.fill();
+  ctx.shadowColor = "transparent";
+  ctx.clip();
+  ctx.drawImage(art, -cw / 2, -ch / 2, cw, ch);
+  ctx.restore();
+
+  // اسم کاراکتر
+  let size = 124;
+  ctx.fillStyle = "#ffffff";
   ctx.font = font(700, size);
   while (ctx.measureText(r.name).width > W - 200 && size > 80) {
     size -= 8;
     ctx.font = font(700, size);
   }
-  ctx.fillText(r.name, W / 2, 1212);
-
-  ctx.direction = "ltr";
-  ctx.fillStyle = r.color2;
-  ctx.font = font(700, 32);
-  ctx.fillText(r.nameEn.split("").join(" "), W / 2, 1306);
-  ctx.direction = "rtl";
+  ctx.fillText(r.name, W / 2, 1262);
 
   // تیپ طراح
-  ctx.font = font(700, 50);
-  const tw = ctx.measureText(r.title).width + 100;
+  ctx.font = font(700, 48);
+  const tw = ctx.measureText(r.title).width + 96;
   ctx.fillStyle = RED;
-  roundRect(ctx, (W - tw) / 2, 1340, tw, 98, 22);
+  roundRect(ctx, (W - tw) / 2, 1296, tw, 92, 22);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
-  ctx.fillText(r.title, W / 2, 1406);
+  ctx.fillText(r.title, W / 2, 1359);
 
   ctx.fillStyle = soft;
-  ctx.font = font(300, 42);
+  ctx.font = font(300, 40);
   const lines = wrap(ctx, r.short, W - 180).slice(0, handle ? 2 : 3);
-  lines.forEach((l, i) => ctx.fillText(l, W / 2, 1512 + i * 64));
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, 1462 + i * 60));
 
   // هندل کاربر
   if (handle) {
@@ -139,7 +145,7 @@ async function drawStory(r: HeroResult, handle: string): Promise<Blob> {
     ctx.direction = "ltr";
     ctx.font = font(700, 44);
     const pw = ctx.measureText(label).width + 90;
-    const py = 1512 + lines.length * 64 - 20;
+    const py = 1462 + lines.length * 60 - 16;
     ctx.fillStyle = "#ffffff";
     roundRect(ctx, (W - pw) / 2, py, pw, 84, 42);
     ctx.fill();
@@ -204,7 +210,7 @@ function SiteCredit() {
         · <bdi dir="ltr">mojtabaui.ir</bdi>
       </p>
       <p className="mt-2 text-xs text-white/35">
-        یه تست طرفداریه برای سرگرمی؛ اسم و کاراکترها متعلق به Marvel هستن و این صفحه ارتباط رسمی باهاش نداره.
+        یه تست طرفداریه برای سرگرمی؛ اسم کاراکترها متعلق به Marvel هست و این صفحه ارتباط رسمی باهاش نداره.
       </p>
     </footer>
   );
@@ -213,16 +219,27 @@ function SiteCredit() {
 function Roster() {
   return (
     <section className="relative mx-auto w-full max-w-5xl px-5 pt-16">
-      <h2 className="text-center font-body text-xl font-black text-white">هشت تیپ طراح</h2>
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <h2 className="text-center font-body text-xl font-black text-white">نُه تیپ طراح، نُه قهرمان</h2>
+      <ul className="mt-6 grid gap-3 sm:grid-cols-3">
         {HERO_ORDER.map((id) => {
           const h = HEROES[id];
           return (
-            <li key={id} className="relative overflow-hidden rounded-2xl ring-1 ring-white/12">
-              <Image src={heroImage(id)} alt="" width={400} height={500} className="aspect-[4/5] w-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/75 to-transparent px-3 pb-3 pt-10 text-center">
+            <li key={id} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-3">
+              <Image
+                src={heroImage(id)}
+                alt=""
+                width={200}
+                height={300}
+                className="aspect-[2/3] w-20 shrink-0 rounded-lg object-cover"
+              />
+              <div className="min-w-0">
                 <p className="font-body font-bold text-white">{h.name}</p>
-                <p className="mt-0.5 font-body text-xs leading-5 text-white/70">{h.title}</p>
+                <p className="mt-0.5 font-body text-sm font-bold" style={{ color: h.color2 }}>
+                  {h.title}
+                </p>
+                <p dir="ltr" className="mt-1.5 text-end font-display text-[11px] tracking-wide text-white/55">
+                  {h.typical}
+                </p>
               </div>
             </li>
           );
@@ -296,8 +313,8 @@ export default function HeroQuiz() {
       const file = new File([blob], `melina-${result.id}-story.png`, { type: "image/png" });
       const data: ShareData = {
         files: [file],
-        title: `شخصیت طراحی من: ${result.name}`,
-        text: `شخصیت طراحی من ${result.name} دراومد! تو به کدوم کاراکتر مارول می‌خوری؟ mojtabaui.ir/quiz`,
+        title: `شخصیت طراحی من: ${result.name}، ${result.title}`,
+        text: `شخصیت طراحی من ${result.name} دراومد: ${result.title}! تو به کدوم کاراکتر مارول می‌خوری؟ mojtabaui.ir/quiz`,
       };
       if (navigator.canShare?.(data)) {
         await navigator.share(data);
@@ -328,44 +345,49 @@ export default function HeroQuiz() {
             DESIGNERS, ASSEMBLE
           </p>
           <h1 className="mt-6 max-w-3xl text-balance font-body text-[2rem] font-black leading-[1.45] sm:text-5xl sm:leading-[1.4]">
+            دیزاینرها هم مثل جهان مارول، قهرمان‌های خودشون رو دارن.
+          </h1>
+          <p className="mt-5 max-w-2xl text-balance font-body text-xl font-black leading-[1.7] sm:text-2xl">
             شخصیت طراحیت به کدوم کاراکتر{" "}
-            <span className="inline-block -rotate-1 rounded-lg px-3 text-white" style={{ background: RED }}>
+            <span className="inline-block -rotate-1 rounded-lg px-2.5 text-white" style={{ background: RED }}>
               مارول
             </span>{" "}
             می‌خوره؟
-          </h1>
-          <p className="mt-5 max-w-xl font-body leading-8 text-white/75">
-            حالا که <bdi dir="ltr">Avengers: Doomsday</bdi> از راه رسیده، وقتشه معلوم بشه توی تیم طراحی کدوم قهرمانی. به{" "}
-            {toFa(total)} سؤال جواب بده، تیپ طراحیت رو پیدا کن و استوریش کن.
           </p>
-
-          <ul className="mt-9 grid w-full max-w-md grid-cols-4 gap-2 sm:max-w-5xl sm:grid-cols-8 sm:gap-2.5">
-            {HERO_ORDER.map((id, i) => (
-              <li key={id} className={i % 2 ? "sm:translate-y-5" : "sm:-translate-y-1"}>
-                <Image
-                  src={heroImage(id)}
-                  alt={HEROES[id].name}
-                  width={320}
-                  height={400}
-                  priority
-                  className="aspect-[4/5] w-full rounded-xl object-cover ring-1 ring-white/15 shadow-[0_14px_30px_rgba(0,0,0,0.6)] sm:rounded-2xl"
-                />
-              </li>
-            ))}
-          </ul>
+          <p className="mt-4 max-w-xl font-body leading-8 text-white/75">
+            حالا که <bdi dir="ltr">Avengers: Doomsday</bdi> از راه رسیده، وقتشه معلوم بشه توی تیم طراحی کدوم قهرمانی: رهبر
+            تیم، مغز تحلیل‌گر یا اون که قواعد رو می‌شکنه؟ به {toFa(total)} سؤال جواب بده و نتیجه رو استوری کن.
+          </p>
 
           <button
             type="button"
             onClick={start}
-            className={`mt-10 inline-flex min-h-14 items-center gap-3 rounded-2xl px-9 font-body text-lg font-black text-white shadow-[0_6px_0_#8f1217] transition-transform hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_#8f1217] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${FOCUS}`}
+            className={`mt-8 inline-flex min-h-14 items-center gap-3 rounded-2xl px-9 font-body text-lg font-black text-white shadow-[0_6px_0_#8f1217] transition-transform hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_#8f1217] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${FOCUS}`}
             style={{ background: RED }}
           >
             شروع تست
             <ArrowLeft size={20} aria-hidden />
           </button>
           <p className="mt-5 font-body text-sm text-white/55">
-            {toFa(total)} سؤال · {toFa(HERO_ORDER.length)} شخصیت · حدود ۲ دقیقه
+            {toFa(total)} سؤال · {toFa(HERO_ORDER.length)} تیپ طراح · کمتر از ۲ دقیقه
           </p>
+          <ul
+            aria-label="کارت‌های نُه تیپ طراح"
+            className="mt-10 flex w-full snap-x gap-3 overflow-x-auto px-1 pb-4 sm:grid sm:max-w-5xl sm:grid-cols-9 sm:gap-2.5 sm:overflow-visible sm:pb-0"
+          >
+            {HERO_ORDER.map((id, i) => (
+              <li key={id} className={`w-32 shrink-0 snap-center sm:w-auto ${i % 2 ? "sm:translate-y-5" : "sm:-translate-y-1"}`}>
+                <Image
+                  src={heroImage(id)}
+                  alt={`کارت ${HEROES[id].title}`}
+                  width={320}
+                  height={480}
+                  priority={i < 4}
+                  className="aspect-[2/3] w-full rounded-xl object-cover shadow-[0_14px_30px_rgba(0,0,0,0.6)]"
+                />
+              </li>
+            ))}
+          </ul>
         </section>
         <Roster />
         <SiteCredit />
@@ -388,11 +410,11 @@ export default function HeroQuiz() {
             <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-start">
               <Image
                 src={heroImage(result.id)}
-                alt={`پوستر ${result.name}`}
+                alt={`کارت ${result.title}`}
                 width={640}
-                height={800}
+                height={960}
                 priority
-                className="aspect-[4/5] w-56 shrink-0 rounded-3xl object-cover ring-1 ring-white/20 sm:w-64"
+                className="aspect-[2/3] w-56 shrink-0 -rotate-2 rounded-2xl object-cover sm:w-60"
                 style={{ boxShadow: `0 24px 60px -12px ${result.color2}66, 0 18px 40px rgba(0,0,0,0.6)` }}
               />
               <div>
@@ -414,31 +436,63 @@ export default function HeroQuiz() {
                 >
                   {result.title}
                 </p>
+                <p dir="ltr" className="mt-3 font-display text-sm font-bold tracking-wide text-white/80">
+                  {result.archetype}
+                </p>
+                <p className="mt-4 font-body text-sm text-white/70">
+                  دیزاینر تیپیکال:{" "}
+                  <bdi dir="ltr" className="font-display font-bold text-white">
+                    {result.typical}
+                  </bdi>
+                </p>
               </div>
             </div>
 
-            <p className="mt-8 max-w-2xl font-body leading-8 text-white/85">{result.description}</p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {result.strengths.map((s) => (
-                <li key={s} className="rounded-full bg-white/12 px-3.5 py-1.5 font-body text-sm font-bold">
-                  {s}
+            <p className="mt-8 font-body text-lg font-bold leading-8 text-white">{result.short}</p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {result.traits.map((t) => (
+                <li key={t} className="rounded-full bg-white/12 px-3.5 py-1.5 font-body text-sm font-bold">
+                  {t}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 rounded-2xl bg-black/30 p-4 font-body text-sm leading-7 text-white/85">
-              <span className="font-bold text-white">نقطه‌ضعف: </span>
-              {result.weakness}
-            </p>
-            <dl className="mt-4 grid gap-3 font-body text-sm sm:grid-cols-2">
+
+            <div className="mt-6 grid gap-3">
+              {[
+                { Icon: Zap, fa: "ابرقدرت طراحیت", en: "Your Design Superpower", text: result.superpower },
+                { Icon: Gem, fa: "کریپتونایتت", en: "Your Kryptonite", text: result.kryptonite },
+                { Icon: Users, fa: "نقشت توی اونجرز", en: "Your Avengers Role", text: result.role },
+              ].map(({ Icon, fa, en, text }) => (
+                <section key={en} className="rounded-2xl bg-black/30 p-4">
+                  <h2 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-body font-black text-white">
+                    <span
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#0b0910]"
+                      style={{ background: result.color2 }}
+                    >
+                      <Icon size={17} aria-hidden />
+                    </span>
+                    {fa}
+                    <span dir="ltr" className="font-display text-[11px] font-bold tracking-wide text-white/50">
+                      {en}
+                    </span>
+                  </h2>
+                  <p className="mt-2.5 font-body text-sm leading-7 text-white/85">{text}</p>
+                </section>
+              ))}
+            </div>
+
+            <dl className="mt-3 grid gap-3 font-body text-sm sm:grid-cols-2">
               {[
                 { label: "هم‌تیمی ایدئال", h: ally },
                 { label: "باهاش بحثت می‌شه", h: rival },
               ].map(({ label, h }) => (
                 <div key={label} className="flex items-center gap-3 rounded-2xl bg-white/[0.07] p-3">
-                  <Image src={heroImage(h.id)} alt="" width={120} height={150} className="aspect-[4/5] w-14 shrink-0 rounded-lg object-cover ring-1 ring-white/15" />
+                  <Image src={heroImage(h.id)} alt="" width={120} height={180} className="aspect-[2/3] w-12 shrink-0 rounded-md object-cover" />
                   <div>
                     <dt className="text-xs text-white/60">{label}</dt>
-                    <dd className="mt-0.5 font-bold">{h.name}</dd>
+                    <dd className="mt-0.5 font-bold">
+                      {h.name} <span className="font-normal text-white/60">· {h.title}</span>
+                    </dd>
                   </div>
                 </div>
               ))}
@@ -448,7 +502,7 @@ export default function HeroQuiz() {
           <div className="flex flex-col gap-4 rounded-[32px] border border-white/10 bg-white/[0.05] p-6 sm:p-8">
             <h2 className="font-body text-xl font-black">نتیجه‌ت رو استوری کن</h2>
             <p className="font-body text-sm leading-7 text-white/70">
-              یه عکس عمودی ۱۰۸۰×۱۹۲۰ با تصویر {result.name} و اسم پیجت برات می‌سازیم. بذارش توی استوری و{" "}
+              یه عکس عمودی ۱۰۸۰×۱۹۲۰ با کارت «{result.title}» و اسم پیجت برات می‌سازیم. بذارش توی استوری و{" "}
               <bdi dir="ltr">@mojtabaui</bdi> رو تگ کن.
             </p>
             <label className="font-body text-sm font-bold" htmlFor="quiz-handle">
@@ -551,8 +605,8 @@ export default function HeroQuiz() {
             src={heroImage(mascot.id)}
             alt=""
             width={240}
-            height={300}
-            className="mx-auto aspect-[4/5] w-28 rounded-2xl object-cover ring-1 ring-white/15 shadow-[0_18px_40px_rgba(0,0,0,0.6)] sm:w-32"
+            height={360}
+            className="mx-auto aspect-[2/3] w-24 -rotate-2 rounded-xl object-cover shadow-[0_18px_40px_rgba(0,0,0,0.6)] sm:w-28"
           />
           <h1
             ref={headRef}
