@@ -144,12 +144,18 @@ async function drawStory(r: HeroResult): Promise<Blob> {
   // زیرعنوان و ویژگی‌ها
   ctx.fillStyle = "#ffffff";
   ctx.font = font(700, 40);
-  const lines = wrap(ctx, r.short, W - 180).slice(0, 2);
+  const lines = wrap(ctx, r.short, W - 160).slice(0, 3);
   lines.forEach((l, i) => ctx.fillText(l, W / 2, 1368 + i * 60));
+  // ویژگی‌ها ریزتر، روی یک خط
+  const traitLine = r.traits.join("  ·  ");
+  let ts = 32;
+  ctx.font = font(300, ts);
+  while (ctx.measureText(traitLine).width > W - 120 && ts > 22) {
+    ts -= 2;
+    ctx.font = font(300, ts);
+  }
   ctx.fillStyle = soft;
-  ctx.font = font(300, 36);
-  const ty = 1368 + lines.length * 60 + 34;
-  r.traits.slice(0, 4).forEach((t, i) => ctx.fillText(`• ${t}`, W / 2, ty + i * 54));
+  ctx.fillText(traitLine, W / 2, 1368 + lines.length * 60 + 30);
 
   // پایین: دعوت و آدرس
   ctx.fillStyle = "#ffffff";
@@ -397,16 +403,9 @@ export default function HeroQuiz() {
             {result.archetype}
           </p>
           <p className="mt-6 max-w-lg text-balance font-body text-lg font-bold leading-8 text-white/90">{result.short}</p>
-          <ul className="mt-4 space-y-1.5 font-body text-[15px] leading-7 text-white/75">
-            {result.traits.map((t) => (
-              <li key={t}>
-                <span aria-hidden className="me-2" style={{ color: result.color2 }}>
-                  •
-                </span>
-                {t}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-3 max-w-xl text-balance font-body text-sm leading-7 text-white/60">
+            {result.traits.join(" · ")}
+          </p>
 
           {/* اشتراک: بلافاصله بعد از نتیجه */}
           <section
