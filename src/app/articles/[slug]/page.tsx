@@ -12,6 +12,35 @@ import { PAGES } from "@/lib/i18n/dict/pages";
 import type { Metadata } from "next";
 import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl, jalaliToIso, personLd } from "@/lib/seo";
 
+/**
+ * بدنهٔ مقاله رشته‌ی ساده‌ست. دو قرارداد کوچیک: پاراگرافی که با «## » شروع
+ * بشه تیتر میانی می‌شه، و داخل متن [متن](/مسیر) لینک و **متن** پررنگ.
+ */
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {parts.map((p, i) => {
+        const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (link) {
+          const [, label, href] = link;
+          const cls = "font-semibold text-[#1a1714] underline decoration-[#7c5cfc]/40 underline-offset-4 hover:decoration-[#7c5cfc]";
+          return href.startsWith("/") ? (
+            <Link key={i} href={href} className={cls}>{label}</Link>
+          ) : (
+            <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={cls}>{label}</a>
+          );
+        }
+        const bold = p.match(/^\*\*([^*]+)\*\*$/);
+        if (bold) return <strong key={i} className="font-bold text-[#1a1714]">{bold[1]}</strong>;
+        return p;
+      })}
+    </>
+  );
+}
+
+const plain = (t: string) => t.replace(/^## /, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "");
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -54,8 +83,17 @@ export default async function ArticleDetailPage({ params }: Props) {
   const article = articles.find((a) => a.slug === slug);
   if (!article) notFound();
 
-  const others = articles.filter((a) => a.id !== article.id).slice(0, 3);
+  // اول مقاله‌های هم‌دسته، بعد بقیه
+  const others = [
+    ...articles.filter((a) => a.id !== article.id && a.category === article.category),
+    ...articles.filter((a) => a.id !== article.id && a.category !== article.category),
+  ].slice(0, 3);
   const [lead, ...paragraphs] = article.body;
+  // پاراگراف‌های «**سؤال؟** جواب» برای اسکیمای FAQ
+  const faq = article.body
+    .map((p) => p.match(/^\*\*(.+?)\*\*\s+([\s\S]+)$/))
+    .filter((m): m is RegExpMatchArray => !!m && m[1].trim().endsWith("؟"))
+    .map((m) => ({ q: m[1].trim(), a: plain(m[2]) }));
 
   return (
     <>
@@ -74,7 +112,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                 inLanguage: "fa",
                 keywords: article.tags.join(", "),
                 articleSection: article.category,
-                wordCount: article.body.join(" ").split(/\s+/).length,
+                wordCount: article.body.map(plain).join(" ").split(/\s+/).length,
                 author: { "@id": PERSON_ID },
                 publisher: { "@id": ORG_ID },
                 mainEntityOfPage: absoluteUrl(`/articles/${article.slug}`),
@@ -87,6 +125,18 @@ export default async function ArticleDetailPage({ params }: Props) {
                   { "@type": "ListItem", position: 3, name: article.title },
                 ],
               },
+              ...(faq.length
+                ? [
+                    {
+                      "@type": "FAQPage",
+                      mainEntity: faq.map((f) => ({
+                        "@type": "Question",
+                        name: f.q,
+                        acceptedAnswer: { "@type": "Answer", text: f.a },
+                      })),
+                    },
+                  ]
+                : []),
             ],
           }}
         />
@@ -137,15 +187,21 @@ export default async function ArticleDetailPage({ params }: Props) {
               className="font-body text-[#1a1714] text-xl leading-[1.85] mb-8 pr-5 border-r-[3px]"
               style={{ borderColor: article.accent }}
             >
-              {lead}
+              <Inline text={lead} />
             </p>
 
             <div className="space-y-6">
-              {paragraphs.map((paragraph, i) => (
-                <p key={i} className="text-[#4a4540] font-body text-[1.0625rem] leading-[2]">
-                  {paragraph}
-                </p>
-              ))}
+              {paragraphs.map((paragraph, i) =>
+                paragraph.startsWith("## ") ? (
+                  <h2 key={i} className="font-body font-black text-xl md:text-2xl leading-snug text-[#1a1714] pt-6 text-balance">
+                    {paragraph.slice(3)}
+                  </h2>
+                ) : (
+                  <p key={i} className="text-[#4a4540] font-body text-[1.0625rem] leading-[2]">
+                    <Inline text={paragraph} />
+                  </p>
+                ),
+              )}
             </div>
           </article>
 
