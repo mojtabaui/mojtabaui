@@ -61,7 +61,7 @@ export default function ToolPage({
         }}
       />
       <main className="flex-1 pt-[var(--nav-h)] min-h-screen bg-[#FAF6F1]">
-        <ToolHero eyebrow={eyebrow} title={title} body={body} back={{ href: "/tools", label: "ابزارها" }} />
+        <ToolHero path={url} eyebrow={eyebrow} title={title} body={body} back={{ href: "/tools", label: "ابزارها" }} />
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 pb-20">{children}</section>
 

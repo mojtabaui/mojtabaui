@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { STACHE_LEFT, STACHE_RIGHT, STACHE_HINGE } from "@/components/BrandMark";
-import type { PathData, Fact, LinkItem } from "@/app/home-next/paths";
+import type { PathData, Fact, LinkItem } from "@/app/(main)/home-next/paths";
 import s from "./home-next.module.css";
 
 type Copy = {

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // دو لِی‌اوت ریشه داریم ((fa) و (main))؛ ۴۰۴ آدرس‌های ناشناخته از app/global-not-found.tsx می‌آد.
+  experimental: { globalNotFound: true },
   // نامهٔ خوش‌آمد قلم‌ها و استایلش رو موقع اجرا از دیسک می‌خونه؛
   // روی Vercel این فایل‌ها خودبه‌خود کنار تابع نمی‌رن.
   outputFileTracingIncludes: {

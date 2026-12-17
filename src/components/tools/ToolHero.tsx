@@ -1,7 +1,6 @@
 import type { ToolArtKey } from "@/components/tools/ToolArt";
 import PageHero, { HeroArt, HeroArtStack } from "@/components/PageHero";
 import { TOOLS } from "@/lib/tools/registry";
-import { getPath } from "@/lib/i18n/server";
 
 /** تصویر هر مسیر: طولانی‌ترین آدرسِ ابزار که مسیر فعلی باهاش شروع می‌شه */
 function artFor(path: string): ToolArtKey | null {
@@ -13,13 +12,16 @@ function artFor(path: string): ToolArtKey | null {
  * سربرگِ صفحه‌های ابزار و منابع: همون PageHero مشترک، با تصویرسازیِ همون ابزار
  * (همونی که روی کارتش هست). صفحهٔ هاب ابزارها یک دسته از چندتاشون رو نشون می‌ده.
  */
-export default async function ToolHero({
+export default function ToolHero({
+  path,
   eyebrow,
   title,
   body,
   back,
   art,
 }: {
+  /** آدرس صفحه؛ برای انتخاب تصویر. از هدر خونده نمی‌شه تا صفحه ایستا بمونه */
+  path: string;
   eyebrow: string;
   title: string;
   body: string;
@@ -27,7 +29,6 @@ export default async function ToolHero({
   /** پیش‌فرض از روی آدرس صفحه پیدا می‌شه؛ null یعنی بدون تصویر */
   art?: ToolArtKey | null;
 }) {
-  const path = await getPath();
   const key = art === undefined ? artFor(path) : art;
   const aside =
     path === "/tools" ? <HeroArtStack arts={["color", "brief", "components"]} /> : key ? <HeroArt art={key} /> : undefined;
