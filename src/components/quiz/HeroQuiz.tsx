@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Download, HeartCrack, RotateCcw, Share2, Users, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, RotateCcw, Share2, Users, Zap } from "lucide-react";
 import {
   HEROES,
   HERO_ORDER,
@@ -457,10 +457,9 @@ export default function HeroQuiz() {
               ))}
             </ul>
 
-            <div className="mt-6 grid gap-3">
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
                 { Icon: Zap, fa: "ابرقدرت طراحیت", en: "Your Design Superpower", text: result.superpower },
-                { Icon: HeartCrack, fa: "نقطه‌ضعفت", en: "Your Weak Spot", text: result.weakness },
                 { Icon: Users, fa: "نقشت توی اونجرز", en: "Your Avengers Role", text: result.role },
               ].map(({ Icon, fa, en, text }) => (
                 <section key={en} className="rounded-2xl bg-black/30 p-4">
