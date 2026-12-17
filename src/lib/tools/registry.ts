@@ -64,17 +64,6 @@ export const TOOLS: ToolEntry[] = [
     featured: true,
   },
   {
-    href: "/quiz",
-    art: "quiz",
-    title: "تو کدوم نرم‌افزار طراحی هستی؟",
-    titleEn: "Which design app are you?",
-    body: "یک تست شخصیت بامزه: به چند سؤال جواب بده، ببین شبیه کدوم نرم‌افزاری و نتیجه رو به‌صورت استوری با اسم پیجت دانلود کن.",
-    bodyEn: "A playful personality quiz: answer a few questions, find out which design app you are and download the result as a story with your handle.",
-    tag: "۸ نتیجه",
-    tagEn: "Personality quiz",
-    featured: true,
-  },
-  {
     href: "/tools/color-wheel",
     art: "color",
     title: "چرخهٔ رنگ",
