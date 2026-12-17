@@ -18,13 +18,14 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 const RED = "#E62429";
 const BG = "#0b0910";
 const LETTERS = ["الف", "ب", "ج", "د"];
+/** نشان ملینا، کرم؛ اندازهٔ صریح تا روی بوم همهٔ مرورگرها درست بشینه */
+const LOGO =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="108" viewBox="0 4 120 108"><path d="M60 54 C74 38 104 36 114 58 C104 48 80 54 68 70 C65 74 55 74 52 70 C40 54 16 48 6 58 C16 36 46 38 60 54 Z" fill="#FAF6F1"/></svg>',
+  );
 const W = 1080;
 const H = 1920;
-
-/** فقط حروف، عدد، نقطه و زیرخط؛ بدون @ اول */
-function cleanHandle(v: string) {
-  return v.replace(/^@+/, "").replace(/[^\p{L}\p{N}._]/gu, "").slice(0, 30);
-}
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
   const words = text.split(/\s+/);
@@ -61,10 +62,11 @@ function loadImage(src: string) {
 }
 
 /** استوری ۱۰۸۰×۱۹۲۰ رو روی بوم می‌کشه و فایل PNG برمی‌گردونه */
-async function drawStory(r: HeroResult, handle: string): Promise<Blob> {
+async function drawStory(r: HeroResult): Promise<Blob> {
   const family = getComputedStyle(document.body).fontFamily || "sans-serif";
-  const [art] = await Promise.all([
+  const [art, logo] = await Promise.all([
     loadImage(heroImage(r.id)),
+    loadImage(LOGO),
     document.fonts.load(`700 64px ${family}`).catch(() => undefined),
     document.fonts.load(`300 40px ${family}`).catch(() => undefined),
   ]);
@@ -90,19 +92,24 @@ async function drawStory(r: HeroResult, handle: string): Promise<Blob> {
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
-  // سرتیتر
+  // سرتیتر: لوگو کنار اسم مدرسه، ریز
+  ctx.font = font(700, 28);
+  const school = "مدرسه دیزاین ملینا";
+  const sw = ctx.measureText(school).width;
+  const lw = 80;
+  const gx = (W - (sw + 14 + lw)) / 2;
   ctx.fillStyle = soft;
-  ctx.font = font(700, 34);
-  ctx.fillText("مدرسه دیزاین ملینا", W / 2, 96);
+  ctx.fillText(school, gx + sw / 2, 96);
+  ctx.drawImage(logo, gx + sw + 14, 51, lw, lw * 0.9);
   ctx.fillStyle = "#ffffff";
-  ctx.font = font(700, 56);
-  ctx.fillText("شخصیت طراحی من", W / 2, 172);
+  ctx.font = font(700, 54);
+  ctx.fillText("شخصیت طراحی من", W / 2, 170);
 
   // کارت، کمی کج و با سایه
-  const cw = 680;
-  const ch = 850;
+  const cw = 620;
+  const ch = 775;
   ctx.save();
-  ctx.translate(W / 2, 225 + ch / 2);
+  ctx.translate(W / 2, 212 + ch / 2);
   ctx.rotate((-2.5 * Math.PI) / 180);
   ctx.shadowColor = "rgba(0,0,0,0.55)";
   ctx.shadowBlur = 60;
@@ -116,43 +123,33 @@ async function drawStory(r: HeroResult, handle: string): Promise<Blob> {
   ctx.restore();
 
   // اسم کاراکتر
-  let size = 124;
+  let size = 120;
   ctx.fillStyle = "#ffffff";
   ctx.font = font(700, size);
   while (ctx.measureText(r.name).width > W - 200 && size > 80) {
     size -= 8;
     ctx.font = font(700, size);
   }
-  ctx.fillText(r.name, W / 2, 1262);
+  ctx.fillText(r.name, W / 2, 1150);
 
   // تیپ طراح
   ctx.font = font(700, 48);
   const tw = ctx.measureText(r.title).width + 96;
   ctx.fillStyle = RED;
-  roundRect(ctx, (W - tw) / 2, 1318, tw, 92, 22);
+  roundRect(ctx, (W - tw) / 2, 1196, tw, 92, 22);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
-  ctx.fillText(r.title, W / 2, 1381);
+  ctx.fillText(r.title, W / 2, 1259);
 
+  // زیرعنوان و ویژگی‌ها
+  ctx.fillStyle = "#ffffff";
+  ctx.font = font(700, 40);
+  const lines = wrap(ctx, r.short, W - 180).slice(0, 2);
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, 1368 + i * 60));
   ctx.fillStyle = soft;
-  ctx.font = font(300, 40);
-  const lines = wrap(ctx, r.short, W - 180).slice(0, handle ? 2 : 3);
-  lines.forEach((l, i) => ctx.fillText(l, W / 2, 1490 + i * 60));
-
-  // هندل کاربر
-  if (handle) {
-    const label = `@${handle}`;
-    ctx.direction = "ltr";
-    ctx.font = font(700, 44);
-    const pw = ctx.measureText(label).width + 90;
-    const py = 1490 + lines.length * 60 - 16;
-    ctx.fillStyle = "#ffffff";
-    roundRect(ctx, (W - pw) / 2, py, pw, 84, 42);
-    ctx.fill();
-    ctx.fillStyle = BG;
-    ctx.fillText(label, W / 2, py + 57);
-    ctx.direction = "rtl";
-  }
+  ctx.font = font(300, 36);
+  const ty = 1368 + lines.length * 60 + 34;
+  r.traits.slice(0, 4).forEach((t, i) => ctx.fillText(`• ${t}`, W / 2, ty + i * 54));
 
   // پایین: دعوت و آدرس
   ctx.fillStyle = "#ffffff";
@@ -161,7 +158,7 @@ async function drawStory(r: HeroResult, handle: string): Promise<Blob> {
   ctx.direction = "ltr";
   ctx.fillStyle = soft;
   ctx.font = font(700, 34);
-  ctx.fillText("mojtabaui.ir/quiz   ·   @mojtabaui", W / 2, H - 52);
+  ctx.fillText("mojtabaui.ir/quiz", W / 2, H - 52);
 
   return new Promise((resolve, reject) =>
     c.toBlob((b) => (b ? resolve(b) : reject(new Error("blob"))), "image/png"),
@@ -217,43 +214,9 @@ function SiteCredit() {
   );
 }
 
-function Roster() {
-  return (
-    <section className="relative mx-auto w-full max-w-5xl px-5 pt-16">
-      <h2 className="text-center font-body text-xl font-black text-white">ده تیپ طراح، ده قهرمان</h2>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-        {HERO_ORDER.map((id) => {
-          const h = HEROES[id];
-          return (
-            <li key={id} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-3">
-              <Image
-                src={heroImage(id)}
-                alt=""
-                width={200}
-                height={250}
-                className="aspect-[4/5] w-24 shrink-0 rounded-lg object-cover"
-              />
-              <div className="min-w-0">
-                <p className="font-body font-bold text-white">{h.name}</p>
-                <p className="mt-0.5 font-body text-sm font-bold" style={{ color: h.color2 }}>
-                  {h.title}
-                </p>
-                <p dir="ltr" className="mt-1.5 text-end font-display text-[11px] tracking-wide text-white/55">
-                  {h.typical}
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
-
 export default function HeroQuiz() {
   const [started, setStarted] = useState(false);
   const [answers, setAnswers] = useState<number[]>([]);
-  const [handle, setHandle] = useState("");
   const [busy, setBusy] = useState<"" | "download" | "share">("");
   const [note, setNote] = useState("");
   const headRef = useRef<HTMLHeadingElement>(null);
@@ -295,7 +258,7 @@ export default function HeroQuiz() {
     setBusy("download");
     setNote("");
     try {
-      const blob = await drawStory(result, cleanHandle(handle));
+      const blob = await drawStory(result);
       downloadBlob(blob, `melina-${result.id}-story.png`);
       setNote("عکس دانلود شد. بذارش توی استوری و ما رو تگ کن.");
     } catch {
@@ -310,7 +273,7 @@ export default function HeroQuiz() {
     setBusy("share");
     setNote("");
     try {
-      const blob = await drawStory(result, cleanHandle(handle));
+      const blob = await drawStory(result);
       const file = new File([blob], `melina-${result.id}-story.png`, { type: "image/png" });
       const data: ShareData = {
         files: [file],
@@ -390,7 +353,6 @@ export default function HeroQuiz() {
             ))}
           </ul>
         </section>
-        <Roster />
         <SiteCredit />
       </main>
     );
@@ -435,6 +397,16 @@ export default function HeroQuiz() {
             {result.archetype}
           </p>
           <p className="mt-6 max-w-lg text-balance font-body text-lg font-bold leading-8 text-white/90">{result.short}</p>
+          <ul className="mt-4 space-y-1.5 font-body text-[15px] leading-7 text-white/75">
+            {result.traits.map((t) => (
+              <li key={t}>
+                <span aria-hidden className="me-2" style={{ color: result.color2 }}>
+                  •
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
 
           {/* اشتراک: بلافاصله بعد از نتیجه */}
           <section
@@ -445,27 +417,9 @@ export default function HeroQuiz() {
               نتیجه‌ت رو استوری کن
             </h2>
             <p className="mt-2 font-body text-sm leading-7 text-white/70">
-              یه عکس عمودی ۱۰۸۰×۱۹۲۰ با کارت {result.name} و اسم پیجت برات می‌سازیم. بذارش توی استوری و{" "}
-              <bdi dir="ltr">@mojtabaui</bdi> رو تگ کن.
+              یه عکس عمودی ۱۰۸۰×۱۹۲۰ با کارت {result.name} برات می‌سازیم؛ مستقیم بفرستش یا دانلودش کن و بذارش توی
+              استوری.
             </p>
-            <label className="mt-4 block font-body text-sm font-bold" htmlFor="quiz-handle">
-              آیدی اینستاگرامت (اختیاری)
-            </label>
-            <div
-              className="mt-2 flex items-center rounded-xl border border-white/15 bg-black/30 focus-within:border-[#FFD93B]"
-              dir="ltr"
-            >
-              <span className="ps-4 font-body text-white/50">@</span>
-              <input
-                id="quiz-handle"
-                value={handle}
-                onChange={(e) => setHandle(cleanHandle(e.target.value))}
-                placeholder="your.page"
-                autoComplete="off"
-                inputMode="text"
-                className="min-h-12 w-full bg-transparent px-2 font-body text-white outline-none placeholder:text-white/30"
-              />
-            </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <button
                 type="button"
@@ -493,14 +447,7 @@ export default function HeroQuiz() {
           </section>
 
           {/* جزئیات */}
-          <ul className="mt-8 flex flex-wrap justify-center gap-2">
-            {result.traits.map((t) => (
-              <li key={t} className="rounded-full bg-white/10 px-3.5 py-1.5 font-body text-sm font-bold">
-                {t}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 grid w-full gap-3 text-start sm:grid-cols-2">
+          <div className="mt-8 grid w-full gap-3 text-start sm:grid-cols-2">
             {[
               { Icon: Zap, fa: "ابرقدرت طراحیت", en: "Your Design Superpower", text: result.superpower },
               { Icon: Users, fa: "نقشت توی اونجرز", en: "Your Avengers Role", text: result.role },
@@ -553,7 +500,6 @@ export default function HeroQuiz() {
             دوباره تست بده
           </button>
         </div>
-        <Roster />
         <SiteCredit />
       </main>
     );
