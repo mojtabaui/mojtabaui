@@ -15,6 +15,9 @@ import {
   Send,
   ExternalLink,
   User,
+  GraduationCap,
+  MessageSquareQuote,
+  BadgeCheck,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -33,8 +36,46 @@ import { getCurrentCampaign } from "@/lib/campaign.server";
 import { applyCampaignPrice } from "@/lib/campaign";
 import { localizeProjects } from "@/lib/i18n/content/projects";
 import type { Metadata } from "next";
-import type { Course } from "@/lib/mock-data";
+import type { Course, FAQ } from "@/lib/mock-data";
 import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl } from "@/lib/seo";
+import { getGraduates } from "@/lib/graduates";
+import {
+  formatOf,
+  trackOf,
+  markOf,
+  weeklyPlanFor,
+  planTaskCount,
+  alternativeSlug,
+  type Format,
+} from "@/lib/course-detail";
+import HowItRuns from "@/components/course-detail/HowItRuns";
+import WeeklyPlan from "@/components/course-detail/WeeklyPlan";
+import NotForYou from "@/components/course-detail/NotForYou";
+import FormatTable, { type FormatColumn } from "@/components/course-detail/FormatTable";
+import StickyBuyBar from "@/components/course-detail/StickyBuyBar";
+
+/**
+ * پرسش‌های تازه‌ی صفحه که از قالبِ دوره درمیان (پرداخت، منتور، برنامه).
+ * پرسشی که خودِ دوره در mock-data داره تکرار نمی‌شه.
+ */
+function extraFaqs(course: Course, lang: "fa" | "en", format: Format): FAQ[] {
+  const f = COURSE[lang].detail.faq;
+  const n = (v: number) => (lang === "fa" ? String(v).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]) : String(v));
+  const out: FAQ[] = [];
+  if (format === "mentor") {
+    const weeks = weeklyPlanFor(course) ?? [];
+    out.push(f.mentorWhat);
+    if (weeks.length) out.push({ q: f.planWhat.q, a: f.planWhat.a(n(weeks.length), n(planTaskCount(weeks))) });
+    out.push(f.binge);
+  } else if (format === "infinity") {
+    out.push(f.where, f.updates);
+  } else {
+    out.push(f.videoMentor, f.videoAccess);
+  }
+  if (!course.comingSoon) out.push(f.payment);
+  const have = new Set(course.faqs.map((x) => x.q));
+  return out.filter((x) => !have.has(x.q)).map((x) => ({ q: x.q, a: x.a }));
+}
 
 interface Props {
   params: Promise<{ lang: string; slug: string }>;
@@ -66,9 +107,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * Course و FAQPage برای گوگل و موتورهای هوش مصنوعی. قیمت به ریال
  * (کد ISO ایران IRR) گزارش می‌شه چون «تومان» کد ارزی نداره.
  */
-function courseLd(course: Course, lang: "fa" | "en") {
+function courseLd(course: Course, lang: "fa" | "en", faqs: FAQ[] = course.faqs) {
   const url = absoluteUrl(`/courses/${course.slug}`);
   const hours = course.durationHours ?? course.videoHours + course.mentoringHours;
+  const format = formatOf(course);
+  // هر دو قالبِ هدایت‌شده هفتگی‌ان: بی‌نهایت ۱۰ هفته، ویدیویی + منتور ۸ هفته (planner.ts)
+  const weeks = format === "infinity" ? 10 : format === "mentor" ? weeklyPlanFor(course)?.length ?? 0 : 0;
   return {
     "@graph": [
       {
@@ -84,6 +128,11 @@ function courseLd(course: Course, lang: "fa" | "en") {
         educationalLevel: course.level,
         keywords: course.tags.join(", "),
         teaches: course.learningOutcomes,
+        ...(course.students > 0 && { totalHistoricalEnrollment: course.students }),
+        // گواهیِ قابل استعلام فقط برای دوره‌های UI و UX قطعیه
+        ...(trackOf(course.slug) && {
+          educationalCredentialAwarded: lang === "fa" ? "گواهی پایان دوره با کد استعلام" : "Certificate of completion with a verification code",
+        }),
         ...(course.topics.length > 0 && {
           syllabusSections: course.topics.map((t) => ({
             "@type": "Syllabus",
@@ -96,6 +145,10 @@ function courseLd(course: Course, lang: "fa" | "en") {
           // «آفلاین» یعنی ویدیوی ضبط‌شده بدون منتورینگ، نه کلاس حضوری
           courseMode: "Online",
           ...(hours > 0 && { courseWorkload: `PT${hours}H` }),
+          // دوره‌ی فقط‌ویدیویی برنامه‌ی زمانی نداره؛ courseWorkload بالا براش کافیه
+          ...(weeks > 0 && {
+            courseSchedule: { "@type": "Schedule", repeatFrequency: "Weekly", repeatCount: weeks },
+          }),
           instructor: { "@id": PERSON_ID },
         },
         ...(!course.comingSoon && course.price > 0 && {
@@ -109,13 +162,13 @@ function courseLd(course: Course, lang: "fa" | "en") {
           },
         }),
       },
-      ...(course.faqs.length > 0
+      ...(faqs.length > 0
         ? [
             {
               "@type": "FAQPage",
               "@id": `${url}#faq`,
               inLanguage: lang,
-              mainEntity: course.faqs.map((f) => ({
+              mainEntity: faqs.map((f) => ({
                 "@type": "Question",
                 name: f.q,
                 acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -165,12 +218,20 @@ export default async function CourseDetailPage({ params }: Props) {
   }
 
   const color = colorMap[slug] ?? colorMap["ui-infinity"];
-  const discipline = slug.startsWith("ui") ? "UI" : slug.startsWith("ux") ? "UX" : "AI";
+  const discipline = markOf(slug);
+  const format = formatOf(course);
+  const track = trackOf(slug);
+  const weeks = weeklyPlanFor(course);
+  const faqs = [...course.faqs, ...extraFaqs(course, lang, format)];
 
-  const counterpartSlug = course.type === "infinity"
-    ? slug.replace("-infinity", "-offline")
-    : slug.replace("-offline", "-infinity");
-  const counterpartRaw = courses.find((c) => c.slug === counterpartSlug);
+  // نسخه‌ی دیگه‌ی همین رشته فقط برای UI و UX معنی داره. قبلاً پرتفولیو و
+  // پروتوتایپ خودشون رو به‌عنوان «نسخه‌ی دیگه» لینک می‌دادن.
+  const counterpartSlug = !track
+    ? null
+    : course.type === "infinity"
+      ? slug.replace("-infinity", "-offline")
+      : slug.replace("-offline", "-infinity");
+  const counterpartRaw = counterpartSlug ? courses.find((c) => c.slug === counterpartSlug) : undefined;
   const counterpartFa = counterpartRaw && applyCampaignPrice(counterpartRaw, campaign, now);
   const counterpart = counterpartFa && localizeCourse(counterpartFa, lang);
 
@@ -185,10 +246,54 @@ export default async function CourseDetailPage({ params }: Props) {
   const focus = disciplineOf(slug); // UI | UX | SKILL — کارت مرتبط هایلایت می‌شه
   const projects = localizeProjects(featuredProjects, lang).slice(0, 3);
 
+  // گواهی، استعلام و فارغ‌التحصیل‌ها فقط برای UI و UX قطعیه؛ پرتفولیو و
+  // پروتوتایپ تا مالک تأیید نکنه ادعای گواهی ندارن.
+  const showCertificate = format !== "video";
+  const shownGuarantees = showCertificate ? guarantees : guarantees.slice(1);
+  // کش‌شده (یک ساعت)، نه per-request؛ صفحه ایستا می‌مونه
+  const graduates = track
+    ? (await getGraduates()).filter((g) => g.track === track.toUpperCase()).length
+    : 0;
+
+  const altSlug = alternativeSlug(course);
+  const altRaw = altSlug ? courses.find((c) => c.slug === altSlug) : undefined;
+  const alt = altRaw && { href: `/courses/${altRaw.slug}`, title: localizeCourse(altRaw, lang).title };
+
+  // ستون‌های جدول قالب‌ها: هم‌رشته‌ی همین دوره اگه UI/UX باشه، وگرنه UI
+  const priceOf = (s: string) => {
+    const c = courses.find((x) => x.slug === s);
+    return c ? applyCampaignPrice(c, campaign, now).price : undefined;
+  };
+  const base = track ?? "ui";
+  const videoPrices = courses
+    .filter((c) => formatOf(c) === "video" && !c.comingSoon)
+    .map((c) => applyCampaignPrice(c, campaign, now).price);
+  const formatColumns: FormatColumn[] = [
+    { format: "infinity" as const, slug: `${base}-infinity`, price: priceOf(`${base}-infinity`) },
+    { format: "mentor" as const, slug: `${base}-offline`, price: priceOf(`${base}-offline`) },
+    {
+      format: "video" as const,
+      slug: format === "video" ? slug : "portfolio",
+      price: videoPrices.length ? Math.min(...videoPrices) : undefined,
+      from: format !== "video" || videoPrices.length > 1,
+    },
+  ]
+    .filter((c) => c.price !== undefined)
+    .map((c) => ({
+      format: c.format,
+      href: `/courses/${c.format === format ? slug : c.slug}`,
+      price:
+        c.format === format
+          ? formatPrice(course.price, lang)
+          : "from" in c && c.from
+            ? t.detail.compare.from(formatPrice(c.price!, lang))
+            : formatPrice(c.price!, lang),
+    }));
+
   return (
     <>
       <Navbar />
-      <JsonLd data={courseLd(course, lang)} />
+      <JsonLd data={courseLd(course, lang, faqs)} />
       <main className="flex-1 pt-[var(--nav-h)]">
 
         {/* ── Hero ── */}
@@ -309,7 +414,7 @@ export default async function CourseDetailPage({ params }: Props) {
 
               {/* ── Purchase Card ── */}
               <div className="lg:col-span-2">
-                <div className="bg-white rounded-3xl border border-[#e8e2d9] p-7 sticky top-24 shadow-sm">
+                <div id="buy-card" className="bg-white rounded-3xl border border-[#e8e2d9] p-7 sticky top-24 shadow-sm">
                   <div className="mb-5">
                     {course.originalPrice && (
                       <div className="font-body text-sm text-[#a09990] line-through mb-0.5">
@@ -343,14 +448,16 @@ export default async function CourseDetailPage({ params }: Props) {
                   )}
                   {course.comingSoon && <div className="mb-6" />}
 
-                  <div className="space-y-2.5 pt-5 border-t border-[#f0ebe4]">
-                    {course.features.map((item) => (
-                      <div key={item} className="flex items-start gap-2.5 text-sm font-body text-[#6b6560]">
-                        <Check size={13} className="text-[#7c5cfc] flex-shrink-0 mt-0.5" />
-                        {item}
-                      </div>
-                    ))}
-                  </div>
+                  {course.features.length > 0 && (
+                    <div className="space-y-2.5 pt-5 border-t border-[#f0ebe4]">
+                      {course.features.map((item) => (
+                        <div key={item} className="flex items-start gap-2.5 text-sm font-body text-[#6b6560]">
+                          <Check size={13} className="text-[#7c5cfc] flex-shrink-0 mt-0.5" />
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {counterpart && (
                     <div className="mt-6 pt-5 border-t border-[#f0ebe4]">
@@ -368,11 +475,52 @@ export default async function CourseDetailPage({ params }: Props) {
                       </Link>
                     </div>
                   )}
+
+                  {/* شواهدی که همین الان روی سایت هست: مدرک‌های صادرشده، نظرها، نمونه‌کار */}
+                  <div className="mt-6 pt-5 border-t border-[#f0ebe4]">
+                    <p className="text-[#a09990] text-xs font-body mb-2.5">{t.detail.trust.title}</p>
+                    <ul className="space-y-1.5">
+                      {[
+                        graduates > 0 && { href: "/graduates", label: t.detail.trust.graduates(num(graduates)), Icon: GraduationCap },
+                        course.testimonials.length > 0 && {
+                          href: "#testimonials",
+                          label: t.detail.trust.testimonials(num(course.testimonials.length)),
+                          Icon: MessageSquareQuote,
+                        },
+                        showCertificate && { href: "/certificates", label: t.detail.trust.verify, Icon: BadgeCheck },
+                        { href: "/projects", label: t.detail.trust.projects, Icon: Layers },
+                      ]
+                        .filter((x): x is { href: string; label: string; Icon: typeof Layers } => Boolean(x))
+                        .map(({ href, label, Icon }) => (
+                          <li key={href}>
+                            <Link
+                              href={href}
+                              className="flex items-center gap-2.5 text-sm font-body text-[#6b6560] hover:text-[#1a1714] transition-colors"
+                            >
+                              <Icon size={14} className="flex-shrink-0" style={{ color: color.accent }} />
+                              <span className="flex-1">{label}</span>
+                              <ChevronLeft size={13} className="text-[#c8c2ba] ltr:rotate-180" />
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
+
+        {/* ── این دوره چطوری جلو می‌ره + یه هفته‌ی معمولی ── */}
+        <HowItRuns
+          format={format}
+          lang={lang}
+          color={color}
+          infinityHref={track ? `/courses/${track}-infinity` : undefined}
+        />
+
+        {/* ── برنامه‌ی هفته‌به‌هفته (فقط ویدیویی + منتور) ── */}
+        {weeks && <WeeklyPlan weeks={weeks} lang={lang} color={color} />}
 
         {/* ── Basics: UI/UX چیست؟ ── */}
         <section className="py-20 bg-[#f7f4ef] border-t border-[#e8e2d9]">
@@ -464,10 +612,14 @@ export default async function CourseDetailPage({ params }: Props) {
                 ))}
               </div>
             </div>
+
+            {/* و به درد کیا نمی‌خوره */}
+            <NotForYou format={format} slug={slug} lang={lang} alt={alt || undefined} />
           </div>
         </section>
 
-        {/* ── Overview ── */}
+        {/* ── Overview ── (پرتفولیو و پروتوتایپ این سه فهرست رو ندارن؛ بخش خالی نمیاد) */}
+        {course.learningOutcomes.length + course.targetAudience.length + course.afterCompletion.length > 0 && (
         <section className="py-20 bg-white border-t border-[#e8e2d9]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-3 max-w-5xl">
@@ -514,6 +666,7 @@ export default async function CourseDetailPage({ params }: Props) {
             </div>
           </div>
         </section>
+        )}
 
         {/* ── Prerequisites ── */}
         <section className="py-16 border-t border-[#e8e2d9]">
@@ -715,55 +868,9 @@ export default async function CourseDetailPage({ params }: Props) {
           </section>
         )}
 
-        {/* ── FAQ ── */}
-        <section className="py-20 border-t border-[#e8e2d9]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#a09990] mb-3">
-                FAQ
-              </div>
-              <h2 className="font-body font-black text-2xl md:text-3xl text-[#1a1714] mb-10">
-                {t.faq}
-              </h2>
-
-              <div className="space-y-2">
-                {course.faqs.map((faq, i) => (
-                  <details
-                    key={i}
-                    className="group border border-[#e8e2d9] rounded-2xl overflow-hidden bg-white"
-                  >
-                    <summary className="flex items-center gap-4 px-5 py-4 cursor-pointer list-none">
-                      <span
-                        className="font-display font-black text-xs w-5 text-start flex-shrink-0"
-                        style={{ color: color.accent, opacity: 0.4 }}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-body font-semibold text-sm text-[#1a1714] flex-1">
-                        {faq.q}
-                      </span>
-                      <span
-                        className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold transition-transform duration-200 group-open:rotate-45"
-                        style={{ backgroundColor: color.badge, color: color.accent }}
-                      >
-                        +
-                      </span>
-                    </summary>
-                    <div className="px-5 pb-5 pt-2 border-t border-[#f0ebe4]">
-                      <p className="font-body text-sm text-[#6b6560] leading-relaxed ps-9">
-                        {faq.a}
-                      </p>
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* ── Testimonials ── */}
         {course.testimonials.length > 0 && (
-          <section className="py-20 bg-[#f7f4ef] border-t border-[#e8e2d9]">
+          <section id="testimonials" className="py-20 bg-[#f7f4ef] border-t border-[#e8e2d9] scroll-mt-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#a09990] mb-3">
                 TESTIMONIALS
@@ -911,7 +1018,57 @@ export default async function CourseDetailPage({ params }: Props) {
           </section>
         )}
 
-        {/* ── Certificate ── */}
+        {/* ── مقایسه‌ی سه قالب ── */}
+        <FormatTable current={format} columns={formatColumns} lang={lang} color={color} />
+
+        {/* ── FAQ ── */}
+        <section className="py-20 border-t border-[#e8e2d9]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="max-w-2xl">
+              <div className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-[#a09990] mb-3">
+                FAQ
+              </div>
+              <h2 className="font-body font-black text-2xl md:text-3xl text-[#1a1714] mb-10">
+                {t.faq}
+              </h2>
+
+              <div className="space-y-2">
+                {faqs.map((faq, i) => (
+                  <details
+                    key={i}
+                    className="group border border-[#e8e2d9] rounded-2xl overflow-hidden bg-white"
+                  >
+                    <summary className="flex items-center gap-4 px-5 py-4 cursor-pointer list-none">
+                      <span
+                        className="font-display font-black text-xs w-5 text-start flex-shrink-0"
+                        style={{ color: color.accent, opacity: 0.4 }}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-body font-semibold text-sm text-[#1a1714] flex-1">
+                        {faq.q}
+                      </span>
+                      <span
+                        className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold transition-transform duration-200 group-open:rotate-45"
+                        style={{ backgroundColor: color.badge, color: color.accent }}
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <div className="px-5 pb-5 pt-2 border-t border-[#f0ebe4]">
+                      <p className="font-body text-sm text-[#6b6560] leading-relaxed ps-9">
+                        {faq.a}
+                      </p>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Certificate ── (دوره‌های فقط‌ویدیویی تا تأیید مالک ادعای گواهی ندارن) */}
+        {showCertificate && (
         <section className="py-14 bg-[#1a1714] border-t border-[#e8e2d9]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex items-center justify-between flex-wrap gap-6">
@@ -938,6 +1095,7 @@ export default async function CourseDetailPage({ params }: Props) {
             </div>
           </div>
         </section>
+        )}
 
         {/* ── Instructor ── */}
         <section className="py-16 bg-white border-t border-[#e8e2d9]">
@@ -985,7 +1143,7 @@ export default async function CourseDetailPage({ params }: Props) {
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {guarantees.map((g, i) => (
+              {shownGuarantees.map((g, i) => (
                 <FadeIn key={g.title} delay={i * 0.07}>
                 <div
                   className="bg-white border border-[#e8e2d9] rounded-3xl p-6"
@@ -1035,6 +1193,14 @@ export default async function CourseDetailPage({ params }: Props) {
           </div>
         </section>
 
+        {!course.comingSoon && (
+          <StickyBuyBar
+            title={course.title}
+            price={course.price}
+            originalPrice={course.originalPrice}
+            watchId="buy-card"
+          />
+        )}
       </main>
       <Footer />
     </>
