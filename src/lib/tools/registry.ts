@@ -16,7 +16,23 @@ export type ToolEntry = {
   tagEn: string;
   /** روی صفحهٔ اصلی نشون داده بشه */
   featured?: boolean;
+  /** دسته در هاب ابزارها */
+  group: ToolGroup;
+  /** ابزارهای مرتبط برای نوار پایین صفحه؛ اگر نباشه از همون دسته پر می‌شه */
+  related?: string[];
+  /** تازه اضافه شده؛ روی کارت برچسب «جدید» می‌خوره */
+  isNew?: boolean;
 };
+
+export type ToolGroup = "color" | "type" | "layout" | "work" | "learn";
+
+export const TOOL_GROUPS: { id: ToolGroup; title: string; body: string }[] = [
+  { id: "color", title: "رنگ", body: "از یک رنگ تا طیف کامل، کنتراست و تست کوررنگی." },
+  { id: "type", title: "فونت و متن فارسی", body: "تست فونت، تایپوگرافی، متن ساختگی، ویرایش متن و تاریخ شمسی." },
+  { id: "layout", title: "اندازه، چیدمان و خروجی", body: "واحدها، نسبت تصویر، سایز آیکون و شبکه‌های اجتماعی، سایه." },
+  { id: "work", title: "پروژه و کار با کارفرما", body: "بریف، قرارداد و پرامپت‌های آماده برای کار واقعی." },
+  { id: "learn", title: "یادگیری و مرجع", body: "دانشنامهٔ کامپوننت‌ها، قوانین UX و منابع دست‌چین." },
+];
 
 export const TOOLS: ToolEntry[] = [
   {
@@ -29,6 +45,7 @@ export const TOOLS: ToolEntry[] = [
     tag: "۴۳ کامپوننت",
     tagEn: "43 components",
     featured: true,
+    group: "learn",
   },
   {
     href: "/tools/brief-generator",
@@ -40,6 +57,8 @@ export const TOOLS: ToolEntry[] = [
     tag: "۱۰ حوزهٔ طراحی",
     tagEn: "10 design fields",
     featured: true,
+    group: "work",
+    related: ["/tools/client-brief", "/tools/prompts", "/tools/design-contract"],
   },
   {
     href: "/tools/client-brief",
@@ -51,6 +70,8 @@ export const TOOLS: ToolEntry[] = [
     tag: "خروجی Word و PDF",
     tagEn: "Word and PDF export",
     featured: true,
+    group: "work",
+    related: ["/tools/design-contract", "/tools/brief-generator", "/tools/prompts"],
   },
   {
     href: "/tools/design-contract",
@@ -62,6 +83,8 @@ export const TOOLS: ToolEntry[] = [
     tag: "۱۲ ماده",
     tagEn: "12 clauses",
     featured: true,
+    group: "work",
+    related: ["/tools/client-brief", "/tools/brief-generator", "/tools/date-converter"],
   },
   {
     href: "/tools/color-wheel",
@@ -73,6 +96,8 @@ export const TOOLS: ToolEntry[] = [
     tag: "۶۲ پالت آماده",
     tagEn: "62 palettes",
     featured: true,
+    group: "color",
+    related: ["/tools/tailwind-palette", "/tools/contrast-checker", "/tools/color-blindness"],
   },
   {
     href: "/tools/ux-laws",
@@ -84,6 +109,8 @@ export const TOOLS: ToolEntry[] = [
     tag: "۲۱ قانون",
     tagEn: "21 laws",
     featured: true,
+    group: "learn",
+    related: ["/components", "/tools/contrast-checker", "/tools/color-blindness"],
   },
   {
     href: "/tools/persian-fonts",
@@ -95,6 +122,8 @@ export const TOOLS: ToolEntry[] = [
     tag: "۲۲ فونت",
     tagEn: "22 fonts",
     featured: true,
+    group: "type",
+    related: ["/tools/english-fonts", "/tools/type-scale", "/tools/persian-text"],
   },
   {
     href: "/tools/english-fonts",
@@ -105,6 +134,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "The best free Latin fonts for UI, text and display, with Persian pairing suggestions.",
     tag: "۲۵ فونت",
     tagEn: "25 fonts",
+    group: "type",
+    related: ["/tools/persian-fonts", "/tools/type-scale", "/tools/persian-lorem"],
   },
   {
     href: "/tools/prompts",
@@ -116,6 +147,8 @@ export const TOOLS: ToolEntry[] = [
     tag: "۸۰ پرامپت",
     tagEn: "80 prompts",
     featured: true,
+    group: "work",
+    related: ["/tools/brief-generator", "/tools/ux-laws", "/tools/client-brief"],
   },
   {
     href: "/tools/contrast-checker",
@@ -126,6 +159,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "WCAG contrast ratio for text and background, with the closest passing color suggested.",
     tag: "WCAG",
     tagEn: "WCAG",
+    group: "color",
+    related: ["/tools/color-blindness", "/tools/tailwind-palette", "/tools/color-converter"],
   },
   {
     href: "/tools/type-scale",
@@ -136,6 +171,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "Build heading and text sizes from one ratio and export CSS, with line heights suited to Persian.",
     tag: "CSS آماده",
     tagEn: "CSS export",
+    group: "type",
+    related: ["/tools/px-rem", "/tools/persian-fonts", "/tools/tailwind-palette"],
   },
   {
     href: "/tools/persian-lorem",
@@ -146,6 +183,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "Persian placeholder text for paragraphs, UI labels, forms and product cards.",
     tag: "متن ساختگی",
     tagEn: "Placeholder",
+    group: "type",
+    related: ["/tools/persian-text", "/tools/persian-fonts", "/tools/date-converter"],
   },
   {
     href: "/tools/social-sizes",
@@ -156,6 +195,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "Post, story, cover and icon sizes for Instagram, LinkedIn, YouTube, Telegram and more.",
     tag: "۳۰ قالب",
     tagEn: "30 formats",
+    group: "layout",
+    related: ["/tools/aspect-ratio", "/tools/app-icon-sizes", "/tools/image-palette"],
   },
   {
     href: "/tools/px-rem",
@@ -166,6 +207,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "Convert pixels to rem and em, with a ready table and when to use rem.",
     tag: "مبدل",
     tagEn: "Converter",
+    group: "layout",
+    related: ["/tools/type-scale", "/tools/aspect-ratio", "/tools/box-shadow"],
   },
   {
     href: "/tools/persian-text",
@@ -176,6 +219,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "Fix half-spaces, Arabic ي and ك, digits and punctuation in one go, plus number to Persian words.",
     tag: "نیم‌فاصله و اعداد",
     tagEn: "ZWNJ & digits",
+    group: "type",
+    related: ["/tools/date-converter", "/tools/persian-lorem", "/tools/persian-fonts"],
   },
   {
     href: "/tools/color-converter",
@@ -186,6 +231,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "HEX, RGB, HSL, HSB, CMYK and OKLCH at once, with tints, shades and contrast on white and black.",
     tag: "۹ فرمت",
     tagEn: "9 formats",
+    group: "color",
+    related: ["/tools/tailwind-palette", "/tools/contrast-checker", "/tools/gradient-generator"],
   },
   {
     href: "/tools/image-palette",
@@ -196,6 +243,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "Pull the dominant colors from any image with their share, pick any pixel, and export to CSS.",
     tag: "بدون آپلود",
     tagEn: "Runs locally",
+    group: "color",
+    related: ["/tools/tailwind-palette", "/tools/color-blindness", "/tools/color-wheel"],
   },
   {
     href: "/tools/gradient-generator",
@@ -206,6 +255,8 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "Linear, radial and conic gradients with a live preview, CSS and Tailwind output, and OKLCH blending.",
     tag: "CSS و Tailwind",
     tagEn: "CSS & Tailwind",
+    group: "color",
+    related: ["/tools/box-shadow", "/tools/color-converter", "/tools/tailwind-palette"],
   },
   {
     href: "/tools/box-shadow",
@@ -216,6 +267,73 @@ export const TOOLS: ToolEntry[] = [
     bodyEn: "Build soft, layered shadows, test them on different backgrounds and copy the box-shadow code.",
     tag: "۸ سایهٔ آماده",
     tagEn: "8 presets",
+    group: "layout",
+    related: ["/tools/gradient-generator", "/tools/px-rem", "/tools/contrast-checker"],
+  },
+  {
+    href: "/tools/tailwind-palette",
+    art: "tailwind-palette",
+    title: "ساخت طیف رنگ Tailwind",
+    titleEn: "Tailwind palette generator",
+    body: "از یک رنگ برند، طیف یازده‌پله‌ای ۵۰ تا ۹۵۰ بساز؛ در OKLCH، با کنتراست هر پله، پیش‌نمایش رابط و خروجی Tailwind v4 و v3 و متغیر CSS.",
+    bodyEn: "Turn one brand color into an 11-step 50–950 scale in OKLCH, with contrast per step, a UI preview and Tailwind v4/v3 and CSS output.",
+    tag: "Tailwind v4",
+    tagEn: "Tailwind v4",
+    group: "color",
+    related: ["/tools/contrast-checker", "/tools/color-blindness", "/tools/color-wheel"],
+    isNew: true,
+  },
+  {
+    href: "/tools/color-blindness",
+    art: "color-blindness",
+    title: "شبیه‌ساز کوررنگی",
+    titleEn: "Color blindness simulator",
+    body: "ببین رنگ‌های طرحت برای کاربرهای کوررنگ چه شکلی‌ان؛ پالت یا اسکرین‌شات بده و جفت رنگ‌هایی که با هم اشتباه می‌شن رو پیدا کن.",
+    bodyEn: "See your colors through color-blind eyes: test a palette or a screenshot and catch the pairs that get confused.",
+    tag: "۴ نوع دید",
+    tagEn: "4 vision types",
+    group: "color",
+    related: ["/tools/contrast-checker", "/tools/tailwind-palette", "/tools/ux-laws"],
+    isNew: true,
+  },
+  {
+    href: "/tools/date-converter",
+    art: "date",
+    title: "تبدیل تاریخ شمسی به میلادی",
+    titleEn: "Persian date converter",
+    body: "تاریخ شمسی و میلادی رو دوطرفه تبدیل کن، روز هفته و فاصله تا امروز رو ببین و قالب‌های آماده برای رابط کاربری و کد رو کپی کن.",
+    bodyEn: "Convert Jalali and Gregorian dates both ways, see the weekday and distance from today, and copy ready UI and code formats.",
+    tag: "شمسی، میلادی، قمری",
+    tagEn: "Jalali & Gregorian",
+    group: "type",
+    related: ["/tools/persian-text", "/tools/persian-lorem", "/tools/design-contract"],
+    isNew: true,
+  },
+  {
+    href: "/tools/aspect-ratio",
+    art: "aspect-ratio",
+    title: "محاسبه نسبت تصویر",
+    titleEn: "Aspect ratio calculator",
+    body: "نسبت هر ابعادی رو پیدا کن، تصویر رو بدون به‌هم‌ریختن نسبت بزرگ و کوچک کن و کد aspect-ratio برای CSS و Tailwind بگیر.",
+    bodyEn: "Find the ratio of any size, resize without distortion and copy aspect-ratio code for CSS and Tailwind.",
+    tag: "۱۱ نسبت رایج",
+    tagEn: "11 common ratios",
+    group: "layout",
+    related: ["/tools/social-sizes", "/tools/app-icon-sizes", "/tools/px-rem"],
+    isNew: true,
+  },
+  {
+    href: "/tools/app-icon-sizes",
+    art: "app-icon",
+    title: "سایز آیکون اپ و فاویکون",
+    titleEn: "App icon & favicon sizes",
+    body: "همهٔ سایزهای آیکون iOS، اندروید و فاویکون سایت یک‌جا؛ لوگوت رو بده و هر سایز رو PNG بگیر، با کد HTML و manifest.",
+    bodyEn: "Every iOS, Android and favicon size in one place; drop your logo, export each PNG and copy the HTML and manifest code.",
+    tag: "iOS، اندروید، وب",
+    tagEn: "iOS, Android, web",
+    group: "layout",
+    related: ["/tools/social-sizes", "/tools/aspect-ratio", "/tools/image-palette"],
+    isNew: true,
   },
   {
     href: "/resources",
@@ -227,5 +345,18 @@ export const TOOLS: ToolEntry[] = [
     tag: "فهرست دست‌چین",
     tagEn: "Curated list",
     featured: true,
+    group: "learn",
   },
 ];
+
+/** ابزارهای مرتبط با یک صفحه: اول فهرست دستی، بعد هم‌دسته‌ها، حداکثر سه‌تا */
+export function relatedTools(href: string, count = 3): ToolEntry[] {
+  const self = TOOLS.find((t) => t.href === href);
+  if (!self) return [];
+  const picked = (self.related ?? []).map((h) => TOOLS.find((t) => t.href === h)).filter((t): t is ToolEntry => !!t);
+  for (const t of TOOLS) {
+    if (picked.length >= count) break;
+    if (t.href !== href && t.group === self.group && !picked.includes(t)) picked.push(t);
+  }
+  return picked.slice(0, count);
+}

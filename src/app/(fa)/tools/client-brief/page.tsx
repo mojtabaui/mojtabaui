@@ -5,6 +5,7 @@ import ToolHero from "@/components/tools/ToolHero";
 import ClientBrief from "@/components/tools/ClientBrief";
 import { DetailCta, H2 } from "@/components/detail/Detail";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
+import RelatedTools from "@/components/tools/RelatedTools";
 
 const URL = "/tools/client-brief";
 
@@ -122,6 +123,7 @@ export default function ClientBriefPage() {
             />
           </div>
         </section>
+        <RelatedTools href="/tools/client-brief" />
       </main>
       <Footer />
     </>

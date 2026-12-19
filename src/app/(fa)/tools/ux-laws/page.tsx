@@ -7,6 +7,7 @@ import LawCard from "@/components/tools/ux-laws/LawCard";
 import { UX_LAWS, UX_LAW_CATEGORIES } from "@/lib/tools/ux-laws";
 import { courses } from "@/lib/mock-data";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
+import RelatedTools from "@/components/tools/RelatedTools";
 
 const URL = "/tools/ux-laws";
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
@@ -189,6 +190,7 @@ export default function UxLawsPage() {
             </div>
           </div>
         </section>
+        <RelatedTools href="/tools/ux-laws" />
       </main>
       <Footer />
     </>

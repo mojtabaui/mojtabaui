@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ImageIcon, Pipette, Upload } from "lucide-react";
 import CopyButton from "@/components/tools/CopyButton";
@@ -18,7 +18,6 @@ export default function ImagePalette() {
   const [src, setSrc] = useState<string | null>(null);
   const [count, setCount] = useState(6);
   const [pixels, setPixels] = useState<Uint8ClampedArray | null>(null);
-  const [swatches, setSwatches] = useState<Swatch[]>([]);
   const [picked, setPicked] = useState<string[]>([]);
   const [format, setFormat] = useState<ExportId>("css");
   const [drag, setDrag] = useState(false);
@@ -60,9 +59,8 @@ export default function ImagePalette() {
     [loadSrc],
   );
 
-  useEffect(() => {
-    if (pixels) setSwatches(extractPalette(pixels, count));
-  }, [pixels, count]);
+  // رنگ‌های غالب مستقیم از پیکسل‌ها و تعدادشون درمیان؛ state جدا لازم نیست
+  const swatches = useMemo<Swatch[]>(() => (pixels ? extractPalette(pixels, count) : []), [pixels, count]);
 
   // چسباندن عکس با Ctrl+V
   useEffect(() => {

@@ -5,6 +5,7 @@ import ToolHero from "@/components/tools/ToolHero";
 import ContractBuilder from "@/components/tools/ContractBuilder";
 import { DetailCta, H2 } from "@/components/detail/Detail";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
+import RelatedTools from "@/components/tools/RelatedTools";
 
 const URL = "/tools/design-contract";
 
@@ -135,6 +136,7 @@ export default function DesignContractPage() {
             />
           </div>
         </section>
+        <RelatedTools href="/tools/design-contract" />
       </main>
       <Footer />
     </>

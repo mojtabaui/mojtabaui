@@ -18,7 +18,10 @@ export default function ToolCard({ tool, lang = "fa", headingLevel = 2 }: { tool
         <H className="font-body font-black text-xl text-[#1a1714] mb-2">{fa ? tool.title : tool.titleEn}</H>
         <p className="font-body text-[#4a4540] leading-loose text-[15px] mb-5 flex-1">{fa ? tool.body : tool.bodyEn}</p>
         <span className="flex items-center justify-between font-body text-sm">
-          <span className="text-[#a09990]">{fa ? tool.tag : tool.tagEn}</span>
+          <span className="text-[#a09990] flex items-center gap-2">
+            {tool.isNew && <span className="rounded-full bg-[#7c5cfc] text-white text-[11px] font-bold px-2 py-0.5">{fa ? "جدید" : "New"}</span>}
+            {fa ? tool.tag : tool.tagEn}
+          </span>
           <span className="inline-flex items-center gap-1 font-bold text-[#1a1714] group-hover:gap-2 transition-all">
             {fa ? "باز کن" : "Open"} <Forward size={14} />
           </span>

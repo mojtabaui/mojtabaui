@@ -6,6 +6,7 @@ import ToolHero from "@/components/tools/ToolHero";
 import BriefGenerator from "@/components/tools/BriefGenerator";
 import { BRIEF_STATS, FIELDS, fieldById, isLevel, randomSeed } from "@/lib/tools/briefs";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
+import RelatedTools from "@/components/tools/RelatedTools";
 
 const URL = "/tools/brief-generator";
 const fa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
@@ -154,6 +155,7 @@ export default async function BriefGeneratorPage({
             </div>
           </div>
         </section>
+        <RelatedTools href="/tools/brief-generator" />
       </main>
       <Footer />
     </>

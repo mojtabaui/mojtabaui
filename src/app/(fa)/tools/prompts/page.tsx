@@ -6,6 +6,7 @@ import ToolHero from "@/components/tools/ToolHero";
 import PromptLibrary from "@/components/tools/PromptLibrary";
 import { DESIGN_PROMPTS, PROMPT_CATEGORIES, PROMPT_MODELS } from "@/lib/tools/prompts";
 import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl } from "@/lib/seo";
+import RelatedTools from "@/components/tools/RelatedTools";
 
 const URL = "/tools/prompts";
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
@@ -104,6 +105,7 @@ export default function PromptsPage() {
             </div>
           </div>
         </section>
+        <RelatedTools href="/tools/prompts" />
       </main>
       <Footer />
     </>

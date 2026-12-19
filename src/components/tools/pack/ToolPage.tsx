@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
+import RelatedTools from "@/components/tools/RelatedTools";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
 
 export type Faq = { q: string; a: string };
@@ -29,7 +30,8 @@ export default function ToolPage({
   body: string;
   faq: Faq[];
   guide: ReactNode;
-  cta: { title: string; body: string; href: string; label: string };
+  /** دعوت پایین صفحه؛ secondary معمولاً دورهٔ پولی کنار درس رایگانه */
+  cta: { title: string; body: string; href: string; label: string; secondary?: { href: string; label: string } };
   children: ReactNode;
 }) {
   return (
@@ -67,7 +69,7 @@ export default function ToolPage({
 
         <section className="bg-white border-t border-[#e8e2d9]">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20 font-body text-[#1a1714]">
-            <div className="mb-14 [&_h2]:font-black [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:mb-6 [&_h2]:leading-snug [&_h3]:font-bold [&_h3]:text-lg [&_h3]:mb-1.5 [&_p]:text-[#4a4540] [&_p]:leading-loose [&_p]:mb-4 [&_li]:text-[#4a4540] [&_li]:leading-loose">
+            <div className="mb-14 [&_h2]:font-black [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:mb-6 [&_h2]:leading-snug [&_h3]:font-bold [&_h3]:text-lg [&_h3]:mb-1.5 [&_p]:text-[#4a4540] [&_p]:leading-loose [&_p]:mb-4 [&_li]:text-[#4a4540] [&_li]:leading-loose [&_ul]:list-disc [&_ul]:ps-5 [&_ul]:mb-4 [&_a]:text-[#5b3fd6] [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-[#1a1714]">
               {guide}
             </div>
 
@@ -95,9 +97,19 @@ export default function ToolPage({
               >
                 {cta.label}
               </Link>
+              {cta.secondary && (
+                <Link
+                  href={cta.secondary.href}
+                  className="inline-flex ms-2 mt-2 rounded-xl border border-white/25 text-white font-bold px-5 py-3 hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48cff]"
+                >
+                  {cta.secondary.label}
+                </Link>
+              )}
             </div>
           </div>
         </section>
+
+        <RelatedTools href={url} />
       </main>
       <Footer />
     </>

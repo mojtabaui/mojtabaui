@@ -9,6 +9,7 @@ import { ENGLISH_FONTS, EN_CATEGORY_LABEL } from "@/lib/tools/english-fonts";
 import { fontBySlug } from "@/lib/tools/fonts";
 import { EN_FONT_FAMILY } from "@/lib/tools/english-font-loaders";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
+import RelatedTools from "@/components/tools/RelatedTools";
 
 const URL = "/tools/english-fonts";
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
@@ -246,6 +247,7 @@ export default function EnglishFontsPage() {
             </div>
           </div>
         </section>
+        <RelatedTools href="/tools/english-fonts" />
       </main>
       <Footer />
     </>

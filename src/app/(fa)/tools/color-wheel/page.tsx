@@ -6,6 +6,7 @@ import ToolHero from "@/components/tools/ToolHero";
 import ColorWheel from "@/components/tools/ColorWheel";
 import { HARMONIES, MOODS, PALETTE_GROUPS, hexToHsl, isHarmony } from "@/lib/tools/color";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
+import RelatedTools from "@/components/tools/RelatedTools";
 
 const URL = "/tools/color-wheel";
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
@@ -138,6 +139,7 @@ export default async function ColorWheelPage({ searchParams }: { searchParams: P
             </div>
           </div>
         </section>
+        <RelatedTools href="/tools/color-wheel" />
       </main>
       <Footer />
     </>

@@ -39,6 +39,11 @@ export type ToolArtKey =
   | "graduates"
   | "contract"
   | "client-brief"
+  | "tailwind-palette"
+  | "color-blindness"
+  | "date"
+  | "aspect-ratio"
+  | "app-icon"
   | "quiz";
 
 const INK = "#1a1714";
@@ -679,6 +684,92 @@ const ART: Record<ToolArtKey, ReactNode> = {
       <rect x="208" y="122" width="62" height="24" rx="12" fill={PAPER} {...s} />
       <Spark x={64} y={60} r={9} />
       <Spark x={70} y={150} r={6} color={INK} />
+    </>
+  ),
+  "tailwind-palette": (
+    <>
+      {["#F6F6FF", "#E9E9FF", "#D5D4FF", "#BCB7FF", "#9D91FF", "#7C5CFC", "#7051E9", "#5C3FC3", "#4A32A0", "#3D2B83", "#241754"].map((c, i) => (
+        <rect key={c} x={34 + i * 23} y={62} width={20} height={76} rx={6} fill={c} stroke={INK} strokeWidth={i === 5 ? 2.5 : 1.2} />
+      ))}
+      <rect x="140" y="36" width="44" height="18" rx="9" fill={INK} />
+      <text x="162" y="49" textAnchor="middle" fontSize="10" fontWeight="800" fill={PAPER} fontFamily="ui-monospace, monospace">
+        500
+      </text>
+      <text x="40" y="164" fontSize="12" fontWeight="700" fill={INK} fontFamily="ui-monospace, monospace">
+        50
+      </text>
+      <text x="268" y="164" textAnchor="end" fontSize="12" fontWeight="700" fill={INK} fontFamily="ui-monospace, monospace">
+        950
+      </text>
+      <Spark x={270} y={40} r={8} />
+    </>
+  ),
+  "color-blindness": (
+    <>
+      <circle cx="118" cy="100" r="58" fill={PAPER} {...s} />
+      <path d="M118 42 A58 58 0 0 1 118 158 Z" fill="#B9A86A" />
+      <path d="M118 42 A58 58 0 0 0 118 158 Z" fill="#D94A3A" />
+      <circle cx="118" cy="100" r="58" fill="none" {...s} />
+      <path d="M190 100 C214 72 252 72 276 100 C252 128 214 128 190 100 Z" fill={PAPER} {...s} />
+      <circle cx="233" cy="100" r="14" fill={PURPLE} stroke={INK} strokeWidth={2} />
+      <circle cx="233" cy="100" r="5" fill={INK} />
+      <Spark x={270} y={50} r={8} color={INK} />
+    </>
+  ),
+  date: (
+    <>
+      <rect x="66" y="40" width="130" height="130" rx="14" fill={PAPER} {...s} />
+      <rect x="66" y="40" width="130" height="34" rx="14" fill={INK} />
+      <rect x="66" y="60" width="130" height="14" fill={INK} />
+      <text x="131" y="63" textAnchor="middle" fontSize="15" fontWeight="800" fill={PAPER} fontFamily="inherit" direction="rtl" unicodeBidi="embed">
+        آذر
+      </text>
+      <text x="131" y="140" textAnchor="middle" fontSize="50" fontWeight="900" fill={INK} fontFamily="inherit">
+        ۲۹
+      </text>
+      <rect x="182" y="104" width="100" height="40" rx="10" fill={PURPLE} {...s} />
+      <text x="232" y="130" textAnchor="middle" fontSize="13" fontWeight="800" fill={PAPER} fontFamily="ui-monospace, monospace">
+        Dec 20
+      </text>
+      <path d="M200 70 q20 -14 40 0" stroke={INK} strokeWidth={2} fill="none" strokeLinecap="round" />
+      <path d="M236 64 l5 6 l-7 3" stroke={INK} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  "aspect-ratio": (
+    <>
+      <rect x="40" y="46" width="176" height="99" rx="10" fill={PAPER} {...s} />
+      <rect x="226" y="46" width="56" height="99" rx="10" fill={SOFT} stroke={PURPLE} strokeWidth={2} strokeDasharray="5 4" />
+      <path d="M40 160 h176" stroke={INK} strokeWidth={1.5} />
+      <path d="M40 155 v10 M216 155 v10" stroke={INK} strokeWidth={1.5} />
+      <rect x="98" y="80" width="60" height="30" rx="15" fill={INK} />
+      <text x="128" y="100" textAnchor="middle" fontSize="13" fontWeight="800" fill={PAPER} fontFamily="ui-monospace, monospace">
+        16:9
+      </text>
+      <text x="254" y="100" textAnchor="middle" fontSize="12" fontWeight="800" fill={PURPLE} fontFamily="ui-monospace, monospace">
+        9:16
+      </text>
+      <Spark x={48} y={32} r={7} />
+    </>
+  ),
+  "app-icon": (
+    <>
+      <rect x="40" y="52" width="96" height="96" rx="22" fill={PURPLE} {...s} />
+      <path d="M68 116 l20 -38 l20 38 z" fill={PAPER} />
+      <circle cx="176" cy="100" r="30" fill={INK} />
+      <path d="M164 112 l12 -23 l12 23 z" fill={PAPER} />
+      <rect x="226" y="86" width="28" height="28" rx="6" fill={PAPER} {...s} />
+      <path d="M233 108 l7 -14 l7 14 z" fill={PURPLE} />
+      <rect x="266" y="94" width="14" height="14" rx="3" fill={PAPER} {...s} />
+      <text x="88" y="172" textAnchor="middle" fontSize="11" fontWeight="700" fill={INK} fontFamily="ui-monospace, monospace">
+        1024
+      </text>
+      <text x="176" y="152" textAnchor="middle" fontSize="11" fontWeight="700" fill={INK} fontFamily="ui-monospace, monospace">
+        192
+      </text>
+      <text x="240" y="134" textAnchor="middle" fontSize="11" fontWeight="700" fill={INK} fontFamily="ui-monospace, monospace">
+        48
+      </text>
+      <Spark x={280} y={50} r={8} />
     </>
   ),
 };
