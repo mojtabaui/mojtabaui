@@ -12,8 +12,23 @@ import {
   Play,
   Search,
   Trash2,
+  Trophy,
+  Users,
   X,
 } from "lucide-react";
+import {
+  Button,
+  Card,
+  EmptyState,
+  IconButton,
+  StatCard,
+  StatGrid,
+  TableWrap,
+  Toolbar,
+  field,
+  label as labelClass,
+} from "@/components/admin/ui";
+import ConfirmDelete from "@/components/admin/ConfirmDelete";
 import { toLatinDigits, toPersianDigits } from "@/lib/persian-months";
 import {
   INFINITY_COURSES,
@@ -183,23 +198,32 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
   const weekVideo = WEEKS.map((w) => rows.filter((s) => s.videosDone.includes(w)).length);
   const weekTask = WEEKS.map((w) => rows.filter((s) => s.tasksDone.includes(w)).length);
 
-  const inputCls =
-    "w-full bg-[var(--page)] border border-[var(--line-strong)] rounded-xl px-4 py-2.5 font-body text-sm text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none focus:border-[var(--violet)] focus:ring-1 focus:ring-[var(--violet)]/40 transition-colors";
+  const inputCls = field;
 
   const hasFilter = Boolean(q.trim() || course !== "all" || onlyBehind);
 
   return (
-    <>
+    <div className="space-y-5">
       {/* ── آمار ── */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-        <Stat label={hasFilter ? "در این فیلتر" : "کل دانشجوها"} value={fa(n)} tone="var(--ink)" />
-        <Stat label="میانگین ویدیو دیده‌شده" value={`${fa(pct(videoSum))}٪`} tone="var(--info)" />
-        <Stat label="میانگین تسک انجام‌شده" value={`${fa(pct(taskSum))}٪`} tone="var(--ok)" />
-        <Stat label="هر ده هفته را تمام کرده" value={fa(finished)} tone="var(--violet)" />
-      </div>
+      <StatGrid>
+        <StatCard
+          label={hasFilter ? "در این فیلتر" : "کل دانشجوها"}
+          value={fa(n)}
+          icon={Users}
+          tone="var(--violet)"
+        />
+        <StatCard label="میانگین ویدیو دیده‌شده" value={`${fa(pct(videoSum))}٪`} icon={Play} tone="var(--info)" />
+        <StatCard
+          label="میانگین تسک انجام‌شده"
+          value={`${fa(pct(taskSum))}٪`}
+          icon={ClipboardCheck}
+          tone="var(--ok)"
+        />
+        <StatCard label="هر ده هفته را تمام کرده" value={fa(finished)} icon={Trophy} tone="var(--warn)" />
+      </StatGrid>
 
       {/* ── فیلتر ── */}
-      <div className="bg-[var(--card)] border border-[var(--line)] rounded-2xl p-4 mb-5 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-3 items-center">
+      <Toolbar className="grid grid-cols-1 sm:grid-cols-[1fr_13rem_auto] gap-2.5 items-center">
         <div className="relative">
           <Search
             size={15}
@@ -211,7 +235,7 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
             onChange={(e) => setQ(e.target.value)}
             aria-label="جستجوی نام یا موبایل"
             placeholder="نام یا موبایل"
-            className={`${inputCls} pr-10`}
+            className={`${inputCls} pr-9`}
           />
         </div>
         <select
@@ -227,36 +251,29 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
             </option>
           ))}
         </select>
-        <label className="flex items-center gap-2 font-body text-sm text-[var(--ink-3)] cursor-pointer select-none px-1">
+        <label className="flex items-center gap-2 min-h-11 sm:min-h-10 font-body text-sm text-[var(--ink-3)] cursor-pointer select-none px-1">
           <input
             type="checkbox"
             checked={onlyBehind}
             onChange={(e) => setOnlyBehind(e.target.checked)}
-            className="w-4 h-4 accent-[var(--violet-deep)]"
+            className="size-4 accent-[var(--violet-deep)]"
           />
           فقط ناتمام‌ها
         </label>
-      </div>
+      </Toolbar>
 
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-start justify-between gap-3 bg-[var(--danger)]/10 border border-[var(--danger)]/30 rounded-xl px-4 py-3"
+          className="flex items-start justify-between gap-3 bg-[var(--danger)]/10 border border-[var(--danger)]/30 rounded-xl px-4 py-2"
         >
-          <p className="font-body text-sm text-[var(--danger)] leading-6">{error}</p>
-          <button
-            type="button"
-            onClick={() => setError("")}
-            aria-label="بستن پیام"
-            className="text-[var(--danger)] p-0.5 shrink-0"
-          >
-            <X size={14} />
-          </button>
+          <p className="font-body text-sm text-[var(--danger)] leading-6 py-1.5">{error}</p>
+          <IconButton icon={X} label="بستن پیام" onClick={() => setError("")} tone="danger" />
         </div>
       )}
 
       {/* ── راهنما ── */}
-      <div className="flex items-center gap-5 flex-wrap mb-3 font-body text-xs text-[var(--ink-3)]">
+      <div className="flex items-center gap-x-5 gap-y-2 flex-wrap font-body text-xs text-[var(--ink-3)]">
         <span className="flex items-center gap-1.5">
           <span className="w-6 h-5 rounded-md grid place-items-center border border-[var(--info)]/50 bg-[var(--info)]/15 text-[var(--info)]">
             <Play size={10} fill="currentColor" />
@@ -287,35 +304,34 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
           </span>
           انجام نشده، اطلاع نداده
         </span>
-        <button
-          type="button"
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={copied ? Check : Copy}
           onClick={copyGroups}
           disabled={!shareText}
-          className="mr-auto flex items-center gap-1.5 font-body text-xs px-3 py-1.5 rounded-lg border border-[var(--line-strong)] text-[var(--ink-2,var(--ink-3))] hover:border-[var(--violet)] hover:text-[var(--violet)] disabled:opacity-40 disabled:hover:border-[var(--line-strong)] disabled:hover:text-[var(--ink-3)] transition-colors"
+          className="mr-auto"
         >
-          {copied ? <Check size={13} /> : <Copy size={13} />}
           {copied ? "کپی شد" : "کپی نام و گروه‌ها"}
-        </button>
+        </Button>
       </div>
 
       {/* ── ماتریس ── */}
-      <div className="bg-[var(--card)] border border-[var(--line)] rounded-2xl overflow-hidden">
+      <Card>
         {rows.length === 0 ? (
-          <div className="px-6 py-20 text-center">
-            <p className="font-body text-[var(--ink-4)] text-sm">
-              {hasFilter
-                ? "کسی با این فیلترها پیدا نشد"
-                : "هنوز دانشجویی ثبت نشده — از دکمهٔ بالا فهرست رو بچسبون"}
-            </p>
-          </div>
+          <EmptyState
+            icon={Users}
+            title={hasFilter ? "کسی با این فیلترها پیدا نشد" : "هنوز دانشجویی ثبت نشده"}
+            description={hasFilter ? undefined : "از دکمهٔ «افزودن دانشجو» بالای صفحه فهرست رو بچسبون."}
+          />
         ) : (
-          <div className="overflow-x-auto">
+          <TableWrap sticky maxHeight="calc(100dvh - 10rem)">
             <table className="w-full min-w-[900px] lg:min-w-0 border-separate border-spacing-0">
               <thead>
                 <tr>
                   <th
                     scope="col"
-                    className="sticky right-0 z-10 bg-[var(--card)] border-b border-[var(--line)] px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal w-[170px]"
+                    className="sticky right-0 top-0 z-30 bg-[var(--card-raised)] border-b border-l border-[var(--line)] px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-medium w-[170px]"
                   >
                     دانشجو
                   </th>
@@ -323,7 +339,7 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
                     <th
                       key={w}
                       scope="col"
-                      className="border-b border-[var(--line)] px-0.5 py-2 font-body font-normal"
+                      className="sticky top-0 z-20 bg-[var(--card-raised)] border-b border-[var(--line)] px-0.5 py-2 font-body font-normal"
                     >
                       <div className="text-xs text-[var(--ink-3)]" title={`هفتهٔ ${fa(w)}`}>ه{fa(w)}</div>
                       <div className="mt-1 flex items-center justify-center gap-1 text-[10px]">
@@ -346,23 +362,23 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
                   ))}
                   <th
                     scope="col"
-                    className="border-b border-[var(--line)] px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal w-[100px]"
+                    className="sticky top-0 z-20 bg-[var(--card-raised)] border-b border-[var(--line)] px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-medium w-[100px]"
                   >
                     جمع
                   </th>
                   <th
                     scope="col"
-                    className="border-b border-[var(--line)] px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal w-[14%]"
+                    className="sticky top-0 z-20 bg-[var(--card-raised)] border-b border-[var(--line)] px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-medium w-[14%]"
                   >
                     موضوع
                   </th>
                   <th
                     scope="col"
-                    className="border-b border-[var(--line)] px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal w-[14%]"
+                    className="sticky top-0 z-20 bg-[var(--card-raised)] border-b border-[var(--line)] px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-medium w-[14%]"
                   >
                     لینک فایل
                   </th>
-                  <th className="border-b border-[var(--line)] w-10" />
+                  <th className="sticky top-0 z-20 bg-[var(--card-raised)] border-b border-[var(--line)] w-10"><span className="sr-only">جزئیات</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -374,7 +390,7 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
                       <tr className="group">
                         <th
                           scope="row"
-                          className="sticky right-0 z-10 bg-[var(--card)] group-hover:bg-[var(--card-raised)] border-b border-[var(--line)] px-3 py-2.5 text-right font-normal transition-colors"
+                          className="sticky right-0 z-10 bg-[var(--card)] group-hover:bg-[var(--card-raised)] border-b border-l border-[var(--line)] px-3 py-2.5 text-right font-normal transition-colors"
                         >
                           <div className="flex items-center gap-2">
                             <span
@@ -515,7 +531,7 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
                         <tr>
                           <td
                             colSpan={WEEK_COUNT + 5}
-                            className="bg-[var(--card-raised)] border-b border-[var(--line)] px-4 py-4"
+                            className="bg-[var(--card-raised)]/60 border-b border-[var(--line)] px-4 py-4"
                           >
                             <StudentDetail
                               student={source}
@@ -529,10 +545,10 @@ export default function InfinityBoard({ students }: { students: InfinityStudentV
                 })}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
         )}
-      </div>
-    </>
+      </Card>
+    </div>
   );
 }
 
@@ -588,21 +604,10 @@ function CellInput({
       title={value}
       aria-label={label}
       placeholder={placeholder}
-      className={`w-full min-w-0 bg-[var(--page)] border border-[var(--line-strong)]/50 focus:border-[var(--violet)] rounded-lg px-2.5 py-1.5 font-body text-xs text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none transition-colors ${
+      className={`w-full min-w-0 min-h-8 bg-[var(--page)] border border-[var(--line-strong)]/50 hover:border-[var(--line-strong)] focus:border-[var(--violet)] focus:ring-2 focus:ring-[var(--violet)]/20 rounded-md px-2.5 py-1.5 font-body text-xs text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none transition-colors ${
         ltr ? "text-left" : ""
       }`}
     />
-  );
-}
-
-function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
-  return (
-    <div className="bg-[var(--card)] border border-[var(--line)] rounded-xl px-4 py-3">
-      <p className="font-body text-xs text-[var(--ink-4)]">{label}</p>
-      <p className="font-body text-lg mt-0.5" style={{ color: tone }}>
-        {value}
-      </p>
-    </div>
   );
 }
 
@@ -723,9 +728,7 @@ function StudentDetail({
     }
   }
 
-  const field =
-    "w-full bg-[var(--page)] border border-[var(--line-strong)]/70 focus:border-[var(--violet)] rounded-xl px-3 py-2 font-body text-sm text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none transition-colors disabled:opacity-60";
-  const labelCls = "block font-body text-xs text-[var(--ink-4)] mb-1.5";
+  const labelCls = labelClass;
   const id = (s: string) => `${s}-${student.id}`;
 
   return (
@@ -776,7 +779,7 @@ function StudentDetail({
             }}
             disabled={saving}
             placeholder="مثلاً ۹۰"
-            className={`${field} text-left w-28`}
+            className={`${field} text-left !w-28`}
           />
         </div>
         <div>
@@ -824,38 +827,16 @@ function StudentDetail({
           <span />
         )}
         {confirming ? (
-          <div className="flex items-center gap-2">
-            <span className="font-body text-xs text-[var(--ink-3)]">
-              {student.name} حذف بشه؟
-            </span>
-            <button
-              type="button"
-              onClick={remove}
-              disabled={saving}
-              aria-label="بله، حذف کن"
-              className="text-[var(--danger)] disabled:opacity-50 p-1.5 rounded-lg border border-[var(--danger)]/40 transition-colors"
-            >
-              <Check size={13} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setConfirming(false)}
-              disabled={saving}
-              aria-label="بی‌خیال"
-              className="text-[var(--ink-3)] hover:text-[var(--ink)] disabled:opacity-50 p-1.5 rounded-lg border border-[var(--line-strong)]/60 transition-colors"
-            >
-              <X size={13} />
-            </button>
-          </div>
+          <ConfirmDelete
+            question={`${student.name} حذف بشه؟`}
+            onConfirm={remove}
+            onCancel={() => setConfirming(false)}
+            busy={saving}
+          />
         ) : (
-          <button
-            type="button"
-            onClick={() => setConfirming(true)}
-            className="flex items-center gap-1.5 font-body text-xs text-[var(--ink-4)] hover:text-[var(--danger)] px-2 py-1.5 rounded-lg transition-colors"
-          >
-            <Trash2 size={13} />
+          <Button size="sm" variant="ghost" icon={Trash2} onClick={() => setConfirming(true)}>
             حذف از فهرست
-          </button>
+          </Button>
         )}
       </div>
     </div>

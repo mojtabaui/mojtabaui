@@ -1,14 +1,28 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
-import { ArrowRight, KeyRound, Plus, FileText, Download } from "lucide-react";
+import { KeyRound, Plus, FileText, Download } from "lucide-react";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { LICENSE_COURSES, findLicenseCourse } from "@/lib/license-courses";
 import LicenseForm from "@/components/admin/LicenseForm";
 import CopyButton from "@/components/admin/CopyButton";
-import PanelThemeToggle from "@/components/admin/PanelThemeToggle";
-import { Section, Empty, ScrollArea } from "@/components/admin/Section";
+import {
+  Alert,
+  Badge,
+  Card,
+  CardBody,
+  CardHeader,
+  Code,
+  EmptyState,
+  IconLink,
+  Page,
+  PageHeader,
+  TableWrap,
+  table,
+  td,
+  th,
+  tr,
+} from "@/components/admin/ui";
 import { toPersianDigits } from "@/lib/persian-months";
 
 export const dynamic = "force-dynamic";
@@ -36,118 +50,110 @@ export default async function LicensesPage() {
   const keyMissing = !process.env.SPOTPLAYER_API_KEY;
 
   return (
-    <div className="min-h-screen bg-[var(--page)] py-10 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto space-y-6">
-        <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 font-body text-xs text-[var(--ink-4)] hover:text-[var(--ink-3)] transition-colors mb-2"
-            >
-              <ArrowRight size={13} />
-              برگشت به پنل
-            </Link>
-            <h1 className="font-body font-semibold text-[var(--ink)] text-xl flex items-center gap-2">
-              <KeyRound size={19} className="text-[var(--ok)]" />
-              لایسنس اسپات‌پلیر
-            </h1>
-            <p className="font-body text-xs text-[var(--ink-4)] mt-1.5 leading-6">
-              لایسنس مستقیم روی پنل اسپات‌پلیر ساخته می‌شه و موبایل خریدار روی ویدیو واترمارک
-              می‌خوره.
-              <br />
-              برای هر نفر یک نامهٔ خوش‌آمد با کلید و QR گروه دوره ساخته می‌شه که می‌تونی چاپ
-              کنی، PDF بگیری یا همون فایل HTML رو بفرستی.
-            </p>
-          </div>
-          <PanelThemeToggle />
-        </div>
+    <Page width="default">
+      <PageHeader
+        title="لایسنس اسپات‌پلیر"
+        icon={KeyRound}
+        accent="var(--ok)"
+        meta={`${toPersianDigits(rows.length)} لایسنس`}
+        description={
+          <>
+            لایسنس مستقیم روی پنل اسپات‌پلیر ساخته می‌شه و موبایل خریدار روی ویدیو واترمارک
+            می‌خوره. برای هر نفر یک نامهٔ خوش‌آمد با کلید و QR گروه دوره ساخته می‌شه که می‌تونی
+            چاپ کنی، PDF بگیری یا همون فایل HTML رو بفرستی.
+          </>
+        }
+      />
 
-        {keyMissing && (
-          <div className="border border-[var(--danger)]/40 bg-[var(--danger)]/10 rounded-2xl px-5 py-4 font-body text-sm text-[var(--ink-2)] leading-7">
-            کلید API اسپات‌پلیر تنظیم نشده. متغیر{" "}
-            <code dir="ltr" className="font-mono text-xs bg-[var(--page)] px-1.5 py-0.5 rounded">
-              SPOTPLAYER_API_KEY
-            </code>{" "}
-            رو توی تنظیمات Vercel اضافه کن.
-          </div>
-        )}
+      {keyMissing && (
+        <Alert tone="danger" title="کلید API اسپات‌پلیر تنظیم نشده">
+          متغیر <Code>SPOTPLAYER_API_KEY</Code> رو توی تنظیمات Vercel اضافه کن.
+        </Alert>
+      )}
 
-        {dbError && (
-          <div className="border border-[var(--warn)]/40 bg-[var(--warn)]/10 rounded-2xl px-5 py-4 font-body text-sm text-[var(--ink-2)] leading-7">
-            جدول لایسنس‌ها توی دیتابیس پیدا نشد. یک بار{" "}
-            <code dir="ltr" className="font-mono text-xs bg-[var(--page)] px-1.5 py-0.5 rounded">
-              npx prisma db push
-            </code>{" "}
-            لازمه. تا اون موقع لایسنس ساخته می‌شه ولی نامه و سابقه‌اش نمی‌مونه.
-          </div>
-        )}
+      {dbError && (
+        <Alert tone="warn" title="جدول لایسنس‌ها توی دیتابیس پیدا نشد">
+          یک بار <Code>npx prisma db push</Code> لازمه. تا اون موقع لایسنس ساخته می‌شه ولی نامه و
+          سابقه‌اش نمی‌مونه.
+        </Alert>
+      )}
 
-        <Section title="لایسنس تازه" icon={Plus} accent="var(--violet)">
-          <div className="px-5 sm:px-6 py-5">
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] gap-5 items-start">
+        <Card className="xl:sticky xl:top-6">
+          <CardHeader title="لایسنس تازه" icon={Plus} accent="var(--violet)" />
+          <CardBody className="py-5">
             <LicenseForm courses={options} />
-          </div>
-        </Section>
+          </CardBody>
+        </Card>
 
-        <Section
-          title="لایسنس‌های صادرشده"
-          icon={KeyRound}
-          accent="var(--ok)"
-          meta={`${toPersianDigits(rows.length)} لایسنس`}
-        >
+        <Card>
+          <CardHeader
+            title="لایسنس‌های صادرشده"
+            icon={KeyRound}
+            accent="var(--ok)"
+            meta={`${toPersianDigits(rows.length)} مورد اخیر`}
+          />
           {rows.length === 0 ? (
-            <Empty icon={KeyRound}>هنوز لایسنسی از پنل صادر نشده</Empty>
+            <EmptyState
+              icon={KeyRound}
+              title="هنوز لایسنسی از پنل صادر نشده"
+              description="از فرم کنار، اولین لایسنس رو بساز."
+            />
           ) : (
-            <ScrollArea max="40rem">
-              <div className="divide-y divide-[var(--line)]">
-                {rows.map((r) => {
-                  const titles = r.courseIds.map((id) => findLicenseCourse(id)?.title ?? id);
-                  const href = `/api/admin/licenses/${r.id}/welcome`;
-                  return (
-                    <div key={r.id} className="px-5 sm:px-6 py-3.5 flex items-center gap-3">
-                      <div className="min-w-0 flex-1">
-                        <p className="font-body text-sm text-[var(--ink)] truncate">
-                          <bdi>{r.name}</bdi>
-                          <span dir="ltr" className="text-[var(--ink-4)] text-xs ms-2">
+            <TableWrap sticky maxHeight="44rem">
+              <table className={`${table} min-w-[560px]`}>
+                <thead>
+                  <tr>
+                    <th className={th}>خریدار</th>
+                    <th className={th}>دوره‌ها</th>
+                    <th className={th}>تاریخ</th>
+                    <th className={`${th} !text-left`}>
+                      <span className="sr-only">کارها</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => {
+                    const titles = r.courseIds.map((id) => findLicenseCourse(id)?.title ?? id);
+                    const href = `/api/admin/licenses/${r.id}/welcome`;
+                    return (
+                      <tr key={r.id} className={tr}>
+                        <td className={td}>
+                          <span className="flex items-center gap-2 flex-wrap">
+                            <bdi className="font-medium text-[var(--ink)]">{r.name}</bdi>
+                            {r.test && <Badge tone="warn">تست</Badge>}
+                          </span>
+                          <span dir="ltr" className="block text-[var(--ink-4)] text-xs mt-0.5 text-right tabular-nums">
                             {r.phone}
                           </span>
-                          {r.test && (
-                            <span className="text-[10px] font-body px-2 py-0.5 rounded-full bg-[var(--warn)]/15 text-[var(--warn)] ms-2">
-                              تست
+                        </td>
+                        <td className={`${td} text-xs text-[var(--ink-3)] leading-6 max-w-[18rem]`}>
+                          {titles.join(" · ")}
+                          {r.note && (
+                            <span className="block text-[var(--ink-4)] truncate" title={r.note}>
+                              {r.note}
                             </span>
                           )}
-                        </p>
-                        <p className="font-body text-xs text-[var(--ink-4)] mt-0.5 truncate">
-                          {titles.join(" · ")} · {r.createdAt.toLocaleDateString("fa-IR")}
-                          {r.note && ` · ${r.note}`}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <CopyButton value={r.key} label="کپی کلید" />
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener"
-                          title="دیدن نامه"
-                          className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--line-strong)] text-[var(--ink-3)] hover:text-[var(--ink)] hover:border-[var(--violet)]/60 transition-colors"
-                        >
-                          <FileText size={14} />
-                        </a>
-                        <a
-                          href={`${href}?download=1`}
-                          title="دانلود نامه"
-                          className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--line-strong)] text-[var(--ink-3)] hover:text-[var(--ink)] hover:border-[var(--violet)]/60 transition-colors"
-                        >
-                          <Download size={14} />
-                        </a>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </ScrollArea>
+                        </td>
+                        <td className={`${td} text-xs text-[var(--ink-4)] whitespace-nowrap`}>
+                          {r.createdAt.toLocaleDateString("fa-IR")}
+                        </td>
+                        <td className={td}>
+                          <div className="flex items-center justify-end gap-1">
+                            <CopyButton value={r.key} label="کپی کلید" />
+                            <IconLink href={href} target="_blank" rel="noopener" icon={FileText} label="دیدن نامه" />
+                            <IconLink href={`${href}?download=1`} icon={Download} label="دانلود نامه" />
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </TableWrap>
           )}
-        </Section>
+        </Card>
       </div>
-    </div>
+    </Page>
   );
 }

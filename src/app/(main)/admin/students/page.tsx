@@ -1,13 +1,26 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { Prisma, type ProjectTrack } from "@prisma/client";
-import { ArrowRight, GraduationCap, Search } from "lucide-react";
+import { FileCheck2, GraduationCap, Lightbulb, Search, TriangleAlert, Users } from "lucide-react";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import StudentRow from "@/components/admin/StudentRow";
 import AddStudentsForm from "@/components/admin/AddStudentsForm";
-import PanelThemeToggle from "@/components/admin/PanelThemeToggle";
+import {
+  Button,
+  ButtonLink,
+  Card,
+  EmptyState,
+  Page,
+  PageHeader,
+  StatCard,
+  StatGrid,
+  TableWrap,
+  Toolbar,
+  field,
+  table,
+  th,
+} from "@/components/admin/ui";
 import { intakeLabel, toLatinDigits, toPersianDigits } from "@/lib/persian-months";
 
 /** ورودیِ جاری — دانشجوهای تیر ۱۴۰۵ */
@@ -54,99 +67,64 @@ export default async function StudentsPage({ searchParams }: Props) {
   const withTopic = students.filter((s) => s.topic.trim()).length;
   const withLink = students.filter((s) => s.fileLink.trim()).length;
 
-  // مرز ورودی‌ها باید ۳:۱ باشه چون تنها نشانهٔ کنترل بودنشونه
-  const inputCls =
-    "w-full bg-[var(--page)] border border-[var(--line-strong)] rounded-xl px-4 py-2.5 font-body text-sm text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none focus:border-[var(--violet)] focus:ring-1 focus:ring-[var(--violet)]/40 transition-colors";
-
   return (
-    <div className="min-h-screen bg-[var(--page)] py-10 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        {/* ── Header ── */}
-        <div className="flex items-start justify-between gap-4 mb-6 flex-wrap">
-          <div>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 font-body text-xs text-[var(--ink-4)] hover:text-[var(--ink-3)] transition-colors mb-2"
-            >
-              <ArrowRight size={13} />
-              برگشت به پنل
-            </Link>
-            <h1 className="font-body font-semibold text-[var(--ink)] text-xl flex items-center gap-2">
-              <GraduationCap size={19} className="text-[var(--violet)]" />
-              دانشجوهای دوره‌های آفلاین
-            </h1>
-            <p className="font-body text-xs text-[var(--ink-4)] mt-1.5 leading-6">
-              موضوع و هدف همون‌جا توی جدول قابل ویرایشه. کلیک کن، بنویس، برو بیرون.
-              <br />
-              فلش کنار هر ردیف رو بزن تا تسک‌ها، لینک فایل و سابقه‌اش باز شه.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <PanelThemeToggle />
-            <AddStudentsForm defaultYear={DEFAULT_YEAR} defaultMonth={DEFAULT_MONTH} />
-          </div>
-        </div>
+    <Page width="default">
+      <PageHeader
+        title="دانشجوهای دوره‌های ویدیویی + منتور"
+        icon={GraduationCap}
+        accent="var(--violet)"
+        description="موضوع و هدف همون‌جا توی جدول قابل ویرایشه: کلیک کن، بنویس، برو بیرون. فلش کنار هر ردیف تسک‌ها، لینک فایل و سابقه‌اش رو باز می‌کنه."
+        actions={<AddStudentsForm defaultYear={DEFAULT_YEAR} defaultMonth={DEFAULT_MONTH} />}
+      />
 
-        {/* ── Stats ── */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-          <div className="bg-[var(--card)] border border-[var(--line)] rounded-xl px-4 py-3">
-            <p className="font-body text-xs text-[var(--ink-4)]">
-              {isFiltered ? "در این فیلتر" : "کل دانشجوها"}
-            </p>
-            <p className="font-body text-lg text-[var(--ink)] mt-0.5">
-              {toPersianDigits(students.length)}
-              {isFiltered && (
-                <span className="text-[var(--ink-4)] text-sm"> از {toPersianDigits(total)}</span>
-              )}
-            </p>
-          </div>
-          <div className="bg-[var(--card)] border border-[var(--line)] rounded-xl px-4 py-3">
-            <p className="font-body text-xs text-[var(--ink-4)]">موضوع وارد کرده‌اند</p>
-            <p className="font-body text-lg text-[var(--ok)] mt-0.5">
-              {toPersianDigits(withTopic)}
-            </p>
-          </div>
-          <div className="bg-[var(--card)] border border-[var(--line)] rounded-xl px-4 py-3">
-            <p className="font-body text-xs text-[var(--ink-4)]">هنوز موضوع ندارند</p>
-            <p className="font-body text-lg text-[var(--warn)] mt-0.5">
-              {toPersianDigits(students.length - withTopic)}
-            </p>
-          </div>
-          <div className="bg-[var(--card)] border border-[var(--line)] rounded-xl px-4 py-3">
-            <p className="font-body text-xs text-[var(--ink-4)]">لینک فایل داده‌اند</p>
-            <p className="font-body text-lg text-[var(--violet)] mt-0.5">
-              {toPersianDigits(withLink)}
-            </p>
-          </div>
-        </div>
+      <StatGrid>
+        <StatCard
+          label={isFiltered ? "در این فیلتر" : "کل دانشجوها"}
+          value={toPersianDigits(students.length)}
+          sub={isFiltered ? `از ${toPersianDigits(total)} نفر` : undefined}
+          icon={Users}
+          tone="var(--info)"
+        />
+        <StatCard label="موضوع وارد کرده‌اند" value={toPersianDigits(withTopic)} icon={Lightbulb} tone="var(--ok)" />
+        <StatCard
+          label="هنوز موضوع ندارند"
+          value={toPersianDigits(students.length - withTopic)}
+          icon={TriangleAlert}
+          tone="var(--warn)"
+        />
+        <StatCard label="لینک فایل داده‌اند" value={toPersianDigits(withLink)} icon={FileCheck2} tone="var(--violet)" />
+      </StatGrid>
 
-        {/* ── Filters ── */}
+      {/* ── فیلتر ── */}
+      <Toolbar>
         <form
           method="GET"
           action="/admin/students"
-          className="bg-[var(--card)] border border-[var(--line)] rounded-2xl p-4 mb-5 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-3"
+          className="grid grid-cols-1 sm:grid-cols-[1fr_10rem_11rem_auto] gap-2.5"
         >
           <div className="relative">
             <Search
               size={15}
+              aria-hidden
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--ink-4)] pointer-events-none"
             />
             <input
-              type="text"
+              type="search"
               name="q"
               defaultValue={q}
+              aria-label="نام دانشجو یا موضوع پروژه"
               placeholder="نام دانشجو یا موضوع پروژه"
-              className={`${inputCls} pr-10`}
+              className={`${field} pr-9`}
             />
           </div>
 
-          <select name="track" defaultValue={track ?? ""} className={inputCls}>
+          <select name="track" defaultValue={track ?? ""} aria-label="دوره" className={field}>
             <option value="">هر دو دوره</option>
             <option value="UI">رابط کاربری</option>
             <option value="UX">تجربه کاربری</option>
           </select>
 
-          <select name="month" defaultValue={month} className={inputCls}>
+          <select name="month" defaultValue={month} aria-label="ماه ورود" className={field}>
             <option value="">همهٔ ماه‌ها</option>
             {allMonths.map((m) => (
               <option key={m.intakeMonth} value={m.intakeMonth}>
@@ -156,90 +134,80 @@ export default async function StudentsPage({ searchParams }: Props) {
           </select>
 
           <div className="flex items-center gap-2">
-            <button
-              type="submit"
-              className="bg-[var(--violet-deep)] hover:bg-[#7c4ff0] text-white font-body font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
-            >
+            <Button type="submit" variant="primary" icon={Search}>
               فیلتر
-            </button>
+            </Button>
             {isFiltered && (
-              <Link
-                href="/admin/students"
-                className="font-body text-sm text-[var(--ink-3)] hover:text-[var(--ink)] px-3 py-2.5 transition-colors"
-              >
+              <ButtonLink href="/admin/students" variant="ghost">
                 پاک کردن
-              </Link>
+              </ButtonLink>
             )}
           </div>
         </form>
+      </Toolbar>
 
-        {/* ── Table ── */}
-        <div className="bg-[var(--card)] border border-[var(--line)] rounded-2xl overflow-hidden">
-          {students.length === 0 ? (
-            <div className="px-6 py-20 text-center">
-              <GraduationCap size={26} className="text-[var(--ink-faint)] mx-auto mb-3" />
-              <p className="font-body text-[var(--ink-4)] text-sm">
-                {isFiltered
-                  ? "کسی با این فیلترها پیدا نشد"
-                  : "هنوز دانشجویی ثبت نشده — از دکمهٔ بالا اضافه کن"}
-              </p>
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px]">
-                <thead>
-                  <tr className="border-b border-[var(--line)]">
-                    <th className="w-8" />
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      نام
-                    </th>
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      دوره
-                    </th>
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      ماه
-                    </th>
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      موضوع پروژه
-                    </th>
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      هدف
-                    </th>
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      بررسی‌شده
-                    </th>
-                    <th className="px-3 py-3" />
-                  </tr>
-                </thead>
-                <tbody>
-                  {students.map((s) => (
-                    <StudentRow
-                      key={s.id}
-                      student={{
-                        id: s.id,
-                        studentName: s.studentName,
-                        track: s.track,
-                        intakeMonth: s.intakeMonth,
-                        topic: s.topic,
-                        fileLink: s.fileLink,
-                        reviewedTasks: s.reviewedTasks,
-                        background: s.background,
-                        goal: s.goal,
-                        note: s.note,
-                      }}
-                    />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
+      {/* ── جدول ── */}
+      <Card>
+        {students.length === 0 ? (
+          <EmptyState
+            icon={GraduationCap}
+            title={isFiltered ? "کسی با این فیلترها پیدا نشد" : "هنوز دانشجویی ثبت نشده"}
+            description={isFiltered ? undefined : "از دکمهٔ «افزودن دانشجو» بالای صفحه فهرست رو بچسبون."}
+            action={
+              isFiltered ? (
+                <ButtonLink href="/admin/students" variant="secondary" size="sm">
+                  پاک کردن فیلترها
+                </ButtonLink>
+              ) : undefined
+            }
+          />
+        ) : (
+          <TableWrap sticky>
+            <table className={`${table} min-w-[820px]`}>
+              <thead>
+                <tr>
+                  <th className={`${th} w-10`}>
+                    <span className="sr-only">جزئیات</span>
+                  </th>
+                  <th className={th}>نام</th>
+                  <th className={th}>دوره</th>
+                  <th className={th}>ماه</th>
+                  <th className={th}>موضوع پروژه</th>
+                  <th className={th}>هدف</th>
+                  <th className={th}>بررسی‌شده</th>
+                  <th className={th}>
+                    <span className="sr-only">حذف</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {students.map((s) => (
+                  <StudentRow
+                    key={s.id}
+                    student={{
+                      id: s.id,
+                      studentName: s.studentName,
+                      track: s.track,
+                      intakeMonth: s.intakeMonth,
+                      topic: s.topic,
+                      fileLink: s.fileLink,
+                      reviewedTasks: s.reviewedTasks,
+                      background: s.background,
+                      goal: s.goal,
+                      note: s.note,
+                    }}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </TableWrap>
+        )}
+      </Card>
 
-        <p className="font-body text-xs text-[var(--ink-4)] mt-4 leading-relaxed">
-          فعلاً دانشجوها حساب کاربری ندارن و همه‌چیز از همین‌جا وارد می‌شه. وقتی ایمیل‌هاشون
-          جمع شد، فرم ورود موضوع می‌ره توی حساب خودشون و این جدول فقط برای دیدن و بررسی می‌مونه.
-        </p>
-      </div>
-    </div>
+      <p className="font-body text-xs text-[var(--ink-4)] leading-6">
+        فعلاً دانشجوها حساب کاربری ندارن و همه‌چیز از همین‌جا وارد می‌شه. وقتی ایمیل‌هاشون جمع شد،
+        فرم ورود موضوع می‌ره توی حساب خودشون و این جدول فقط برای دیدن و بررسی می‌مونه.
+      </p>
+    </Page>
   );
 }

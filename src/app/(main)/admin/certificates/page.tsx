@@ -2,14 +2,33 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { Prisma, type CertTrack } from "@prisma/client";
-import { ArrowRight, Award, Search } from "lucide-react";
+import { Award, ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import DeleteCertificateButton from "@/components/admin/DeleteCertificateButton";
 import CertificateStartDate from "@/components/admin/CertificateStartDate";
 import CertificateIssueDate from "@/components/admin/CertificateIssueDate";
 import { COHORT_INFO, resolveCohort } from "@/lib/quadcamp";
-import PanelThemeToggle from "@/components/admin/PanelThemeToggle";
+import {
+  Badge,
+  Button,
+  ButtonLink,
+  Card,
+  EmptyState,
+  Page,
+  PageHeader,
+  TableWrap,
+  Toolbar,
+  buttonClass,
+  cn,
+  field,
+  focusRing,
+  table,
+  td,
+  th,
+  tr,
+  type Tone,
+} from "@/components/admin/ui";
 import { toPersianDigits } from "@/lib/persian-months";
 
 const PER_PAGE = 50;
@@ -20,6 +39,14 @@ const TRACK_LABEL: Record<CertTrack, string> = {
   QC: "کوادکمپ",
   MENTOR: "منتور",
   RT: "روبوتایپ",
+};
+
+const TRACK_TONE: Record<CertTrack, Tone> = {
+  UI: "violet",
+  UX: "ok",
+  QC: "info",
+  MENTOR: "warn",
+  RT: "neutral",
 };
 
 interface Props {
@@ -83,66 +110,56 @@ export default async function CertificatesPage({ searchParams }: Props) {
     return qs ? `/admin/certificates?${qs}` : "/admin/certificates";
   }
 
-  const inputCls =
-    "w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-2.5 font-body text-sm text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none focus:border-[var(--violet-deep)]/50 transition-colors";
-
   return (
-    <div className="min-h-screen bg-[var(--page)] py-10 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto">
-        {/* ── Header ── */}
-        <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
-          <div>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 font-body text-xs text-[var(--ink-4)] hover:text-[var(--ink-3)] transition-colors mb-2"
-            >
-              <ArrowRight size={13} />
-              برگشت به پنل
-            </Link>
-            <h1 className="font-body font-semibold text-[var(--ink)] text-xl flex items-center gap-2">
-              <Award size={18} className="text-[var(--ok)]" />
-              همهٔ گواهی‌ها
-            </h1>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="font-body text-sm text-[var(--ink-4)]">
-              {isFiltered ? (
-                <>
-                  <span className="text-[var(--ink)]">{toPersianDigits(total)}</span> نتیجه از{" "}
-                  {toPersianDigits(allCount)}
-                </>
-              ) : (
-                <>
-                  مجموع <span className="text-[var(--ink)]">{toPersianDigits(allCount)}</span>{" "}
-                  گواهی
-                </>
-              )}
-            </div>
-            <PanelThemeToggle />
-          </div>
-        </div>
+    <Page width="default">
+      <PageHeader
+        title="گواهی‌ها"
+        icon={Award}
+        accent="var(--ok)"
+        meta={
+          isFiltered ? (
+            <>
+              <span className="text-[var(--ink)]">{toPersianDigits(total)}</span> نتیجه از{" "}
+              {toPersianDigits(allCount)}
+            </>
+          ) : (
+            <>
+              <span className="text-[var(--ink)]">{toPersianDigits(allCount)}</span> گواهی
+            </>
+          )
+        }
+        description="تاریخ شروع، اتمام و صدور همین‌جا توی جدول قابل اصلاحه؛ کلیک کن، بنویس، برو بیرون. تاریخ‌ها میلادی‌ان چون سند انگلیسیه."
+        actions={
+          <ButtonLink href="/admin#issue" icon={Plus} variant="primary">
+            صدور گواهی
+          </ButtonLink>
+        }
+      />
 
-        {/* ── Filters ── */}
+      {/* ── فیلتر ── */}
+      <Toolbar>
         <form
           method="GET"
           action="/admin/certificates"
-          className="bg-[var(--card)] border border-[var(--line)] rounded-2xl p-4 mb-6 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-3"
+          className="grid grid-cols-1 sm:grid-cols-[1fr_11rem_7rem_auto] gap-2.5"
         >
           <div className="relative">
             <Search
               size={15}
+              aria-hidden
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--ink-4)] pointer-events-none"
             />
             <input
-              type="text"
+              type="search"
               name="q"
               defaultValue={q}
+              aria-label="نام دانشجو یا کد گواهی"
               placeholder="نام دانشجو یا کد گواهی"
-              className={`${inputCls} pr-10`}
+              className={`${field} pr-9`}
             />
           </div>
 
-          <select name="track" defaultValue={track ?? ""} className={inputCls}>
+          <select name="track" defaultValue={track ?? ""} aria-label="دوره" className={field}>
             <option value="">همهٔ دوره‌ها</option>
             <option value="UI">رابط کاربری</option>
             <option value="UX">تجربه کاربری</option>
@@ -157,114 +174,147 @@ export default async function CertificatesPage({ searchParams }: Props) {
             inputMode="numeric"
             dir="ltr"
             defaultValue={year}
+            aria-label="سال"
             placeholder="سال"
-            className={`${inputCls} sm:w-28 text-center`}
+            className={`${field} text-center`}
           />
 
           <div className="flex items-center gap-2">
-            <button
-              type="submit"
-              className="bg-[var(--violet-deep)] hover:bg-[#7c4ff0] text-white font-body font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
-            >
+            <Button type="submit" variant="primary" icon={Search}>
               جست‌وجو
-            </button>
+            </Button>
             {isFiltered && (
-              <Link
-                href="/admin/certificates"
-                className="font-body text-sm text-[var(--ink-3)] hover:text-[var(--ink)] px-3 py-2.5 transition-colors"
-              >
+              <ButtonLink href="/admin/certificates" variant="ghost">
                 پاک کردن
-              </Link>
+              </ButtonLink>
             )}
           </div>
         </form>
+      </Toolbar>
 
-        {/* ── List ── */}
-        <div className="bg-[var(--card)] border border-[var(--line)] rounded-2xl overflow-hidden">
-          {certs.length === 0 ? (
-            <div className="px-6 py-20 text-center">
-              <Award size={24} className="text-[var(--ink-faint)] mx-auto mb-3" />
-              <p className="font-body text-[var(--ink-4)] text-sm">
-                {isFiltered ? "چیزی با این فیلترها پیدا نشد" : "هنوز گواهی‌ای صادر نشده"}
-              </p>
-            </div>
-          ) : (
-            <div className="divide-y divide-[var(--line)]">
-              {certs.map((cert) => (
-                <div
-                  key={cert.id}
-                  className="px-5 py-3.5 flex items-center justify-between gap-3"
-                >
-                  <div className="min-w-0">
-                    <p className="font-body text-[var(--ink)] text-sm truncate">
-                      {cert.studentName}
-                    </p>
-                    <p className="font-body text-[var(--ink-4)] text-xs mt-0.5">
-                      {TRACK_LABEL[cert.track]}
-                      {cert.track === "QC"
-                        ? ` — ${COHORT_INFO[resolveCohort(cert.year, cert.startDate)].fa}`
-                        : cert.year
-                          ? ` — سال ${cert.year}`
-                          : ""}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-end flex-wrap gap-1.5">
-                    <CertificateStartDate id={cert.id} value={cert.startDate} />
-                    <CertificateStartDate id={cert.id} value={cert.endDate} field="endDate" />
-                    {/* با تاریخ اتمام، تاریخ صدور دیگه روی سند چاپ نمی‌شه */}
-                    {!cert.endDate.trim() && (
-                      <CertificateIssueDate id={cert.id} value={cert.createdAt.toISOString().slice(0, 10)} />
-                    )}
-                    <a
-                      href={`/certificate/${cert.code}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="دیدن گواهی"
-                      dir="ltr"
-                      className="font-mono text-xs text-[var(--violet)] hover:text-[var(--violet)] bg-[var(--page)] border border-[var(--line)] hover:border-[var(--violet-deep)]/50 rounded-lg px-2.5 py-1 tracking-widest transition-colors"
-                    >
-                      {cert.code}
-                    </a>
-                    <DeleteCertificateButton id={cert.id} name={cert.studentName} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* ── Pagination ── */}
-        {pages > 1 && (
-          <div className="flex items-center justify-between gap-4 mt-5 font-body text-sm">
-            {page > 1 ? (
-              <Link
-                href={pageHref(page - 1)}
-                className="text-[var(--ink-3)] hover:text-[var(--ink)] border border-[var(--line)] rounded-xl px-4 py-2 transition-colors"
-              >
-                قبلی
-              </Link>
-            ) : (
-              <span />
-            )}
-
-            <span className="text-[var(--ink-4)]">
-              صفحهٔ <span className="text-[var(--ink)]">{page}</span> از {pages}
-            </span>
-
-            {page < pages ? (
-              <Link
-                href={pageHref(page + 1)}
-                className="text-[var(--ink-3)] hover:text-[var(--ink)] border border-[var(--line)] rounded-xl px-4 py-2 transition-colors"
-              >
-                بعدی
-              </Link>
-            ) : (
-              <span />
-            )}
-          </div>
+      {/* ── جدول ── */}
+      <Card>
+        {certs.length === 0 ? (
+          <EmptyState
+            icon={Award}
+            title={isFiltered ? "چیزی با این فیلترها پیدا نشد" : "هنوز گواهی‌ای صادر نشده"}
+            action={
+              isFiltered ? (
+                <ButtonLink href="/admin/certificates" variant="secondary" size="sm">
+                  پاک کردن فیلترها
+                </ButtonLink>
+              ) : undefined
+            }
+          />
+        ) : (
+          <TableWrap sticky>
+            <table className={`${table} min-w-[820px]`}>
+              <thead>
+                <tr>
+                  <th className={th}>دانشجو</th>
+                  <th className={th}>دوره</th>
+                  <th className={`${th} !text-center`}>شروع</th>
+                  <th className={`${th} !text-center`}>اتمام</th>
+                  <th className={`${th} !text-center`}>صدور</th>
+                  <th className={th}>کد</th>
+                  <th className={`${th} w-12`}>
+                    <span className="sr-only">حذف</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {certs.map((cert) => (
+                  <tr key={cert.id} className={tr}>
+                    <td className={td}>
+                      <span className="block font-medium text-[var(--ink)] truncate max-w-[16rem]">
+                        {cert.studentName}
+                      </span>
+                      <span className="block text-xs text-[var(--ink-4)] mt-0.5">
+                        {cert.track === "QC"
+                          ? COHORT_INFO[resolveCohort(cert.year, cert.startDate)].fa
+                          : cert.year
+                            ? `سال ${toPersianDigits(cert.year)}`
+                            : "—"}
+                      </span>
+                    </td>
+                    <td className={td}>
+                      <Badge tone={TRACK_TONE[cert.track]}>{TRACK_LABEL[cert.track]}</Badge>
+                    </td>
+                    <td className={`${td} text-center`}>
+                      <CertificateStartDate id={cert.id} value={cert.startDate} />
+                    </td>
+                    <td className={`${td} text-center`}>
+                      <CertificateStartDate id={cert.id} value={cert.endDate} field="endDate" />
+                    </td>
+                    <td className={`${td} text-center`}>
+                      {/* با تاریخ اتمام، تاریخ صدور دیگه روی سند چاپ نمی‌شه */}
+                      {!cert.endDate.trim() ? (
+                        <CertificateIssueDate
+                          id={cert.id}
+                          value={cert.createdAt.toISOString().slice(0, 10)}
+                        />
+                      ) : (
+                        <span
+                          className="text-xs text-[var(--ink-faint)]"
+                          title="با تاریخ اتمام، تاریخ صدور روی سند چاپ نمی‌شه"
+                        >
+                          —
+                        </span>
+                      )}
+                    </td>
+                    <td className={td}>
+                      <a
+                        href={`/certificate/${cert.code}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="دیدن گواهی"
+                        dir="ltr"
+                        className={cn(
+                          "inline-flex items-center min-h-8 font-mono text-xs text-[var(--violet)] bg-[var(--page)] border border-[var(--line)] hover:border-[var(--violet)]/60 rounded-md px-2 tracking-wider transition-colors",
+                          focusRing,
+                        )}
+                      >
+                        {cert.code}
+                      </a>
+                    </td>
+                    <td className={`${td} text-left`}>
+                      <DeleteCertificateButton id={cert.id} name={cert.studentName} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableWrap>
         )}
-      </div>
-    </div>
+      </Card>
+
+      {/* ── صفحه‌بندی ── */}
+      {pages > 1 && (
+        <nav aria-label="صفحه‌بندی" className="flex items-center justify-between gap-4 font-body text-sm">
+          {page > 1 ? (
+            <Link href={pageHref(page - 1)} className={buttonClass("secondary", "md")}>
+              <ChevronRight size={16} aria-hidden />
+              قبلی
+            </Link>
+          ) : (
+            <span />
+          )}
+
+          <span className="text-[var(--ink-4)]">
+            صفحهٔ <span className="text-[var(--ink)]">{toPersianDigits(page)}</span> از{" "}
+            {toPersianDigits(pages)}
+          </span>
+
+          {page < pages ? (
+            <Link href={pageHref(page + 1)} className={buttonClass("secondary", "md")}>
+              بعدی
+              <ChevronLeft size={16} aria-hidden />
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )}
+    </Page>
   );
 }

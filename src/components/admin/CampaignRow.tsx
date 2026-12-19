@@ -6,12 +6,13 @@ import { Pencil, Trash2, Eye, EyeOff } from "lucide-react";
 import CampaignForm, { type CampaignCourseOption } from "@/components/admin/CampaignForm";
 import { campaignPhase, formatTehran, type CampaignInfo } from "@/lib/campaign";
 import { toPersianDigits } from "@/lib/persian-months";
+import { Badge, IconButton, type Tone } from "@/components/admin/ui";
 
-const PHASE = {
-  upcoming: { label: "در انتظار شروع", tone: "var(--info)" },
-  live: { label: "در جریان", tone: "var(--ok)" },
-  ended: { label: "تمام‌شده", tone: "var(--ink-4)" },
-} as const;
+const PHASE: Record<string, { label: string; tone: Tone }> = {
+  upcoming: { label: "در انتظار شروع", tone: "info" },
+  live: { label: "در جریان", tone: "ok" },
+  ended: { label: "تمام‌شده", tone: "neutral" },
+};
 
 export default function CampaignRow({
   campaign,
@@ -27,7 +28,9 @@ export default function CampaignRow({
   const [busy, setBusy] = useState(false);
 
   const phase = campaignPhase(campaign, now);
-  const p = campaign.active ? PHASE[phase] : { label: "خاموش", tone: "var(--ink-faint)" };
+  const p: { label: string; tone: Tone } = campaign.active
+    ? PHASE[phase]
+    : { label: "خاموش", tone: "neutral" };
   const discounted = courses.filter((c) => campaign.prices[c.id]);
 
   async function toggle() {
@@ -51,26 +54,23 @@ export default function CampaignRow({
 
   if (editing) {
     return (
-      <div className="px-5 sm:px-6 py-5">
+      <div className="px-4 sm:px-5 py-5 bg-[var(--card-raised)]/50">
+        <p className="font-body text-xs font-medium text-[var(--ink-3)] mb-4">
+          ویرایش «{campaign.title}»
+        </p>
         <CampaignForm courses={courses} initial={campaign} onDone={() => setEditing(false)} />
       </div>
     );
   }
 
-  const iconBtn =
-    "w-8 h-8 rounded-lg flex items-center justify-center text-[var(--ink-4)] hover:text-[var(--ink)] hover:bg-[var(--card-raised)] transition-colors disabled:opacity-40";
-
   return (
-    <div className="px-5 sm:px-6 py-4 flex items-start justify-between gap-4">
+    <div className="px-4 sm:px-5 py-4 flex items-start justify-between gap-4">
       <div className="min-w-0">
         <div className="flex items-center gap-2.5 flex-wrap mb-1">
           <span className="font-body font-semibold text-[var(--ink)] text-sm">{campaign.title}</span>
-          <span
-            className="text-[10px] font-body px-2 py-0.5 rounded-full"
-            style={{ color: p.tone, backgroundColor: `color-mix(in srgb, ${p.tone} 14%, transparent)` }}
-          >
+          <Badge tone={p.tone} dot>
             {p.label}
-          </span>
+          </Badge>
         </div>
         {campaign.subtitle && (
           <p className="font-body text-xs text-[var(--ink-3)] mb-1">{campaign.subtitle}</p>
@@ -92,43 +92,27 @@ export default function CampaignRow({
         </p>
         {campaign.seats && (
           <p className="font-body text-xs text-[var(--ink-4)] mt-1">
-            ظرفیت روبوتایپ: {toPersianDigits(campaign.seats.taken)} از {toPersianDigits(campaign.seats.cap)} نفر
+            ظرفیت روبوتایپ: {toPersianDigits(campaign.seats.taken)} از{" "}
+            {toPersianDigits(campaign.seats.cap)} نفر
             {campaign.seats.taken >= campaign.seats.cap && " — تکمیل"}
           </p>
         )}
       </div>
 
-      <div className="flex items-center gap-1 shrink-0">
-        <button
-          type="button"
+      <div className="flex items-center gap-0.5 shrink-0">
+        <IconButton
+          icon={campaign.active ? Eye : EyeOff}
           onClick={toggle}
           disabled={busy}
-          className={iconBtn}
-          title={campaign.active ? "خاموش کردن" : "روشن کردن"}
-          aria-label={campaign.active ? "خاموش کردن کمپین" : "روشن کردن کمپین"}
-        >
-          {campaign.active ? <Eye size={15} /> : <EyeOff size={15} />}
-        </button>
-        <button
-          type="button"
+          label={campaign.active ? "خاموش کردن کمپین" : "روشن کردن کمپین"}
+        />
+        <IconButton
+          icon={Pencil}
           onClick={() => setEditing(true)}
           disabled={busy}
-          className={iconBtn}
-          title="ویرایش"
-          aria-label="ویرایش کمپین"
-        >
-          <Pencil size={14} />
-        </button>
-        <button
-          type="button"
-          onClick={remove}
-          disabled={busy}
-          className={iconBtn + " hover:!text-[var(--danger)]"}
-          title="حذف"
-          aria-label="حذف کمپین"
-        >
-          <Trash2 size={14} />
-        </button>
+          label="ویرایش کمپین"
+        />
+        <IconButton icon={Trash2} onClick={remove} disabled={busy} label="حذف کمپین" tone="danger" />
       </div>
     </div>
   );

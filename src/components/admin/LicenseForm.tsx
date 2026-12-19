@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { KeyRound, User, Users, FileText, Download, AlertTriangle, Loader2 } from "lucide-react";
 import CopyButton from "@/components/admin/CopyButton";
 import { toLatinDigits, toPersianDigits } from "@/lib/persian-months";
+import { Button, IconLink, cn, field as fieldCls, focusRing, label as labelCls } from "@/components/admin/ui";
 
 export interface LicenseCourseOption {
   id: string;
@@ -88,8 +89,7 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
     return picked.length ? Math.min(...picked.map((c) => c.devices)) : null;
   }, [courses, selected]);
 
-  const field =
-    "w-full bg-[var(--page)] border border-[var(--line-strong)] rounded-xl px-3 py-2.5 font-body text-sm text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none focus:border-[var(--violet)] transition-colors";
+  const field = fieldCls;
 
   function toggle(id: string) {
     setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -163,25 +163,32 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
   return (
     <div className="space-y-5">
       <form onSubmit={submit} className="space-y-4">
-        <div className="inline-flex rounded-xl border border-[var(--line-strong)] p-1 gap-1">
+        <div
+          role="group"
+          aria-label="حالت ساخت"
+          className="inline-flex rounded-lg bg-[var(--card-raised)] border border-[var(--line)] p-1 gap-1"
+        >
           {(
             [
               ["single", "تکی", User],
               ["group", "گروهی", Users],
             ] as const
-          ).map(([m, label, Icon]) => (
+          ).map(([m, text, Icon]) => (
             <button
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-body text-sm transition-colors ${
+              aria-pressed={mode === m}
+              className={cn(
+                "inline-flex items-center gap-1.5 min-h-11 sm:min-h-8 rounded-md px-3.5 font-body text-sm font-medium transition-colors",
+                focusRing,
                 mode === m
-                  ? "bg-[var(--violet)]/15 text-[var(--ink)]"
-                  : "text-[var(--ink-4)] hover:text-[var(--ink-2)]"
-              }`}
+                  ? "bg-[var(--card)] text-[var(--ink)] shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
+                  : "text-[var(--ink-4)] hover:text-[var(--ink-2)]",
+              )}
             >
-              <Icon size={14} />
-              {label}
+              <Icon size={14} aria-hidden />
+              {text}
             </button>
           ))}
         </div>
@@ -189,7 +196,7 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
         {mode === "single" ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="block">
-              <span className="block font-body text-xs text-[var(--ink-3)] mb-1.5">
+              <span className={labelCls}>
                 اسم (همونی که توی نامه میاد)
               </span>
               <input
@@ -200,7 +207,7 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
               />
             </label>
             <label className="block">
-              <span className="block font-body text-xs text-[var(--ink-3)] mb-1.5">
+              <span className={labelCls}>
                 موبایل (واترمارک روی ویدیو)
               </span>
               <input
@@ -215,7 +222,7 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
           </div>
         ) : (
           <label className="block">
-            <span className="block font-body text-xs text-[var(--ink-3)] mb-1.5">
+            <span className={labelCls}>
               هر سطر یک نفر: اسم، موبایل — می‌تونی مستقیم از اکسل کپی کنی
             </span>
             <textarea
@@ -239,14 +246,14 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
         )}
 
         <fieldset>
-          <legend className="font-body text-xs text-[var(--ink-3)] mb-2">دوره‌های ثبت‌نامی</legend>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <legend className={labelCls}>دوره‌های ثبت‌نامی</legend>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2">
             {courses.map((c) => {
               const on = selected.includes(c.id);
               return (
                 <label
                   key={c.title}
-                  className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition-colors ${
+                  className={`flex items-center gap-2.5 min-h-11 rounded-lg border px-3 py-2 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--violet)] ${
                     c.disabled
                       ? "border-[var(--line)] opacity-50 cursor-not-allowed"
                       : on
@@ -279,7 +286,7 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
 
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_9rem] gap-3">
           <label className="block">
-            <span className="block font-body text-xs text-[var(--ink-3)] mb-1.5">
+            <span className={labelCls}>
               یادداشت (اختیاری، فقط برای خودت)
             </span>
             <input
@@ -290,7 +297,7 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
             />
           </label>
           <label className="block">
-            <span className="block font-body text-xs text-[var(--ink-3)] mb-1.5">تعداد دستگاه</span>
+            <span className={labelCls}>تعداد دستگاه</span>
             <input
               value={devices}
               onChange={(e) => setDevices(e.target.value)}
@@ -311,24 +318,28 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
           لایسنس آزمایشی (تست)
         </label>
 
-        {error && <p className="font-body text-sm text-[var(--danger)]">{error}</p>}
+        {error && (
+          <p role="alert" className="font-body text-sm text-[var(--danger)]">
+            {error}
+          </p>
+        )}
 
-        <button
-          type="submit"
-          disabled={busy}
-          className="inline-flex items-center gap-2 bg-[var(--violet-deep)] hover:bg-[var(--violet)] disabled:opacity-60 text-white font-body text-sm font-semibold rounded-xl px-5 py-2.5 transition-colors"
-        >
-          {busy ? <Loader2 size={15} className="animate-spin" /> : <KeyRound size={15} />}
+        <Button type="submit" variant="primary" disabled={busy} className="w-full sm:w-auto">
+          {busy ? (
+            <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden />
+          ) : (
+            <KeyRound size={16} aria-hidden />
+          )}
           {busy
             ? "در حال ساخت…"
             : mode === "group" && parsed.people.length > 0
               ? `ساخت ${toPersianDigits(parsed.people.length)} لایسنس`
               : "ساخت لایسنس"}
-        </button>
+        </Button>
       </form>
 
       {results.length > 0 && (
-        <div className="border border-[var(--line-strong)] rounded-2xl overflow-hidden">
+        <div role="status" className="border border-[var(--line)] rounded-lg overflow-hidden bg-[var(--card-raised)]/40">
           <p className="px-4 py-2.5 border-b border-[var(--line)] font-body text-xs text-[var(--ink-3)]">
             {toPersianDigits(okCount)} از {toPersianDigits(results.length)} ساخته شد
           </p>
@@ -358,29 +369,21 @@ export default function LicenseForm({ courses }: { courses: LicenseCourseOption[
                   )}
                 </div>
                 {r.status === "working" && (
-                  <Loader2 size={15} className="animate-spin text-[var(--ink-4)]" />
+                  <Loader2 size={15} className="animate-spin motion-reduce:animate-none text-[var(--ink-4)]" aria-label="در حال ساخت" />
                 )}
                 {r.status === "ok" && (
                   <div className="flex items-center gap-1.5">
                     <CopyButton value={r.key} label="کپی کلید" />
                     {r.id && (
                       <>
-                        <a
+                        <IconLink
                           href={letterHref(r.id)}
                           target="_blank"
                           rel="noopener"
-                          title="دیدن نامه"
-                          className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--line-strong)] text-[var(--ink-3)] hover:text-[var(--ink)] hover:border-[var(--violet)]/60 transition-colors"
-                        >
-                          <FileText size={14} />
-                        </a>
-                        <a
-                          href={`${letterHref(r.id)}?download=1`}
-                          title="دانلود نامه"
-                          className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--line-strong)] text-[var(--ink-3)] hover:text-[var(--ink)] hover:border-[var(--violet)]/60 transition-colors"
-                        >
-                          <Download size={14} />
-                        </a>
+                          icon={FileText}
+                          label="دیدن نامه"
+                        />
+                        <IconLink href={`${letterHref(r.id)}?download=1`} icon={Download} label="دانلود نامه" />
                       </>
                     )}
                   </div>

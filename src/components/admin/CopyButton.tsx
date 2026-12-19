@@ -22,9 +22,9 @@ export default function CopyButton({ value, label = "کپی" }: { value: string;
       onClick={copy}
       title={label}
       aria-label={label}
-      className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--line-strong)] text-[var(--ink-3)] hover:text-[var(--ink)] hover:border-[var(--violet)]/60 transition-colors"
+      className="shrink-0 inline-flex items-center justify-center size-11 sm:size-8 rounded-lg border border-[var(--line-strong)]/50 text-[var(--ink-4)] hover:text-[var(--ink)] hover:bg-[var(--card-raised)] hover:border-[var(--violet)]/60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--violet)]"
     >
-      {done ? <Check size={14} className="text-[var(--ok)]" /> : <Copy size={14} />}
+      {done ? <Check size={15} className="text-[var(--ok)]" aria-hidden /> : <Copy size={15} aria-hidden />}
     </button>
   );
 }

@@ -6,6 +6,7 @@ import { Megaphone, X } from "lucide-react";
 import { MAX_SEATS, fromTehranParts, toTehranParts, formatTehran, type CampaignInfo } from "@/lib/campaign";
 import { ROBOTYPE_CAMPAIGN_ID } from "@/lib/ai7-curriculum";
 import { PERSIAN_MONTHS, toLatinDigits, toPersianDigits } from "@/lib/persian-months";
+import { Button, field as fieldCls, label as labelCls } from "@/components/admin/ui";
 
 export interface CampaignCourseOption {
   id: string;
@@ -85,8 +86,7 @@ export default function CampaignForm({
   const startDate = useMemo(() => fieldToDate(start), [start]);
   const endDate = useMemo(() => fieldToDate(end), [end]);
 
-  const field =
-    "w-full bg-[var(--page)] border border-[var(--line-strong)] rounded-xl px-3 py-2.5 font-body text-sm text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none focus:border-[var(--violet)] transition-colors";
+  const field = fieldCls;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -157,7 +157,7 @@ export default function CampaignForm({
   ) {
     return (
       <fieldset>
-        <legend className="font-body text-xs text-[var(--ink-3)] mb-2">{label}</legend>
+        <legend className={labelCls}>{label}</legend>
         <div className="grid grid-cols-[1fr_1.6fr_1.2fr_1.3fr] gap-2">
           <input
             inputMode="numeric"
@@ -211,7 +211,7 @@ export default function CampaignForm({
     <form onSubmit={submit} className="space-y-5">
       <div className="grid sm:grid-cols-2 gap-3">
         <label className="block">
-          <span className="font-body text-xs text-[var(--ink-3)] mb-2 block">عنوان روی بنر</span>
+          <span className={labelCls}>عنوان روی بنر</span>
           <input
             required
             value={title}
@@ -221,13 +221,13 @@ export default function CampaignForm({
           />
         </label>
         <label className="block">
-          <span className="font-body text-xs text-[var(--ink-3)] mb-2 block">
+          <span className={labelCls}>
             توضیح کوتاه <span className="text-[var(--ink-4)]">(اختیاری)</span>
           </span>
           <input
             value={subtitle}
             onChange={(e) => setSubtitle(e.target.value)}
-            placeholder="مثلاً تا ۴۰٪ تخفیف روی دوره‌های آفلاین"
+            placeholder="مثلاً تا ۴۰٪ تخفیف روی دوره‌های ویدیویی"
             className={field}
           />
         </label>
@@ -239,12 +239,12 @@ export default function CampaignForm({
       </div>
 
       <div>
-        <p className="font-body text-xs text-[var(--ink-3)] mb-1">قیمت دوره‌ها در کمپین</p>
+        <p className="font-body text-xs font-medium text-[var(--ink-3)] mb-1">قیمت دوره‌ها در کمپین</p>
         <p className="font-body text-[11px] text-[var(--ink-4)] mb-3 leading-5">
           خالی یعنی اون دوره توی کمپین تخفیف نداره. قیمت کمپینی فقط از لحظهٔ شروع
           تا پایان روی سایت می‌شینه و قیمت قبلی خط‌خورده کنارش نشون داده می‌شه.
         </p>
-        <div className="divide-y divide-[var(--line)] border border-[var(--line)] rounded-xl overflow-hidden">
+        <div className="divide-y divide-[var(--line)] border border-[var(--line)] rounded-lg overflow-hidden bg-[var(--card)]">
           {courses.map((c) => {
             const n = parseToman(prices[c.id] ?? "");
             const pct = n && n < c.price ? Math.round((1 - n / c.price) * 100) : 0;
@@ -285,7 +285,7 @@ export default function CampaignForm({
       </div>
 
       <div>
-        <p className="font-body text-xs text-[var(--ink-3)] mb-1">
+        <p className="font-body text-xs font-medium text-[var(--ink-3)] mb-1">
           ظرفیت روبوتایپ <span className="text-[var(--ink-4)]">(اختیاری)</span>
         </p>
         <p className="font-body text-[11px] text-[var(--ink-4)] mb-3 leading-5">
@@ -317,26 +317,20 @@ export default function CampaignForm({
         </div>
       </div>
 
-      {error && <p className="font-body text-sm text-[var(--warn)]">{error}</p>}
+      {error && (
+        <p role="alert" className="font-body text-sm text-[var(--warn)]">
+          {error}
+        </p>
+      )}
 
-      <div className="flex items-center gap-2">
-        <button
-          type="submit"
-          disabled={busy}
-          className="inline-flex items-center gap-2 bg-[var(--violet-deep)] hover:opacity-90 disabled:opacity-50 text-white font-body text-sm rounded-xl px-5 py-2.5 transition-opacity"
-        >
-          <Megaphone size={15} />
+      <div className="flex items-center gap-2 pt-1">
+        <Button type="submit" variant="primary" icon={Megaphone} disabled={busy}>
           {busy ? "در حال ذخیره…" : initial ? "ذخیرهٔ تغییرات" : "ساخت کمپین"}
-        </button>
+        </Button>
         {onDone && (
-          <button
-            type="button"
-            onClick={onDone}
-            className="inline-flex items-center gap-1.5 font-body text-sm text-[var(--ink-3)] hover:text-[var(--ink)] px-3 py-2.5"
-          >
-            <X size={14} />
+          <Button variant="ghost" icon={X} onClick={onDone}>
             انصراف
-          </button>
+          </Button>
         )}
       </div>
     </form>

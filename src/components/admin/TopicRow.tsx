@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, EyeOff, Star, Trash2, X } from "lucide-react";
+import { EyeOff, Star, Trash2 } from "lucide-react";
+import { Badge, IconButton, cellField } from "@/components/admin/ui";
+import ConfirmDelete from "@/components/admin/ConfirmDelete";
 
 type Topic = {
   id: string;
@@ -70,56 +72,52 @@ export default function TopicRow({ topic }: { topic: Topic }) {
     }
   }
 
-  const cell =
-    "w-full bg-transparent border border-transparent hover:border-[var(--line-strong)]/60 focus:border-[var(--violet)] focus:bg-[var(--page)] rounded-lg px-2.5 py-1.5 font-body text-sm text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none transition-colors";
+
+  const c = "border-b border-[var(--line)] py-2";
 
   return (
-    <tr
-      className={`border-b border-[var(--line)] hover:bg-[var(--card-raised)]/60 transition-colors ${
-        topic.active ? "" : "opacity-50"
-      }`}
-    >
-      <td className="px-2 py-1.5 w-9">
-        <button
-          type="button"
+    <tr className={`transition-colors hover:bg-[var(--card-raised)]/60 ${topic.active ? "" : "opacity-55"}`}>
+      <td className={`${c} px-1.5 w-11`}>
+        <IconButton
+          icon={Star}
           onClick={() => patch({ recommended: !topic.recommended })}
           disabled={saving}
-          title={topic.recommended ? "از پیشنهادی‌ها بردار" : "پیشنهادی کن"}
-          className={`p-1.5 rounded-lg transition-colors disabled:opacity-50 ${
-            topic.recommended
-              ? "text-[var(--warn)]"
-              : "text-[var(--ink-faint)] hover:text-[var(--ink-3)]"
-          }`}
-        >
-          <Star size={14} fill={topic.recommended ? "currentColor" : "none"} />
-        </button>
+          aria-pressed={topic.recommended}
+          label={topic.recommended ? "از پیشنهادی‌ها بردار" : "پیشنهادی کن"}
+          tone={topic.recommended ? "active" : "default"}
+          className={topic.recommended ? "[&>svg]:fill-current" : ""}
+        />
       </td>
 
-      <td className="px-1 py-1.5 min-w-[240px]">
+      <td className={`${c} px-1.5 min-w-[240px]`}>
         <input
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           onBlur={() => title.trim() !== topic.title && patch({ title })}
           disabled={saving}
-          className={cell}
+          aria-label="عنوان موضوع"
+          className={cellField}
         />
       </td>
 
-      <td className="px-3 py-1.5 whitespace-nowrap">
-        <span className="font-body text-xs text-[var(--ink-3)]">
-          {topic.category || "—"}
-        </span>
+      <td className={`${c} px-3 whitespace-nowrap`}>
+        {topic.category ? (
+          <Badge tone="neutral">{topic.category}</Badge>
+        ) : (
+          <span className="font-body text-xs text-[var(--ink-faint)]">—</span>
+        )}
       </td>
 
-      <td className="px-1 py-1.5 w-28">
+      <td className={`${c} px-1.5 w-28`}>
         {/* مقدار ناشناخته را به فهرست اضافه می‌کنیم تا select بی‌صدا نندازتش
             روی گزینهٔ اول و خرابیِ داده پنهان نمونه */}
         <select
           value={topic.difficulty}
           onChange={(e) => patch({ difficulty: e.target.value })}
           disabled={saving}
-          className={`${cell} cursor-pointer ${
+          aria-label="درجهٔ سختی"
+          className={`${cellField} cursor-pointer ${
             DIFFICULTIES.includes(topic.difficulty)
               ? ""
               : "border-[var(--danger)]/60 text-[var(--danger)]"
@@ -136,65 +134,42 @@ export default function TopicRow({ topic }: { topic: Topic }) {
         </select>
       </td>
 
-      <td className="px-1 py-1.5 min-w-[220px]">
+      <td className={`${c} px-1.5 min-w-[220px]`}>
         <input
           type="text"
           value={detail}
           onChange={(e) => setDetail(e.target.value)}
           onBlur={() => detail.trim() !== topic.detail && patch({ detail })}
           disabled={saving}
+          aria-label="توضیح موضوع"
           placeholder="بدون توضیح"
-          className={cell}
+          className={cellField}
         />
       </td>
 
-      <td className="px-3 py-1.5 w-24 text-left whitespace-nowrap">
+      <td className={`${c} px-3 w-28 text-left whitespace-nowrap`}>
         {error ? (
-          <span className="font-body text-xs text-[var(--danger)]">{error}</span>
+          <span role="alert" className="font-body text-xs text-[var(--danger)]">
+            {error}
+          </span>
         ) : confirming ? (
-          <div className="flex items-center gap-1 justify-end">
-            <button
-              type="button"
-              onClick={handleDelete}
-              disabled={saving}
-              title="بله، حذف کن"
-              className="text-[var(--danger)] disabled:opacity-50 p-1.5 rounded-lg border border-[var(--danger)]/30 transition-colors"
-            >
-              <Check size={13} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setConfirming(false)}
-              disabled={saving}
-              title="بی‌خیال"
-              className="text-[var(--ink-3)] hover:text-[var(--ink)] disabled:opacity-50 p-1.5 rounded-lg border border-[var(--line)] transition-colors"
-            >
-              <X size={13} />
-            </button>
-          </div>
+          <ConfirmDelete onConfirm={handleDelete} onCancel={() => setConfirming(false)} busy={saving} />
         ) : (
           <div className="flex items-center gap-0.5 justify-end">
-            <button
-              type="button"
+            <IconButton
+              icon={EyeOff}
               onClick={() => patch({ active: !topic.active })}
               disabled={saving}
-              title={topic.active ? "از فرم پنهانش کن" : "دوباره نشونش بده"}
-              className={`p-1.5 rounded-lg transition-colors ${
-                topic.active
-                  ? "text-[var(--ink-faint)] hover:text-[var(--ink-3)]"
-                  : "text-[var(--warn)]"
-              }`}
-            >
-              <EyeOff size={13} />
-            </button>
-            <button
-              type="button"
+              aria-pressed={!topic.active}
+              label={topic.active ? "از فرم پنهانش کن" : "دوباره نشونش بده"}
+              tone={topic.active ? "default" : "active"}
+            />
+            <IconButton
+              icon={Trash2}
+              tone="danger"
               onClick={() => setConfirming(true)}
-              title={`حذف ${topic.title}`}
-              className="text-[var(--ink-faint)] hover:text-[var(--danger)] p-1.5 rounded-lg transition-colors"
-            >
-              <Trash2 size={13} />
-            </button>
+              label={`حذف ${topic.title}`}
+            />
           </div>
         )}
       </td>

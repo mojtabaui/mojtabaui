@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Award, Check, Copy, FileText, Users, User } from "lucide-react";
 import { COHORT_INFO, QC_COHORTS, type QcCohort } from "@/lib/quadcamp";
+import { Button, ButtonLink, Card, cn, field, focusRing, hint, label } from "@/components/admin/ui";
+import { toPersianDigits } from "@/lib/persian-months";
 
 type Track = "UI" | "UX" | "QC" | "MENTOR" | "RT";
 type Mode = "single" | "bulk";
@@ -156,21 +158,23 @@ export default function CertificateForm() {
     setCopiedAll(true);
   }
 
-  const inputCls =
-    "w-full bg-[var(--page)] border border-[var(--line)] rounded-xl px-4 py-3 font-body text-sm text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none focus:border-[var(--violet-deep)]/50 transition-colors";
+  const inputCls = field;
 
   const tabCls = (active: boolean) =>
-    `flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-body text-xs transition-colors ${
+    cn(
+      "flex items-center gap-1.5 min-h-11 sm:min-h-8 px-3 rounded-md font-body text-xs font-medium transition-colors",
+      focusRing,
       active
-        ? "bg-[var(--violet-deep)] text-white"
-        : "text-[var(--ink-3)] hover:text-[var(--ink)] border border-[var(--line)]"
-    }`;
+        ? "bg-[var(--card)] text-[var(--ink)] shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
+        : "text-[var(--ink-4)] hover:text-[var(--ink)]",
+    );
+  const labelCls = label;
 
   /** فیلدهای دوره و سال و تاریخ — بین دو حالت مشترکه */
   const sharedFields = (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
-        <label className="block font-body text-sm text-[var(--ink-3)] mb-1.5">دوره</label>
+        <label className={labelCls}>دوره</label>
         <select
           value={track}
           onChange={(e) => setTrack(e.target.value as Track)}
@@ -185,7 +189,7 @@ export default function CertificateForm() {
       </div>
       {isQC && (
         <div>
-          <label className="block font-body text-sm text-[var(--ink-3)] mb-1.5">ترم</label>
+          <label className={labelCls}>ترم</label>
           <select
             value={cohort}
             onChange={(e) => setCohort(e.target.value as QcCohort)}
@@ -204,7 +208,7 @@ export default function CertificateForm() {
       )}
       {!isQC && !noYear && (
         <div>
-          <label className="block font-body text-sm text-[var(--ink-3)] mb-1.5">سال</label>
+          <label className={labelCls}>سال</label>
           <input
             type="text"
             inputMode="numeric"
@@ -217,7 +221,7 @@ export default function CertificateForm() {
         </div>
       )}
       <div>
-        <label className="block font-body text-sm text-[var(--ink-3)] mb-1.5">
+        <label className={labelCls}>
           {isMentor ? "شروع همکاری" : "تاریخ شروع"}{" "}
           <span className="text-[var(--ink-4)]">(اختیاری · میلادی)</span>
         </label>
@@ -231,12 +235,12 @@ export default function CertificateForm() {
         />
         {/* عین همین رشته زیر تیتر Start date روی سند چاپ می‌شه، و سند
             کاملاً انگلیسیه — پس شمسی اینجا وارد نکن */}
-        <p className="mt-1.5 font-body text-xs text-[var(--ink-4)] leading-6">
+        <p className={hint}>
           همین‌طور که بنویسی روی گواهی چاپ می‌شه. سند انگلیسیه، پس میلادی بنویس.
         </p>
       </div>
       <div>
-        <label className="block font-body text-sm text-[var(--ink-3)] mb-1.5">
+        <label className={labelCls}>
           {isMentor ? "پایان همکاری" : "تاریخ اتمام دوره"}{" "}
           <span className="text-[var(--ink-4)]">(اختیاری · میلادی)</span>
         </label>
@@ -253,58 +257,81 @@ export default function CertificateForm() {
   );
 
   return (
-    <div className="bg-[var(--card)] border border-[var(--line)] rounded-2xl overflow-hidden">
-      <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between gap-4">
+    <Card>
+      <div className="px-4 sm:px-5 py-3.5 border-b border-[var(--line)] flex items-center justify-between gap-4 flex-wrap">
         <h2 className="font-body font-semibold text-[var(--ink)] text-sm flex items-center gap-2">
-          <Award size={15} className="text-[var(--ok)]" />
+          <span
+            className="grid place-items-center size-7 rounded-md shrink-0 text-[var(--ok)]"
+            style={{ backgroundColor: "color-mix(in srgb, var(--ok) 13%, transparent)" }}
+          >
+            <Award size={14} aria-hidden />
+          </span>
           صدور گواهینامه
         </h2>
-        <div className="flex items-center gap-2">
-          <button type="button" onClick={() => switchMode("single")} className={tabCls(mode === "single")}>
-            <User size={13} />
+        <div
+          role="group"
+          aria-label="حالت صدور"
+          className="inline-flex items-center gap-1 rounded-lg bg-[var(--card-raised)] border border-[var(--line)] p-1"
+        >
+          <button
+            type="button"
+            onClick={() => switchMode("single")}
+            aria-pressed={mode === "single"}
+            className={tabCls(mode === "single")}
+          >
+            <User size={13} aria-hidden />
             تکی
           </button>
-          <button type="button" onClick={() => switchMode("bulk")} className={tabCls(mode === "bulk")}>
-            <Users size={13} />
+          <button
+            type="button"
+            onClick={() => switchMode("bulk")}
+            aria-pressed={mode === "bulk"}
+            className={tabCls(mode === "bulk")}
+          >
+            <Users size={13} aria-hidden />
             گروهی
           </button>
         </div>
       </div>
 
-      <div className="p-6">
+      <div className="px-4 sm:px-5 py-5">
         {/* ── نتیجهٔ حالت تکی ── */}
         {mode === "single" && created && (
-          <div className="mb-5 bg-[var(--ok)]/10 border border-[var(--ok)]/20 rounded-xl px-4 py-4">
-            <p className="font-body text-[var(--ok)] text-sm mb-2">
-              گواهی «{created.name}» صادر شد ✓
+          <div
+            role="status"
+            className="mb-5 bg-[var(--ok)]/10 border border-[var(--ok)]/25 rounded-lg px-4 py-3.5"
+          >
+            <p className="font-body text-[var(--ok)] text-sm font-medium mb-2.5">
+              گواهی «{created.name}» صادر شد
             </p>
             <div className="flex items-center gap-2 flex-wrap">
               <code
                 dir="ltr"
-                className="font-mono text-lg text-[var(--ink)] bg-[var(--page)] border border-[var(--line)] rounded-lg px-3 py-1.5 tracking-widest"
+                className="font-mono text-base text-[var(--ink)] bg-[var(--page)] border border-[var(--line)] rounded-md px-3 py-1.5 tracking-widest"
               >
                 {created.code}
               </code>
-              <button
-                type="button"
+              <Button
+                size="sm"
+                variant="secondary"
+                icon={copied ? Check : Copy}
                 onClick={() => {
                   navigator.clipboard.writeText(created.code);
                   setCopied(true);
                 }}
-                className="flex items-center gap-1.5 text-xs font-body text-[var(--ink-3)] hover:text-[var(--ink)] border border-[var(--line)] rounded-lg px-3 py-2 transition-colors"
               >
-                {copied ? <Check size={13} /> : <Copy size={13} />}
                 {copied ? "کپی شد" : "کپی کد"}
-              </button>
-              <a
+              </Button>
+              <ButtonLink
                 href={`/certificate/${created.code}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs font-body font-semibold text-white bg-[var(--violet-deep)] hover:bg-[#7c4ff0] rounded-lg px-3 py-2 transition-colors"
+                size="sm"
+                variant="primary"
+                icon={FileText}
               >
-                <FileText size={13} />
                 دیدن و دانلود گواهی
-              </a>
+              </ButtonLink>
             </div>
           </div>
         )}
@@ -312,34 +339,32 @@ export default function CertificateForm() {
         {/* ── نتیجهٔ حالت گروهی ── */}
         {mode === "bulk" && result && (
           <div className="mb-5 space-y-3">
-            <div className="bg-[var(--ok)]/10 border border-[var(--ok)]/20 rounded-xl px-4 py-3 flex items-center justify-between gap-4 flex-wrap">
-              <p className="font-body text-[var(--ok)] text-sm">
-                {result.created.length} گواهی صادر شد
+            <div
+              role="status"
+              className="bg-[var(--ok)]/10 border border-[var(--ok)]/25 rounded-lg px-4 py-2.5 flex items-center justify-between gap-4 flex-wrap"
+            >
+              <p className="font-body text-[var(--ok)] text-sm font-medium">
+                {toPersianDigits(result.created.length)} گواهی صادر شد
                 {result.skipped.length > 0 && (
-                  <span className="text-[var(--ink-3)]">
+                  <span className="text-[var(--ink-3)] font-normal">
                     {" "}
-                    · {result.skipped.length} نفر قبلاً گواهی داشتن
+                    · {toPersianDigits(result.skipped.length)} نفر قبلاً گواهی داشتن
                   </span>
                 )}
               </p>
-              <button
-                type="button"
-                onClick={copyAll}
-                className="flex items-center gap-1.5 text-xs font-body text-[var(--ink-3)] hover:text-[var(--ink)] border border-[var(--line)] rounded-lg px-3 py-2 transition-colors"
-              >
-                {copiedAll ? <Check size={13} /> : <Copy size={13} />}
+              <Button size="sm" variant="secondary" icon={copiedAll ? Check : Copy} onClick={copyAll}>
                 {copiedAll ? "کپی شد" : "کپی همه (نام و کد)"}
-              </button>
+              </Button>
             </div>
 
             {result.duplicatesInList.length > 0 && (
-              <p className="font-body text-xs text-amber-300/90 bg-[var(--warn)]/10 border border-[var(--warn)]/20 rounded-xl px-4 py-2.5">
+              <p className="font-body text-xs text-[var(--warn)] bg-[var(--warn)]/10 border border-[var(--warn)]/25 rounded-lg px-4 py-2.5 leading-6">
                 این اسم‌ها توی فهرست تکراری بودن و یک بار حساب شدن:{" "}
                 {result.duplicatesInList.join("، ")}
               </p>
             )}
 
-            <div className="border border-[var(--line)] rounded-xl overflow-hidden max-h-72 overflow-y-auto">
+            <div className="border border-[var(--line)] rounded-lg overflow-hidden max-h-72 overflow-y-auto">
               <table className="w-full font-body text-sm">
                 <tbody>
                   {result.created.map((r) => (
@@ -355,7 +380,7 @@ export default function CertificateForm() {
                           href={`/certificate/${r.code}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs text-[var(--ink-3)] hover:text-[var(--ink)] transition-colors"
+                          className="text-xs text-[var(--violet)] hover:underline underline-offset-4"
                         >
                           دیدن
                         </a>
@@ -383,8 +408,11 @@ export default function CertificateForm() {
         {mode === "single" && (
           <form onSubmit={handleSingle} className="space-y-4">
             <div>
-              <label className="block font-body text-sm text-[var(--ink-3)] mb-1.5">{isMentor ? "نام منتور" : "نام دانشجو"}</label>
+              <label htmlFor="cert-name" className={labelCls}>
+                {isMentor ? "نام منتور" : "نام دانشجو"}
+              </label>
               <input
+                id="cert-name"
                 type="text"
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
@@ -395,7 +423,7 @@ export default function CertificateForm() {
 
             {sharedFields}
 
-            <div className="flex items-center justify-between gap-4 pt-1">
+            <div className="flex items-center justify-between gap-4 pt-1 flex-wrap">
               <div className="font-body text-xs text-[var(--ink-4)]">
                 کد بعدی:{" "}
                 {nextCode ? (
@@ -406,16 +434,16 @@ export default function CertificateForm() {
                   <span className="text-[var(--ink-4)]">—</span>
                 )}
               </div>
-              <button
-                type="submit"
-                disabled={loading}
-                className="bg-[var(--violet-deep)] hover:bg-[#7c4ff0] disabled:opacity-60 disabled:cursor-not-allowed text-white font-body font-semibold text-sm px-6 py-2.5 rounded-xl transition-colors"
-              >
+              <Button type="submit" variant="primary" icon={Award} disabled={loading}>
                 {loading ? "در حال صدور..." : "صدور گواهی"}
-              </button>
+              </Button>
             </div>
 
-            {error && <p className="text-[var(--danger)] text-xs font-body">{error}</p>}
+            {error && (
+              <p role="alert" className="text-[var(--danger)] text-xs font-body">
+                {error}
+              </p>
+            )}
           </form>
         )}
 
@@ -423,17 +451,18 @@ export default function CertificateForm() {
         {mode === "bulk" && (
           <form onSubmit={handleBulk} className="space-y-4">
             <div>
-              <label className="block font-body text-sm text-[var(--ink-3)] mb-1.5">
-                فهرست اسم‌ها <span className="text-[var(--ink-4)]">(هر نفر یک خط)</span>
+              <label htmlFor="cert-names" className={labelCls}>
+                فهرست اسم‌ها <span className="text-[var(--ink-4)] font-normal">(هر نفر یک خط)</span>
               </label>
               <textarea
+                id="cert-names"
                 value={namesRaw}
                 onChange={(e) => setNamesRaw(e.target.value)}
                 rows={8}
                 placeholder={"زهرا اویسی\nعلی رضایی\nمریم کریمی"}
                 className={`${inputCls} resize-y leading-7`}
               />
-              <p className="mt-1.5 font-body text-xs text-[var(--ink-4)]">
+              <p className={hint}>
                 مستقیم از اکسل هم می‌تونی کپی کنی — ستون اول برداشته می‌شه و شمارهٔ ردیف حذف.
               </p>
             </div>
@@ -444,7 +473,7 @@ export default function CertificateForm() {
               <div className="font-body text-xs text-[var(--ink-4)]">
                 {parsed.length > 0 ? (
                   <>
-                    <span className="text-[var(--ink-3)]">{parsed.length} نفر</span>
+                    <span className="text-[var(--ink-3)]">{toPersianDigits(parsed.length)} نفر</span>
                     {nextCode && (
                       <>
                         {" "}
@@ -459,19 +488,26 @@ export default function CertificateForm() {
                   "فهرست خالیه"
                 )}
               </div>
-              <button
+              <Button
                 type="submit"
+                variant="primary"
+                icon={Users}
                 disabled={loading || parsed.length === 0}
-                className="bg-[var(--violet-deep)] hover:bg-[#7c4ff0] disabled:opacity-60 disabled:cursor-not-allowed text-white font-body font-semibold text-sm px-6 py-2.5 rounded-xl transition-colors"
               >
-                {loading ? "در حال صدور..." : `صدور ${parsed.length || ""} گواهی`}
-              </button>
+                {loading
+                  ? "در حال صدور..."
+                  : `صدور ${parsed.length ? toPersianDigits(parsed.length) : ""} گواهی`}
+              </Button>
             </div>
 
-            {error && <p className="text-[var(--danger)] text-xs font-body">{error}</p>}
+            {error && (
+              <p role="alert" className="text-[var(--danger)] text-xs font-body">
+                {error}
+              </p>
+            )}
           </form>
         )}
       </div>
-    </div>
+    </Card>
   );
 }

@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
-import { ArrowRight, Megaphone, Plus } from "lucide-react";
+import { Megaphone, Plus } from "lucide-react";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { courses } from "@/lib/mock-data";
@@ -10,8 +9,17 @@ import { normalizePrices } from "@/lib/campaign.server";
 import { seatsFromPrices, type CampaignInfo } from "@/lib/campaign";
 import CampaignForm from "@/components/admin/CampaignForm";
 import CampaignRow from "@/components/admin/CampaignRow";
-import PanelThemeToggle from "@/components/admin/PanelThemeToggle";
-import { Section, Empty } from "@/components/admin/Section";
+import {
+  Alert,
+  Card,
+  CardBody,
+  CardHeader,
+  Code,
+  EmptyState,
+  List,
+  Page,
+  PageHeader,
+} from "@/components/admin/ui";
 import { toPersianDigits } from "@/lib/persian-months";
 
 export const dynamic = "force-dynamic";
@@ -49,64 +57,51 @@ export default async function CampaignsPage() {
   const now = Date.now();
 
   return (
-    <div className="min-h-screen bg-[var(--page)] py-10 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto space-y-6">
-        <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 font-body text-xs text-[var(--ink-4)] hover:text-[var(--ink-3)] transition-colors mb-2"
-            >
-              <ArrowRight size={13} />
-              برگشت به پنل
-            </Link>
-            <h1 className="font-body font-semibold text-[var(--ink)] text-xl flex items-center gap-2">
-              <Megaphone size={19} className="text-[var(--danger)]" />
-              کمپین‌ها
-            </h1>
-            <p className="font-body text-xs text-[var(--ink-4)] mt-1.5 leading-6">
-              قبل از شروع، بالای صفحهٔ اصلی بنری میاد که تا شروع کمپین می‌شمره.
-              <br />
-              از لحظهٔ شروع، شمارش تا پایان کمپین ادامه پیدا می‌کنه و قیمت‌های کمپینی روی
-              کارت‌ها و صفحهٔ دوره‌ها می‌شینن.
-            </p>
-          </div>
-          <PanelThemeToggle />
-        </div>
+    <Page width="narrow">
+      <PageHeader
+        title="کمپین‌ها"
+        icon={Megaphone}
+        accent="var(--danger)"
+        meta={`${toPersianDigits(list.length)} کمپین`}
+        description={
+          <>
+            قبل از شروع، بالای صفحهٔ اصلی بنری میاد که تا شروع کمپین می‌شمره. از لحظهٔ شروع،
+            شمارش تا پایان کمپین ادامه پیدا می‌کنه و قیمت‌های کمپینی روی کارت‌ها و صفحهٔ
+            دوره‌ها می‌شینن.
+          </>
+        }
+      />
 
-        {dbError && (
-          <div className="border border-[var(--warn)]/40 bg-[var(--warn)]/10 rounded-2xl px-5 py-4 font-body text-sm text-[var(--ink-2)] leading-7">
-            جدول کمپین‌ها توی دیتابیس پیدا نشد. یک بار{" "}
-            <code dir="ltr" className="font-mono text-xs bg-[var(--page)] px-1.5 py-0.5 rounded">
-              npx prisma db push
-            </code>{" "}
-            لازمه.
-          </div>
+      {dbError && (
+        <Alert tone="warn" title="جدول کمپین‌ها توی دیتابیس پیدا نشد">
+          یک بار <Code>npx prisma db push</Code> لازمه.
+        </Alert>
+      )}
+
+      <Card>
+        <CardHeader title="همهٔ کمپین‌ها" icon={Megaphone} accent="var(--danger)" />
+        {list.length === 0 ? (
+          <EmptyState
+            icon={Megaphone}
+            title="هنوز کمپینی ساخته نشده"
+            description="از فرم پایین اولین کمپین رو بساز."
+            compact
+          />
+        ) : (
+          <List>
+            {list.map((c) => (
+              <CampaignRow key={c.id} campaign={c} courses={options} now={now} />
+            ))}
+          </List>
         )}
+      </Card>
 
-        <Section title="کمپین تازه" icon={Plus} accent="var(--violet)">
-          <div className="px-5 sm:px-6 py-5">
-            <CampaignForm courses={options} />
-          </div>
-        </Section>
-
-        <Section
-          title="همهٔ کمپین‌ها"
-          icon={Megaphone}
-          accent="var(--danger)"
-          meta={`${toPersianDigits(list.length)} کمپین`}
-        >
-          {list.length === 0 ? (
-            <Empty icon={Megaphone}>هنوز کمپینی ساخته نشده</Empty>
-          ) : (
-            <div className="divide-y divide-[var(--line)]">
-              {list.map((c) => (
-                <CampaignRow key={c.id} campaign={c} courses={options} now={now} />
-              ))}
-            </div>
-          )}
-        </Section>
-      </div>
-    </div>
+      <Card>
+        <CardHeader title="کمپین تازه" icon={Plus} accent="var(--violet)" />
+        <CardBody className="py-5">
+          <CampaignForm courses={options} />
+        </CardBody>
+      </Card>
+    </Page>
   );
 }

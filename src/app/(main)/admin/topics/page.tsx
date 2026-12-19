@@ -2,12 +2,27 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { Prisma, type ProjectTrack } from "@prisma/client";
-import { ArrowRight, Lightbulb, Search } from "lucide-react";
+import { Eye, Lightbulb, ListFilter, Search, Star } from "lucide-react";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import TopicRow from "@/components/admin/TopicRow";
 import AddTopicForm from "@/components/admin/AddTopicForm";
-import PanelThemeToggle from "@/components/admin/PanelThemeToggle";
+import {
+  Button,
+  ButtonLink,
+  Card,
+  EmptyState,
+  Page,
+  PageHeader,
+  StatCard,
+  StatGrid,
+  TableWrap,
+  Toolbar,
+  chip,
+  field,
+  table,
+  th,
+} from "@/components/admin/ui";
 import { toPersianDigits } from "@/lib/persian-months";
 
 export const dynamic = "force-dynamic";
@@ -54,100 +69,67 @@ export default async function TopicsPage({ searchParams }: Props) {
   const shown = topics.filter((t) => t.active).length;
   const recommended = topics.filter((t) => t.recommended && t.active).length;
 
-  const inputCls =
-    "w-full bg-[var(--page)] border border-[var(--line-strong)] rounded-xl px-4 py-2.5 font-body text-sm text-[var(--ink)] placeholder:text-[var(--ink-4)] focus:outline-none focus:border-[var(--violet)] transition-colors";
-
-  const tabCls = (t: string) =>
-    `px-4 py-2 rounded-xl font-body text-sm transition-colors ${
-      track === t
-        ? "bg-[var(--violet-deep)] text-white"
-        : "bg-[var(--card)] border border-[var(--line)] text-[var(--ink-3)] hover:text-[var(--ink)]"
-    }`;
-
   return (
-    <div className="min-h-screen bg-[var(--page)] py-10 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        {/* ── سربرگ ── */}
-        <div className="flex items-start justify-between gap-4 mb-6 flex-wrap">
-          <div>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 font-body text-xs text-[var(--ink-4)] hover:text-[var(--ink-3)] transition-colors mb-2"
-            >
-              <ArrowRight size={13} />
-              برگشت به پنل
-            </Link>
-            <h1 className="font-body font-semibold text-[var(--ink)] text-xl flex items-center gap-2">
-              <Lightbulb size={19} className="text-[var(--warn)]" />
-              موضوع‌های پیشنهادی پروژه
-            </h1>
-            <p className="font-body text-xs text-[var(--ink-4)] mt-1.5 leading-6">
-              همین فهرست توی فرم ثبت موضوع به هنرجو نشون داده می‌شه.
-              <br />
-              ستاره یعنی پیشنهادی، و چشمِ خط‌خورده موضوع رو از فرم پنهان می‌کنه
-              بدون اینکه پاکش کنه.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <PanelThemeToggle />
-            <AddTopicForm track={track} />
-          </div>
-        </div>
+    <Page width="default">
+      <PageHeader
+        title="موضوع‌های پیشنهادی پروژه"
+        icon={Lightbulb}
+        accent="var(--warn)"
+        description="همین فهرست توی فرم ثبت موضوع به هنرجو نشون داده می‌شه. ستاره یعنی پیشنهادی، و چشمِ خط‌خورده موضوع رو از فرم پنهان می‌کنه بدون اینکه پاکش کنه."
+        actions={<AddTopicForm track={track} />}
+      />
 
-        {/* ── انتخاب دوره ── */}
-        <div className="flex items-center gap-2 mb-5">
-          <Link href="/admin/topics?track=UI" className={tabCls("UI")}>
-            رابط کاربری ({toPersianDigits(uiCount)})
-          </Link>
-          <Link href="/admin/topics?track=UX" className={tabCls("UX")}>
-            تجربه کاربری ({toPersianDigits(uxCount)})
-          </Link>
-        </div>
+      {/* ── انتخاب دوره ── */}
+      <nav aria-label="دوره" className="flex items-center gap-2 flex-wrap">
+        <Link
+          href="/admin/topics?track=UI"
+          aria-current={track === "UI" ? "page" : undefined}
+          className={chip(track === "UI")}
+        >
+          رابط کاربری
+          <span className="text-[var(--ink-4)] tabular-nums">{toPersianDigits(uiCount)}</span>
+        </Link>
+        <Link
+          href="/admin/topics?track=UX"
+          aria-current={track === "UX" ? "page" : undefined}
+          className={chip(track === "UX")}
+        >
+          تجربه کاربری
+          <span className="text-[var(--ink-4)] tabular-nums">{toPersianDigits(uxCount)}</span>
+        </Link>
+      </nav>
 
-        {/* ── آمار ── */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
-          <div className="bg-[var(--card)] border border-[var(--line)] rounded-xl px-4 py-3">
-            <p className="font-body text-xs text-[var(--ink-4)]">در این فهرست</p>
-            <p className="font-body text-lg text-[var(--ink)] mt-0.5">
-              {toPersianDigits(topics.length)}
-            </p>
-          </div>
-          <div className="bg-[var(--card)] border border-[var(--line)] rounded-xl px-4 py-3">
-            <p className="font-body text-xs text-[var(--ink-4)]">در فرم دیده می‌شن</p>
-            <p className="font-body text-lg text-[var(--ok)] mt-0.5">
-              {toPersianDigits(shown)}
-            </p>
-          </div>
-          <div className="bg-[var(--card)] border border-[var(--line)] rounded-xl px-4 py-3">
-            <p className="font-body text-xs text-[var(--ink-4)]">پیشنهادی</p>
-            <p className="font-body text-lg text-[var(--warn)] mt-0.5">
-              {toPersianDigits(recommended)}
-            </p>
-          </div>
-        </div>
+      <StatGrid cols={3}>
+        <StatCard label="در این فهرست" value={toPersianDigits(topics.length)} icon={ListFilter} tone="var(--info)" />
+        <StatCard label="در فرم دیده می‌شن" value={toPersianDigits(shown)} icon={Eye} tone="var(--ok)" />
+        <StatCard label="پیشنهادی" value={toPersianDigits(recommended)} icon={Star} tone="var(--warn)" />
+      </StatGrid>
 
-        {/* ── فیلتر ── */}
+      {/* ── فیلتر ── */}
+      <Toolbar>
         <form
           method="GET"
           action="/admin/topics"
-          className="bg-[var(--card)] border border-[var(--line)] rounded-2xl p-4 mb-5 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-3"
+          className="grid grid-cols-1 sm:grid-cols-[1fr_12rem_auto] gap-2.5"
         >
           <input type="hidden" name="track" value={track} />
           <div className="relative">
             <Search
               size={15}
+              aria-hidden
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--ink-4)] pointer-events-none"
             />
             <input
-              type="text"
+              type="search"
               name="q"
               defaultValue={q}
+              aria-label="جستجو در عنوان یا توضیح"
               placeholder="جستجو در عنوان یا توضیح"
-              className={`${inputCls} pr-10`}
+              className={`${field} pr-9`}
             />
           </div>
 
-          <select name="cat" defaultValue={cat} className={inputCls}>
+          <select name="cat" defaultValue={cat} aria-label="دسته" className={field}>
             <option value="">همهٔ دسته‌ها</option>
             {allCats
               .map((c) => c.category)
@@ -159,69 +141,66 @@ export default async function TopicsPage({ searchParams }: Props) {
               ))}
           </select>
 
-          <button
-            type="submit"
-            className="bg-[var(--violet-deep)] hover:bg-[#7c4ff0] text-white font-body font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
-          >
-            فیلتر
-          </button>
+          <div className="flex items-center gap-2">
+            <Button type="submit" variant="primary" icon={Search}>
+              فیلتر
+            </Button>
+            {(q || cat) && (
+              <ButtonLink href={`/admin/topics?track=${track}`} variant="ghost">
+                پاک کردن
+              </ButtonLink>
+            )}
+          </div>
         </form>
+      </Toolbar>
 
-        {/* ── جدول ── */}
-        <div className="bg-[var(--card)] border border-[var(--line)] rounded-2xl overflow-hidden">
-          {topics.length === 0 ? (
-            <div className="px-6 py-20 text-center">
-              <Lightbulb size={26} className="text-[var(--ink-faint)] mx-auto mb-3" />
-              <p className="font-body text-[var(--ink-4)] text-sm">
-                {q || cat
-                  ? "چیزی با این فیلترها پیدا نشد"
-                  : "هنوز موضوعی ثبت نشده — از دکمهٔ بالا اضافه کن"}
-              </p>
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[800px]">
-                <thead>
-                  <tr className="border-b border-[var(--line)]">
-                    <th className="w-9" />
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      عنوان موضوع
-                    </th>
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      دسته
-                    </th>
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      سختی
-                    </th>
-                    <th className="px-3 py-3 text-right font-body text-xs text-[var(--ink-4)] font-normal">
-                      توضیح
-                    </th>
-                    <th className="px-3 py-3" />
-                  </tr>
-                </thead>
-                <tbody>
-                  {topics.map((t) => (
-                    <TopicRow
-                      key={t.id}
-                      topic={{
-                        id: t.id,
-                        track: t.track,
-                        title: t.title,
-                        category: t.category,
-                        platform: t.platform,
-                        difficulty: t.difficulty,
-                        detail: t.detail,
-                        recommended: t.recommended,
-                        active: t.active,
-                      }}
-                    />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+      {/* ── جدول ── */}
+      <Card>
+        {topics.length === 0 ? (
+          <EmptyState
+            icon={Lightbulb}
+            title={q || cat ? "چیزی با این فیلترها پیدا نشد" : "هنوز موضوعی ثبت نشده"}
+            description={q || cat ? undefined : "از دکمهٔ «موضوع جدید» بالای صفحه اضافه کن."}
+          />
+        ) : (
+          <TableWrap sticky>
+            <table className={`${table} min-w-[820px]`}>
+              <thead>
+                <tr>
+                  <th className={`${th} w-11`}>
+                    <span className="sr-only">پیشنهادی</span>
+                  </th>
+                  <th className={th}>عنوان موضوع</th>
+                  <th className={th}>دسته</th>
+                  <th className={th}>سختی</th>
+                  <th className={th}>توضیح</th>
+                  <th className={th}>
+                    <span className="sr-only">کارها</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {topics.map((t) => (
+                  <TopicRow
+                    key={t.id}
+                    topic={{
+                      id: t.id,
+                      track: t.track,
+                      title: t.title,
+                      category: t.category,
+                      platform: t.platform,
+                      difficulty: t.difficulty,
+                      detail: t.detail,
+                      recommended: t.recommended,
+                      active: t.active,
+                    }}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </TableWrap>
+        )}
+      </Card>
+    </Page>
   );
 }
