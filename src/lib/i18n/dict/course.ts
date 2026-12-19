@@ -19,7 +19,7 @@ export const COURSE = {
     discount: (n: string) => `↓ ${n}٪ تخفیف`,
     supportNote: "پرداخت کارت‌به‌کارته؛ سؤالی داشتی در تلگرام بپرس",
     counterpart: {
-      offline: "نسخه آفلاین همین دوره:",
+      offline: "نسخه ویدیویی + منتورِ همین دوره:",
       infinity: "نسخه بی‌نهایت با منتورینگ:",
     },
 
@@ -109,14 +109,14 @@ export const COURSE = {
         ],
       },
       offline: {
-        name: "آفلاین",
+        name: "ویدیویی + منتور",
         tag: "الان باز است",
-        desc: "همون محتوا و همون برنامه‌ی هفتگی، با تمپوی خودت.",
+        desc: "همون محتوا و برنامه‌ی هفتگی؛ منتور هر هفته تسک‌هات رو چک می‌کنه.",
         rows: [
           "۵۵ ساعت ویدیوی کامل",
           "۵ پروژه عملی",
-          "۲۰ ساعت منتورینگ زنده",
           "برنامه‌ی هفتگی",
+          "منتور هر هفته تسک‌هات رو چک می‌کنه",
           "پشتیبانی تلگرامی ۱۲ ماهه",
           "گواهی پایان دوره",
         ],
@@ -170,7 +170,7 @@ export const COURSE = {
     discount: (n: string) => `↓ ${n}% off`,
     supportNote: "Payment is by card transfer; ask us anything on Telegram",
     counterpart: {
-      offline: "The offline version of this course:",
+      offline: "The video + mentor version of this course:",
       infinity: "The Infinity version, with mentoring:",
     },
 
@@ -260,14 +260,14 @@ export const COURSE = {
         ],
       },
       offline: {
-        name: "Offline",
+        name: "Video + mentor",
         tag: "Open now",
-        desc: "The same material and the same weekly plan, at your own tempo.",
+        desc: "The same material and weekly plan; a mentor checks your tasks every week.",
         rows: [
           "55 hours of full video",
           "5 hands-on projects",
-          "20 hours of live mentoring",
           "A weekly plan",
+          "A mentor checks your tasks every week",
           "12 months of Telegram support",
           "Certificate of completion",
         ],

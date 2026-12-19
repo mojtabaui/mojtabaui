@@ -57,7 +57,7 @@ const offlineFeaturesEn = (projects: number): string[] => [
   "One year of support over Telegram",
   "SpotPlayer licence after purchase",
   "Free course updates",
-  "No group mentoring sessions",
+  "A weekly plan; a mentor checks your tasks every week",
 ];
 
 /** پرسش‌های مشترکِ هر دو دورهٔ بی‌نهایت */
@@ -88,7 +88,7 @@ const sharedOfflineFAQs = {
   },
   difference: {
     q: "How is this different from the Infinity version?",
-    a: "The video content is identical. The difference is that the offline version has no group mentoring sessions — it suits people who want to move at their own tempo.",
+    a: "The video content is identical. This version also follows a weekly plan and a mentor checks your tasks every week. The difference is that there are no live group sessions; your tasks are reviewed one by one.",
   },
 };
 
@@ -469,9 +469,9 @@ export const COURSE_EN: Record<string, CourseOverlay> = {
     title: "UI Design",
     subtitle: "UI DESIGN",
     description:
-      "The same content as the Infinity course: 55 hours of video, five real projects and a year of support. Only the mentoring sessions are missing.",
+      "The same content as the Infinity course: 55 hours of video and five real projects, on a weekly plan. A mentor checks your tasks every week, and you get a year of support.",
     longDescription:
-      "The same videos and projects as the Infinity course, with a year of Telegram support. For anyone who wants to move at their own tempo.",
+      "The same videos and projects as the Infinity course. You follow a weekly plan and a mentor checks your tasks every week and gives feedback, with a year of Telegram support on top.",
     level: "Beginner",
     instructor: INSTRUCTOR_EN,
     features: offlineFeaturesEn(5),
@@ -486,9 +486,9 @@ export const COURSE_EN: Record<string, CourseOverlay> = {
     title: "UX Design",
     subtitle: "UX DESIGN",
     description:
-      "The same content as the Infinity course — 35 hours of video, two real projects, a year of support. Without the mentoring sessions.",
+      "The same content as the Infinity course: 35 hours of video and two real projects, on a weekly plan. A mentor checks your tasks every week, and you get a year of support.",
     longDescription:
-      "The same videos and projects as the Infinity course, with a year of Telegram support. For anyone who wants to move at their own tempo.",
+      "The same videos and projects as the Infinity course. You follow a weekly plan and a mentor checks your tasks every week and gives feedback, with a year of Telegram support on top.",
     level: "Beginner",
     instructor: INSTRUCTOR_EN,
     features: offlineFeaturesEn(2),

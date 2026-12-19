@@ -17,7 +17,7 @@ export const PAGES = {
       metaDescription:
         "دوره‌های طراحی رابط و تجربه کاربری، از مقدماتی تا حرفه‌ای، همه با منتورینگ.",
       title: "دوره‌ها",
-      body: "از مقدماتی تا حرفه‌ای. همه‌ی دوره‌ها منتورینگ دارن؛ بعضی‌ها هیبریدن و بعضی آفلاین برگزار می‌شن.",
+      body: "از مقدماتی تا حرفه‌ای. همه‌ی دوره‌ها منتورینگ دارن؛ بعضی‌ها جلسهٔ گروهی زنده دارن و بعضی ویدیویی‌ان با برنامهٔ هفتگی که منتور هر هفته تسک‌هاش رو چک می‌کنه.",
       instructor: "مجتبا یزدانپناه",
       experience: "۸ سال تجربه",
       portraitAlt: "مجتبا یزدانپناه، مدرس دوره‌ها",
@@ -200,7 +200,7 @@ export const PAGES = {
       metaDescription:
         "UI and UX design courses, from first steps to professional — every one of them mentored.",
       title: "Courses",
-      body: "From first steps to professional. Every course is mentored; some run hybrid, some run offline.",
+      body: "From first steps to professional. Every course is mentored; some have live group sessions, others are video-based with a weekly plan where a mentor checks your tasks every week.",
       instructor: "Mojtaba Yazdanpanah",
       experience: "8 years of practice",
       portraitAlt: "Mojtaba Yazdanpanah, who teaches the courses",
