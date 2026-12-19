@@ -54,3 +54,17 @@ export function resolveLang(value: string | null | undefined): Lang {
 export function pick<T>(pair: Record<Lang, T>, lang: Lang): T {
   return pair[lang];
 }
+
+/**
+ * canonical و hreflang یک صفحهٔ دوزبانه. نسخهٔ فارسی آدرسِ اصلیه و نسخهٔ
+ * انگلیسی با ?lang=en؛ گوگل کوکی نداره و بدون این برچسب‌ها فقط فارسی رو
+ * می‌دید. صفحه‌های ایستا (گروه (pub)) این رو خودشون صدا می‌زنن، چون
+ * لِی‌اوتشون هدر نمی‌خونه و مسیر صفحه رو نمی‌دونه.
+ */
+export function langAlternates(path: string, lang: Lang) {
+  const enPath = `${path}?lang=en`;
+  return {
+    canonical: lang === "en" ? enPath : path,
+    languages: { fa: path, en: enPath, "x-default": path },
+  };
+}

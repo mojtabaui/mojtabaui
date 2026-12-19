@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowLeft, ArrowRight, UserRound } from "lucide-react";
 import { useSession } from "next-auth/react";
 import BrandMark from "@/components/BrandMark";
@@ -21,23 +22,36 @@ export default function Navbar() {
   // روی هیروهای تیره (data-nav-dark) نوار هم تیره می‌شه، حتی وقتی سایت روشنه.
   // همین که هیرو از زیر نوار رد بشه، به حالت روشنِ همیشگی برمی‌گرده.
   const [onDark, setOnDark] = useState(false);
+  // فقط به‌عنوان وابستگیِ افکت: با عوض‌شدن صفحه هیرو هم عوض می‌شه و باید از نو بگردیم.
+  // چیزی از روش رندر نمی‌شه، پس با بازنویسیِ پروکسی هم ناهمخوانیِ hydration نمی‌سازه.
+  const pathname = usePathname();
   useEffect(() => {
-    // هر بار از نو می‌گردیم: وقتی هیرو عوض می‌شه (مثلاً ?hero=) نوار نباید روی حالت قبلی بمونه
-    const update = () => {
+    // اندازه‌گیری (getBoundingClientRect) مرورگر رو مجبور به چیدمانِ فوری می‌کنه.
+    // قبلاً یک MutationObserver روی کل body با هر تغییرِ DOM (باز شدن منو، تب‌ها،
+    // شمارندهٔ کمپین) همین رو صدا می‌زد و وسطِ هر کلیک یک چیدمان اضافه می‌ساخت.
+    // حالا حداکثر یک‌بار در هر فریم و فقط با اسکرول/تغییر اندازه اندازه می‌گیریم؛
+    // صفحه‌ای که هیروی تیره نداره اصلاً اندازه‌گیری نمی‌کنه.
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
       const hero = document.querySelector<HTMLElement>("[data-nav-dark]");
       setOnDark(!!hero && hero.getBoundingClientRect().bottom > 72);
     };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    const mo = new MutationObserver(update);
-    mo.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      mo.disconnect();
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
     };
-  }, []);
+    // صفحهٔ تازه ممکنه هیروش رو یک لحظه بعد بچینه (جابه‌جاییِ سمت کلاینت)
+    schedule();
+    const late = window.setTimeout(schedule, 300);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.clearTimeout(late);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
   const dark = onDark && !isOpen;
 
   // لینک‌های ساده؛ آموزش متنی، منابع و ابزارها کشویی‌ان و از MegaMenu میان

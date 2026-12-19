@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Michroma } from "next/font/google";
-import localFont from "next/font/local";
 import "../globals.css";
+import { fontVars } from "../fonts";
 import Providers from "@/components/Providers";
 import { getCurrentCampaign } from "@/lib/campaign.server";
 import { JsonLd, SITE_URL, organizationLd, personLd, websiteLd } from "@/lib/seo";
@@ -18,28 +17,6 @@ import { JsonLd, SITE_URL, organizationLd, personLd, websiteLd } from "@/lib/seo
  * هزینه‌اش: رفتن از این بخش به بخش (main) یک بارگذاری کامل صفحه‌ست، نه
  * جابه‌جایی سمت کلاینت (دو لِی‌اوت ریشه).
  */
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const michroma = Michroma({
-  variable: "--font-wordmark",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
-
-const meem = localFont({
-  src: [
-    { path: "../../../public/fonts/Meem-Light.ttf", weight: "300", style: "normal" },
-    { path: "../../../public/fonts/Meem-Bold.ttf", weight: "700", style: "normal" },
-  ],
-  variable: "--font-meem",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "مدرسه دیزاین ملینا | آموزش UI/UX و دیزاین با هوش مصنوعی",
@@ -71,7 +48,7 @@ export default async function FaRootLayout({ children }: { children: React.React
   const { campaign, now } = await getCurrentCampaign();
 
   return (
-    <html lang="fa" dir="rtl" data-lang="fa" className={`${spaceGrotesk.variable} ${meem.variable} ${michroma.variable}`}>
+    <html lang="fa" dir="rtl" data-lang="fa" className={fontVars}>
       <body className="antialiased min-h-screen flex flex-col">
         <Providers lang="fa" campaign={{ campaign, serverNow: now }}>
           <JsonLd data={{ "@graph": [organizationLd, personLd, websiteLd] }} />

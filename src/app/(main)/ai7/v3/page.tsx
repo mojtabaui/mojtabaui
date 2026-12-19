@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Ai7Minimal from "@/components/ai7/Ai7Minimal";
 import { getRobotypeOffer } from "@/lib/campaign.server";
 import { getLang } from "@/lib/i18n/server";
+import { wordmarkVars } from "@/app/fonts-wordmark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -20,5 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Ai7BustPage() {
   const lang = await getLang();
   const offer = await getRobotypeOffer(lang);
-  return <Ai7Minimal lang={lang} bot="bust" offer={offer} />;
+  return (
+    // فونتِ نشان‌واژه فقط روی همین صفحه‌ها بارگذاری می‌شه؛ قابِ بی‌اثر فقط متغیرش رو تعریف می‌کنه
+    <div className={wordmarkVars} style={{ display: "contents" }}>
+      <Ai7Minimal lang={lang} bot="bust" offer={offer} />
+    </div>
+  );
 }

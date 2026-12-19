@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import Link from "next/link";
 import "./globals.css";
+import { meem } from "./fonts";
 
 // دو لِی‌اوت ریشه داریم، پس ۴۰۴ آدرس‌های ناشناخته لِی‌اوت مشترکی نداره و
 // این صفحه خودش html و فونت رو می‌آره.
-
-const meem = localFont({
-  src: [
-    { path: "../../public/fonts/Meem-Light.ttf", weight: "300", style: "normal" },
-    { path: "../../public/fonts/Meem-Bold.ttf", weight: "700", style: "normal" },
-  ],
-  variable: "--font-meem",
-});
 
 export const metadata: Metadata = {
   title: "صفحه پیدا نشد | مدرسه دیزاین ملینا",

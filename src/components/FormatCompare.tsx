@@ -3,6 +3,7 @@ import { Check, Minus, ChevronLeft } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import { infinityCourses, videoCourses, formatPrice } from "@/lib/mock-data";
 import { getLang } from "@/lib/i18n/server";
+import type { Lang } from "@/lib/i18n";
 import { COURSE } from "@/lib/i18n/dict/course";
 import { getCurrentCampaign } from "@/lib/campaign.server";
 import { applyCampaignPrice } from "@/lib/campaign";
@@ -16,8 +17,9 @@ const OFFLINE_HAS = [true, true, false, true, true, true];
  * قبلاً وسطِ صفحه‌ی اصلی بود و شلوغش می‌کرد؛ حالا سرِ جای درستش، صفحه‌ی
  * دوره‌هاست که آدم دقیقاً همون‌جا داره بین نسخه‌ها انتخاب می‌کنه.
  */
-export default async function FormatCompare() {
-  const lang = await getLang();
+export default async function FormatCompare({ lang: given }: { lang?: Lang } = {}) {
+  // صفحهٔ ایستا زبان رو خودش می‌ده؛ فقط وقتی نداده باشه هدر خونده می‌شه (و صفحه داینامیک می‌شه)
+  const lang = given ?? (await getLang());
   const t = COURSE[lang].compare;
   const { campaign, now } = await getCurrentCampaign();
   const priceOf = (c?: (typeof infinityCourses)[number]) =>

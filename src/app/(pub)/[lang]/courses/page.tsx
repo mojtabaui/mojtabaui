@@ -5,23 +5,31 @@ import PageHero, { HeroPhoto } from "@/components/PageHero";
 import MarqueeBand from "@/components/MarqueeBand";
 import FormatCompare from "@/components/FormatCompare";
 import { infinityCourses, videoCourses, workshopCourses, courses } from "@/lib/mock-data";
-import { getLang } from "@/lib/i18n/server";
+import { langAlternates, resolveLang } from "@/lib/i18n";
 import { PAGES } from "@/lib/i18n/dict/pages";
 import { getCurrentCampaign, getRobotypeOffer } from "@/lib/campaign.server";
 import { applyCampaignPrices } from "@/lib/campaign";
 import RobotypeCourseCard from "@/components/robotype/RobotypeCourseCard";
 import { ROBOTYPE_PRICE } from "@/lib/ai7-curriculum";
 
-export async function generateMetadata() {
-  const t = PAGES[await getLang()].courses;
-  return { title: t.metaTitle, description: t.metaDescription };
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const lang = resolveLang((await params).lang);
+  const t = PAGES[lang].courses;
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: langAlternates("/courses", lang),
+  };
 }
 
 const fa = (n: number | string) =>
   String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 
-export default async function CoursesPage() {
-  const lang = await getLang();
+export default async function CoursesPage({ params }: Props) {
+  // زبان از مسیر میاد نه از هدر، تا صفحه ایستا ساخته بشه
+  const lang = resolveLang((await params).lang);
   const t = PAGES[lang].courses;
   const num = (n: number | string) => (lang === "fa" ? fa(n) : String(n));
   const { campaign, now } = await getCurrentCampaign();
@@ -76,7 +84,7 @@ export default async function CoursesPage() {
         </section>
 
         {/* مقایسه‌ی نسخه‌ها — از صفحه‌ی اصلی به این‌جا منتقل شد */}
-        <FormatCompare />
+        <FormatCompare lang={lang} />
 
       </main>
       <Footer />

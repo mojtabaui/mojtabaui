@@ -16,7 +16,7 @@ import { HEROES } from "@/components/heroes";
 import GraduatesSection from "@/components/graduates/GraduatesSection";
 import ToolsSection from "@/components/tools/ToolsSection";
 import { infinityCourses, videoCourses, formatPrice, articles } from "@/lib/mock-data";
-import { getLang } from "@/lib/i18n/server";
+import type { Lang } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/dict/home";
 import { TESTIMONIALS } from "@/lib/i18n/dict/testimonials";
 import { localizeCourses } from "@/lib/i18n/content/courses";
@@ -25,11 +25,17 @@ import { robotypeOffer } from "@/lib/ai7-curriculum";
 import { applyCampaignPrices } from "@/lib/campaign";
 
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
-  const lang = await getLang();
-  // هیروهای آزمایشی تا تأیید نهایی فقط با ?hero=<کلید> دیده می‌شن (فهرستشون در /hero-lab)
-  // هیروی پیش‌فرض wall هست (دیوار متحرکِ پروژه‌های دانشجوها)؛ ?hero=classic (یا هر کلید ناموجود) هیروی قدیمی رو نشون می‌ده
-  const heroEntry = HEROES[(await searchParams).hero ?? "wall"];
+/**
+ * بدنهٔ صفحهٔ اصلی. خودش هیچ هدر، کوکی یا searchParams نمی‌خونه تا صفحهٔ
+ * «/» ایستا ساخته بشه؛ زبان و کلید هیرو رو صفحه‌ای که صداش می‌زنه می‌ده:
+ * - (pub)/[lang]/page.tsx: صفحهٔ اصلیِ واقعی، ایستا، هیروی پیش‌فرض
+ * - (main)/home-preview/page.tsx: پیش‌نمایشِ داینامیک برای /?hero=<کلید>
+ *
+ * هیروی پیش‌فرض wall هست (دیوار متحرکِ پروژه‌های دانشجوها)؛ کلیدِ ناموجود
+ * (مثل classic) هیروی قدیمی رو نشون می‌ده. فهرست کلیدها در /hero-lab.
+ */
+export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang; heroKey?: string }) {
+  const heroEntry = HEROES[heroKey];
   const Hero = heroEntry?.Component;
   const robotypeNext = heroEntry?.robotypeNext;
   const robotypeFirst = !!robotypeNext;
@@ -191,12 +197,17 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ h
 
               {/* GIF — right side in RTL (first in DOM) */}
               <FadeIn className="flex justify-center">
+                {/* WebP متحرکِ بدون افت (۳۷۴ کیلوبایت) به‌جای GIF (۹۶۰ کیلوبایت)؛ رنگ‌ها عیناً همونه
+                    پس زمینه‌اش با رنگ سکشن یکی می‌مونه. width/height جای تصویر رو از قبل نگه می‌داره. */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- WebP متحرک؛ next/image بهینه‌اش نمی‌کنه */}
                 <img
-                  src="/images/why_us.gif"
+                  src="/images/why_us.webp"
                   alt={t.whyUs.gifAlt}
+                  width={400}
+                  height={300}
                   loading="lazy"
                   decoding="async"
-                  className="w-full max-w-[560px]"
+                  className="w-full max-w-[560px] h-auto"
                 />
               </FadeIn>
 

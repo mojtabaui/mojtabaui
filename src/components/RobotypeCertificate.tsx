@@ -305,8 +305,14 @@ export default function RobotypeCertificate({
         {/* ── پاورقی ── */}
         <footer className="mt-[2.6cqw] pt-[1.8cqw] border-t flex items-end justify-between" style={{ borderColor: LINE }}>
           <div>
+            {/* توی کارتِ کوچیکِ صفحهٔ اصلی (thumb) تنبل بارگذاری می‌شه تا از اولِ صفحه preload نشه */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/sig-light.png" alt="" className="w-[11cqw] h-auto -mb-[0.2cqw] select-none" />
+            <img
+              src="/images/sig-light.png"
+              alt=""
+              loading={thumb ? "lazy" : undefined}
+              className="w-[11cqw] h-auto -mb-[0.2cqw] select-none"
+            />
             <div className="font-bold" style={fs(0.98)}>
               Mojtaba Yazdanpanah
             </div>

@@ -1,40 +1,9 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Michroma } from "next/font/google";
-import localFont from "next/font/local";
 import "../globals.css";
+import { fontVars } from "../fonts";
 import { DIR } from "@/lib/i18n";
 import { getLang, getPath } from "@/lib/i18n/server";
 import { JsonLd, SITE_URL, organizationLd, personLd, websiteLd } from "@/lib/seo";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-/**
- * فونتِ نشانِ واژه‌ایِ هیروِ دوره — فقط برای همان یک کلمه.
- *
- * تک‌وزنه و عریض و تکنو، با انتهای صافِ حروف و «O»ی تقریباً مربع:
- * نزدیک‌ترین چیزی که به فونتِ مرجع می‌رسد و در دسترس هم هست. هیچ
- * جای دیگرِ سایت از آن استفاده نمی‌کند، پس هزینه‌اش فقط روی همان
- * صفحه است.
- */
-const michroma = Michroma({
-  variable: "--font-wordmark",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
-
-const meem = localFont({
-  src: [
-    { path: "../../../public/fonts/Meem-Light.ttf", weight: "300", style: "normal" },
-    { path: "../../../public/fonts/Meem-Bold.ttf",  weight: "700", style: "normal" },
-  ],
-  variable: "--font-meem",
-  display: "swap",
-});
 
 const META = {
   fa: {
@@ -116,7 +85,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={lang}
       dir={DIR[lang]}
       data-lang={lang}
-      className={`${spaceGrotesk.variable} ${meem.variable} ${michroma.variable}`}
+      className={fontVars}
     >
       <body className="antialiased min-h-screen flex flex-col">
         <Providers lang={lang} campaign={{ campaign, serverNow: now }}>

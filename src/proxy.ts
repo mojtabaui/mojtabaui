@@ -22,6 +22,18 @@ import {
 /** مسیرهایی که بدون ورود باز نمی‌شن */
 const GUARDED = /^\/(dashboard|admin)(\/|$)/;
 
+/**
+ * صفحه‌های دوزبانه‌ای که ایستا ساخته شدن (گروه (pub)/[lang]): صفحهٔ اصلی،
+ * فهرست دوره‌ها، صفحهٔ هر دوره و ROBOTYPE. برای این‌ها زبان با هدر فرستاده
+ * نمی‌شه؛ درخواست به نسخهٔ ازپیش‌ساختهٔ همون زبان بازنویسی می‌شه (`/courses`
+ * به `/fa/courses` یا `/en/courses`) و آدرسِ مرورگر عوض نمی‌شه.
+ * `/courses/robotype` صفحهٔ جدای خودش رو در (main) داره و این‌جا نیست.
+ */
+const PRERENDERED = /^\/(?:$|robotype$|courses$|courses\/(?!robotype$)[^/]+$)/;
+
+/** مسیرِ داخلیِ نسخه‌های ازپیش‌ساخته؛ از بیرون نباید دیده بشه */
+const INTERNAL_LANG = /^\/(fa|en)(?=\/|$)/;
+
 /** فایل‌های دانلودی؛ فقط بعد از ورود دانلود می‌شن */
 const DOWNLOAD = /\.(pdf|zip|rar|fig)$/i;
 
@@ -48,11 +60,36 @@ function passThrough(req: NextRequest) {
   const fromUrl = toLang(req.nextUrl.searchParams.get("lang"));
   const lang = fromUrl ?? resolveLang(req.cookies.get(LANG_COOKIE)?.value);
 
+  const { pathname, searchParams } = req.nextUrl;
+
+  // `/fa/...` و `/en/...` فقط مقصدِ بازنویسی‌ان. کسی که مستقیم بازشون کنه
+  // به آدرس اصلی می‌ره تا گوگل دو آدرس برای یک صفحه نبینه.
+  const internal = INTERNAL_LANG.exec(pathname);
+  if (internal) {
+    const url = req.nextUrl.clone();
+    url.pathname = pathname.slice(internal[0].length) || "/";
+    if (internal[1] === "en") url.searchParams.set("lang", "en");
+    return NextResponse.redirect(url, 308);
+  }
+
   const headers = new Headers(req.headers);
   headers.set(LANG_HEADER, lang);
-  headers.set(PATH_HEADER, req.nextUrl.pathname);
+  headers.set(PATH_HEADER, pathname);
 
-  const res = NextResponse.next({ request: { headers } });
+  let res: NextResponse;
+  if (pathname === "/" && searchParams.has("hero")) {
+    // پیش‌نمایشِ هیروهای آزمایشی (/hero-lab): صفحهٔ اصلیِ ایستا نمی‌تونه
+    // ?hero رو بخونه، پس این یکی به نسخهٔ داینامیکش می‌ره
+    const url = req.nextUrl.clone();
+    url.pathname = "/home-preview";
+    res = NextResponse.rewrite(url, { request: { headers } });
+  } else if (PRERENDERED.test(pathname)) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/${lang}${pathname === "/" ? "" : pathname}`;
+    res = NextResponse.rewrite(url, { request: { headers } });
+  } else {
+    res = NextResponse.next({ request: { headers } });
+  }
 
   // انتخاب صریح ماندگار می‌شه تا لینک‌های داخلی لازم نباشه ?lang رو حمل کنن
   if (fromUrl) {

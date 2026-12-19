@@ -26,7 +26,7 @@ import FadeIn from "@/components/FadeIn";
 import ParallaxY from "@/components/ParallaxY";
 import { courses, formatPrice, formatStudents, typeLabel, featuredProjects } from "@/lib/mock-data";
 import { contentFor, disciplineOf, uiVsUxFor, guaranteesFor } from "@/lib/course-content";
-import { getLang } from "@/lib/i18n/server";
+import { langAlternates, resolveLang } from "@/lib/i18n";
 import { COURSE } from "@/lib/i18n/dict/course";
 import { localizeCourse, LEVEL_EN } from "@/lib/i18n/content/courses";
 import { getCurrentCampaign } from "@/lib/campaign.server";
@@ -37,20 +37,21 @@ import type { Course } from "@/lib/mock-data";
 import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl } from "@/lib/seo";
 
 interface Props {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ lang: string; slug: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, lang: rawLang } = await params;
   const found = courses.find((c) => c.slug === slug);
   if (!found) return {};
-  const lang = await getLang();
+  const lang = resolveLang(rawLang);
   const course = localizeCourse(found, lang);
   const brand = lang === "fa" ? "مدرسه دیزاین ملینا" : "Melina Design School";
   return {
     title: `${course.title} | ${brand}`,
     description: course.description,
     keywords: course.tags,
+    alternates: langAlternates(`/courses/${slug}`, lang),
     openGraph: {
       title: course.title,
       description: course.description,
@@ -138,8 +139,9 @@ const colorMap: Record<string, { bg: string; badge: string; accent: string }> = 
 // فایل‌های banner-*.jpg هنوز در public/images هستن اگه خواستی برگردی.
 
 export default async function CourseDetailPage({ params }: Props) {
-  const { slug } = await params;
-  const lang = await getLang();
+  const { slug, lang: rawLang } = await params;
+  // زبان از مسیر میاد نه از هدر، تا صفحه ایستا ساخته بشه
+  const lang = resolveLang(rawLang);
   const t = COURSE[lang];
   const num = (n: number | string) =>
     lang === "fa" ? String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]) : String(n);
