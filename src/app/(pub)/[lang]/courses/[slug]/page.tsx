@@ -24,7 +24,7 @@ import WorkshopLanding from "@/components/WorkshopLanding";
 import CourseHeroVisual from "@/components/CourseHeroVisual";
 import FadeIn from "@/components/FadeIn";
 import ParallaxY from "@/components/ParallaxY";
-import { courses, formatPrice, formatStudents, typeLabel, featuredProjects } from "@/lib/mock-data";
+import { courses, formatPrice, formatStudents, courseTypeLabel, featuredProjects } from "@/lib/mock-data";
 import { contentFor, disciplineOf, uiVsUxFor, guaranteesFor } from "@/lib/course-content";
 import { langAlternates, resolveLang } from "@/lib/i18n";
 import { COURSE } from "@/lib/i18n/dict/course";
@@ -234,7 +234,7 @@ export default async function CourseDetailPage({ params }: Props) {
                     className="text-[11px] font-display font-bold tracking-widest uppercase px-3 py-1 rounded-full"
                     style={{ backgroundColor: color.badge, color: color.accent }}
                   >
-                    {typeLabel(course.type, lang)}
+                    {courseTypeLabel(course, lang)}
                   </span>
                   <span className="text-[#c9c2b8] font-body text-xs select-none">·</span>
                   <span className="text-[#6b6560] font-body text-xs">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Clock, Users, Layers, ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
-import { Course, formatPrice, formatStudents, typeLabel } from "@/lib/mock-data";
+import { Course, formatPrice, formatStudents, courseTypeLabel } from "@/lib/mock-data";
 import { useLang } from "@/components/Providers";
 
 /** برچسب‌های خود کارت. دادهٔ دوره جداگانه از i18n/content/courses ترجمه می‌شه. */
@@ -146,7 +146,7 @@ export default function CourseCard({ course }: { course: Course }) {
           )}
           <span className="text-[11px] font-body font-semibold px-3 py-1 rounded-full"
             style={{ backgroundColor: c.badge, color: c.accent }}>
-            {typeLabel(course.type, lang)}
+            {courseTypeLabel(course, lang)}
           </span>
         </div>
 

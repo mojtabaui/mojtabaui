@@ -15,9 +15,9 @@ export const PAGES = {
     courses: {
       metaTitle: "دوره‌ها | مدرسه دیزاین ملینا",
       metaDescription:
-        "دوره‌های طراحی رابط و تجربه کاربری، از مقدماتی تا حرفه‌ای، همه با منتورینگ.",
+        "دوره‌های طراحی رابط و تجربه کاربری، از مقدماتی تا حرفه‌ای. دوره‌های UI و UX با منتور و برنامهٔ هفتگی.",
       title: "دوره‌ها",
-      body: "از مقدماتی تا حرفه‌ای. همه‌ی دوره‌ها منتورینگ دارن؛ بعضی‌ها جلسهٔ گروهی زنده دارن و بعضی ویدیویی‌ان با برنامهٔ هفتگی که منتور هر هفته تسک‌هاش رو چک می‌کنه.",
+      body: "از مقدماتی تا حرفه‌ای. دوره‌های UI و UX منتور دارن: نسخهٔ بی‌نهایت با جلسهٔ گروهی زنده، و نسخهٔ ویدیویی با برنامهٔ هفتگی که منتور هر هفته تسک‌هاش رو چک می‌کنه. پرتفولیو و پروتوتایپ دوره‌های ویدیویی‌ان.",
       instructor: "مجتبا یزدانپناه",
       experience: "۸ سال تجربه",
       portraitAlt: "مجتبا یزدانپناه، مدرس دوره‌ها",
@@ -198,9 +198,9 @@ export const PAGES = {
     courses: {
       metaTitle: "Courses | Melina Design School",
       metaDescription:
-        "UI and UX design courses, from first steps to professional — every one of them mentored.",
+        "UI and UX design courses, from first steps to professional. The UI and UX courses come with a mentor and a weekly plan.",
       title: "Courses",
-      body: "From first steps to professional. Every course is mentored; some have live group sessions, others are video-based with a weekly plan where a mentor checks your tasks every week.",
+      body: "From first steps to professional. The UI and UX courses are mentored: Infinity has live group sessions, and the video version follows a weekly plan where a mentor checks your tasks every week. Portfolio and Prototype are video courses.",
       instructor: "Mojtaba Yazdanpanah",
       experience: "8 years of practice",
       portraitAlt: "Mojtaba Yazdanpanah, who teaches the courses",
