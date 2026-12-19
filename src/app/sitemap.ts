@@ -111,7 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     ...articles.map((a) => {
-      const published = jalaliToIso(a.date);
+      const published = jalaliToIso(a.updated ?? a.date);
       return {
         url: url(`/articles/${a.slug}`),
         ...(published && { lastModified: published }),
