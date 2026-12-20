@@ -227,6 +227,10 @@ export const COURSE = {
           q: "جلسه‌ها کجا و چطور برگزار می‌شن؟",
           a: "آنلاین، روی گوگل‌میت یا اسکای‌روم بسته به شرایط. هر هفته یه جلسه‌ی گروهی داری و همه‌ی جلسه‌ها ضبط می‌شن.",
         },
+        support: {
+          q: "پشتیبانی این دوره تا کِی هست؟",
+          a: "پشتیبانی دوره‌ی بی‌نهایت همیشگیه و محدودیت زمانی نداره؛ سؤال‌هات رو توی تلگرام می‌پرسی.",
+        },
         updates: {
           q: "اگه دوره آپدیت بشه چی؟",
           a: "هر بار محتوای دوره به‌روز بشه، بدون هزینه‌ی اضافه در اختیارته.",
@@ -531,6 +535,10 @@ export const COURSE = {
         where: {
           q: "Where and how are the sessions held?",
           a: "Online, on Google Meet or Skyroom depending on conditions. You have one group session a week, and every session is recorded.",
+        },
+        support: {
+          q: "How long does support last on this course?",
+          a: "Support on the Infinity course is lifelong, with no time limit; you ask your questions on Telegram.",
         },
         updates: {
           q: "What if the course is updated?",

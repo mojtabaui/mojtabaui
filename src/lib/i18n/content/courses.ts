@@ -46,7 +46,7 @@ const infinityFeaturesEn = (projects: number, mentoringHours: number): string[] 
   `${projects} hands-on projects in the videos`,
   "You build the project yourself — in a group or alone",
   "A weekly plan for videos and tasks",
-  "Support from the teacher",
+  "Lifetime support over Telegram",
   `${mentoringHours} hours of mentoring — project reviews and answers`,
   "SpotPlayer licence after purchase",
 ];

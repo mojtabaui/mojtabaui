@@ -68,7 +68,7 @@ function extraFaqs(course: Course, lang: "fa" | "en", format: Format): FAQ[] {
     if (weeks.length) out.push({ q: f.planWhat.q, a: f.planWhat.a(n(weeks.length), n(planTaskCount(weeks))) });
     out.push(f.binge);
   } else if (format === "infinity") {
-    out.push(f.where, f.updates);
+    out.push(f.where, f.support, f.updates);
   } else {
     out.push(f.videoMentor, f.videoGroup, f.videoAccess);
   }
