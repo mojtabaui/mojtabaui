@@ -3,6 +3,7 @@ import type { Article } from "@/lib/mock-data";
 export const responsiveDesign: Article = {
   id: "31",
   slug: "responsive-design",
+  cover: "/images/articles/responsive-design.jpg",
   title: "طراحی ریسپانسیو چیست؟ بریک‌پوینت، گرید و موبایل‌فرست در فیگما، به زبان ساده",
   excerpt:
     "طراحی ریسپانسیو یعنی یک طرح که روی گوشی، تبلت و مانیتور درست کار کنه، نه سه طرح جدا. بریک‌پوینت چیه، چندتا لازمه، موبایل‌فرست یعنی چی، و چطور در فیگما با اتولی‌اوت و گرید طرحی بسازیم که برنامه‌نویس راحت پیاده‌ش کنه.",

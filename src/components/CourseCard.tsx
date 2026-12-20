@@ -38,23 +38,23 @@ const CARD = {
 } as const;
 
 const imageMap: Record<string, string> = {
-  "ui-infinity": "/images/ui_infinity.png",
-  "ux-infinity": "/images/ux_infinity.png",
-  "ui-offline":  "/images/ui_normal.png",
-  "ux-offline":  "/images/ux_normal.png",
-  "portfolio":   "/images/portfolio.png",
-  "prototype":   "/images/prototype.png",
+  "ui-infinity": "/images/courses/ui.webp",
+  "ux-infinity": "/images/courses/ux.webp",
+  "ui-offline":  "/images/courses/ui.webp",
+  "ux-offline":  "/images/courses/ux.webp",
+  "portfolio":   "/images/courses/portfolio.webp",
+  "prototype":   "/images/courses/prototype.webp",
 };
 
+// رنگ پس‌زمینه‌ی کارت از تُن تصویر هر دوره می‌آد (بنفش UI، هلویی UX، زرد پرتفولیو)
 const colorMap: Record<string, { bg: string; badge: string; tag: string; accent: string }> = {
-  "ui-infinity": { bg: "#FFF0EE", badge: "#FECACA",  tag: "#FECACA99",  accent: "#dc2626" },
-  "ux-infinity": { bg: "#EEF3FF", badge: "#BFDBFE",  tag: "#BFDBFE99",  accent: "#1d4ed8" },
-  "ui-offline":  { bg: "#FFF5F5", badge: "#FEE2E2",  tag: "#FEE2E299",  accent: "#ef4444" },
-  "ux-offline":  { bg: "#F0F4FF", badge: "#DBEAFE",  tag: "#DBEAFE99",  accent: "#2563eb" },
-  "portfolio":   { bg: "#F0FDF4", badge: "#BBF7D0",  tag: "#BBF7D099",  accent: "#16a34a" },
-  "prototype":   { bg: "#FFF7ED", badge: "#FED7AA",  tag: "#FED7AA99",  accent: "#ea580c" },
+  "ui-infinity": { bg: "#F3F0FF", badge: "#DDD5FF",  tag: "#DDD5FF99",  accent: "#5B3FD9" },
+  "ux-infinity": { bg: "#FFF3EA", badge: "#FFD9BE",  tag: "#FFD9BE99",  accent: "#C2571A" },
+  "ui-offline":  { bg: "#F3F0FF", badge: "#DDD5FF",  tag: "#DDD5FF99",  accent: "#5B3FD9" },
+  "ux-offline":  { bg: "#FFF3EA", badge: "#FFD9BE",  tag: "#FFD9BE99",  accent: "#C2571A" },
+  "portfolio":   { bg: "#FFF8DD", badge: "#FBE59A",  tag: "#FBE59A99",  accent: "#A06A00" },
+  "prototype":   { bg: "#F1EEF6", badge: "#D9D2E6",  tag: "#D9D2E699",  accent: "#5B3FD9" },
   "prompt-to-product": { bg: "#FBF0EA", badge: "#F3D9C7", tag: "#F3D9C799", accent: "#C2410C" },
-
 };
 
 export default function CourseCard({ course }: { course: Course }) {
@@ -117,9 +117,10 @@ export default function CourseCard({ course }: { course: Course }) {
               <Image
                 src={img}
                 alt={course.title}
-                width={150}
-                height={150}
-                className="object-contain drop-shadow-lg"
+                width={144}
+                height={144}
+                sizes="144px"
+                className="rounded-2xl object-cover shadow-md"
               />
             </motion.div>
           )}
