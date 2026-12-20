@@ -3,7 +3,6 @@ import type { Article } from "@/lib/mock-data";
 export const whatIsUiDesign: Article = {
   id: "29",
   slug: "what-is-ui-design",
-  cover: "/images/articles/what-is-ui-design.jpg",
   title: "طراحی رابط کاربری (UI) چیست؟ کار یک طراح UI از صبح تا شب، مهارت‌ها و ابزارها",
   excerpt:
     "طراحی رابط کاربری فقط قشنگ کردن صفحه نیست. UI یعنی چی، یک طراح UI دقیقاً چه کارهایی می‌کنه، چه مهارت‌هایی لازم داره، با چه ابزاری کار می‌کنه و از کجا باید شروع کرد.",

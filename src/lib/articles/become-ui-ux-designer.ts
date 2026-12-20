@@ -3,7 +3,6 @@ import type { Article } from "@/lib/mock-data";
 export const becomeUiUxDesigner: Article = {
   id: "33",
   slug: "become-ui-ux-designer",
-  cover: "/images/articles/become-ui-ux-designer.jpg",
   title: "چطور طراح UI/UX بشیم؟ مسیر شش‌ماهه از صفر تا اولین نمونه‌کار و اولین کار",
   excerpt:
     "مسیر واقعی ورود به طراحی UI/UX بدون مدرک مرتبط: ماه‌به‌ماه چی یاد بگیری، چقدر تمرین کنی، نمونه‌کار رو کی و چطور بسازی، و اولین کار رو از کجا پیدا کنی. بدون وعده‌ی «سه‌ماهه استخدام شو».",

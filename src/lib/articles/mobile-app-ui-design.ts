@@ -3,7 +3,6 @@ import type { Article } from "@/lib/mock-data";
 export const mobileAppUiDesign: Article = {
   id: "30",
   slug: "mobile-app-ui-design",
-  cover: "/images/articles/mobile-app-ui-design.jpg",
   title: "اصول طراحی رابط کاربری اپلیکیشن موبایل؛ اندازه‌ی لمس، ناوبری، فرم و حالت‌ها",
   excerpt:
     "طراحی اپ موبایل یعنی طراحی برای انگشت، صفحه‌ی کوچیک و توجه کم. از اندازه‌ی فریم و هدف لمسی تا ناوبری پایین، فرم‌ها، ناحیه‌ی امن، حالت‌های خالی و خطا؛ با نکته‌هایی که مخصوص اپ‌های فارسی و راست‌به‌چپه.",

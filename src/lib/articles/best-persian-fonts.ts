@@ -3,7 +3,6 @@ import type { Article } from "@/lib/mock-data";
 export const bestPersianFonts: Article = {
   id: "26",
   slug: "best-persian-fonts",
-  cover: "/images/articles/best-persian-fonts.jpg",
   title: "بهترین فونت فارسی برای سایت و اپلیکیشن؛ ۱۲ فونت رایگان و اینکه هر کدوم به درد چی می‌خوره",
   excerpt:
     "فونت فارسی «بهترین» نداریم، فونت مناسب کار داریم. وزیرمتن، استعداد، ساحل، شبنم، پرستو، لاله‌زار و بقیه رو با کاربرد، نقطه‌ی قوت، جای ضعف و نوع لایسنس مقایسه کردیم تا برای رابط کاربری، متن بلند و تیتر درست انتخاب کنی.",
