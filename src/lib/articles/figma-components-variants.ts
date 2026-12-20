@@ -3,6 +3,7 @@ import type { Article } from "@/lib/mock-data";
 export const figmaComponentsVariants: Article = {
   id: "28",
   slug: "figma-components-variants",
+  cover: "/images/articles/figma-components-variants.jpg",
   title: "کامپوننت و واریانت در فیگما؛ از یک دکمه تا کتابخونه‌ای که تیم واقعاً استفاده می‌کنه",
   excerpt:
     "کامپوننت چیه، با اینستنس چه فرقی داره، واریانت و Component Property رو کی استفاده کنیم و چطور یک دکمه‌ی کامل با همه‌ی حالت‌ها بسازیم. قدم‌به‌قدم، با اشتباه‌هایی که بیشتر تازه‌کارها می‌کنن.",

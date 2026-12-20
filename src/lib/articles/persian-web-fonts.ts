@@ -3,6 +3,7 @@ import type { Article } from "@/lib/mock-data";
 export const persianWebFonts: Article = {
   id: "27",
   slug: "persian-web-fonts",
+  cover: "/images/articles/persian-web-fonts.jpg",
   title: "اضافه کردن فونت فارسی به سایت؛ از @font-face تا سرعت بارگذاری",
   excerpt:
     "فونت فارسی رو چطور به سایت اضافه کنیم که هم درست نمایش داده بشه و هم سایت رو کند نکنه؟ Google Fonts یا میزبانی روی سرور خودت، فرمت woff2، فونت متغیر، font-display، preload و اینکه طراح چی باید به برنامه‌نویس تحویل بده.",

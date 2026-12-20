@@ -3,6 +3,7 @@ import type { Article } from "@/lib/mock-data";
 export const figmaAiGuide: Article = {
   id: "32",
   slug: "figma-ai-guide",
+  cover: "/images/articles/figma-ai-guide.jpg",
   title: "هوش مصنوعی فیگما؛ Figma AI و Figma Make واقعاً کجای کار به درد می‌خورن",
   excerpt:
     "قابلیت‌های هوش مصنوعی فیگما از نام‌گذاری لایه‌ها تا ساختن پروتوتایپ کارا با Figma Make. کدوم واقعاً وقت ذخیره می‌کنه، کدوم هنوز نسخه‌ی اولیه‌ست، و چطور ازشون استفاده کنی که طرحت شبیه همه‌ی طرح‌های دیگه نشه.",
