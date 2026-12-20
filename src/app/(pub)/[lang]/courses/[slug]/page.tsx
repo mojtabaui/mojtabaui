@@ -70,9 +70,9 @@ function extraFaqs(course: Course, lang: "fa" | "en", format: Format): FAQ[] {
   } else if (format === "infinity") {
     out.push(f.where, f.updates);
   } else {
-    out.push(f.videoMentor, f.videoAccess);
+    out.push(f.videoMentor, f.videoGroup, f.videoAccess);
   }
-  if (!course.comingSoon) out.push(f.payment);
+  if (!course.comingSoon) out.push(f.refund, f.payment);
   const have = new Set(course.faqs.map((x) => x.q));
   return out.filter((x) => !have.has(x.q)).map((x) => ({ q: x.q, a: x.a }));
 }
@@ -129,8 +129,8 @@ function courseLd(course: Course, lang: "fa" | "en", faqs: FAQ[] = course.faqs) 
         keywords: course.tags.join(", "),
         teaches: course.learningOutcomes,
         ...(course.students > 0 && { totalHistoricalEnrollment: course.students }),
-        // گواهیِ قابل استعلام فقط برای دوره‌های UI و UX قطعیه
-        ...(trackOf(course.slug) && {
+        // مالک تأیید کرد: همه‌ی دوره‌ها (ویدیویی‌ها هم) گواهی دارن
+        ...(!course.comingSoon && {
           educationalCredentialAwarded: lang === "fa" ? "گواهی پایان دوره با کد استعلام" : "Certificate of completion with a verification code",
         }),
         ...(course.topics.length > 0 && {
@@ -246,10 +246,10 @@ export default async function CourseDetailPage({ params }: Props) {
   const focus = disciplineOf(slug); // UI | UX | SKILL — کارت مرتبط هایلایت می‌شه
   const projects = localizeProjects(featuredProjects, lang).slice(0, 3);
 
-  // گواهی، استعلام و فارغ‌التحصیل‌ها فقط برای UI و UX قطعیه؛ پرتفولیو و
-  // پروتوتایپ تا مالک تأیید نکنه ادعای گواهی ندارن.
-  const showCertificate = format !== "video";
-  const shownGuarantees = showCertificate ? guarantees : guarantees.slice(1);
+  // مالک تأیید کرد که خریدارهای پرتفولیو و پروتوتایپ هم گواهی می‌گیرن.
+  // تعداد فارغ‌التحصیل‌ها (graduates) همچنان فقط برای UI و UX شمرده می‌شه.
+  const showCertificate = true;
+  const shownGuarantees = guarantees;
   // کش‌شده (یک ساعت)، نه per-request؛ صفحه ایستا می‌مونه
   const graduates = track
     ? (await getGraduates()).filter((g) => g.track === track.toUpperCase()).length

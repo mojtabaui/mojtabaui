@@ -93,8 +93,9 @@ export const COURSE = {
 
     // ── بخش‌های فروشِ صفحهٔ تکِ دوره (src/components/course-detail) ──
     // هر جمله این‌جا باید با داده‌ی خود سایت بخونه: planner.ts، howItWorks در
-    // home.ts، EnrollModal و START_NOTES. ادعای تازه (ضمانت، بازگشت وجه، ظرفیت،
-    // تاریخ) این‌جا نمیاد مگه اول توی سایت ثبت شده باشه.
+    // home.ts، EnrollModal و START_NOTES. ادعای تازه (ظرفیت، تاریخ شروع) این‌جا
+    // نمیاد مگه اول مالک تأیید کرده باشه. بازگشت وجه (تا یک هفته بعد از ثبت‌نام)،
+    // گواهی و گروه دانشجویی دوره‌های ویدیویی رو مالک تأیید کرده.
     detail: {
       buyBar: { enroll: "ثبت‌نام", from: "قیمت دوره" },
 
@@ -131,6 +132,7 @@ export const COURSE = {
           video: [
             { title: "به تمپوی خودت", desc: "برنامه‌ی هفتگی و ضرب‌الاجل نداره؛ هر وقت خواستی می‌بینی." },
             { title: "تمرین همراه ویدیو", desc: "پروژه‌های داخل ویدیوها رو قدم‌به‌قدم با خودت می‌سازی." },
+            { title: "گروه دانشجویی", desc: "توی گروه دانشجوهای دوره عضو می‌شی و می‌تونی سؤال و کارت رو با بقیه در میون بذاری." },
             { title: "لایسنس اسپات‌پلیر", desc: "بعد از خرید لایسنس اسپات‌پلیر می‌گیری و ویدیوها در اختیارته تا هر وقت خواستی مرور کنی." },
           ],
         },
@@ -196,6 +198,8 @@ export const COURSE = {
           { label: "برنامه‌ی هفتگی", has: [true, true, false] },
           { label: "بررسی تسک و پروژه توسط منتور", has: [true, true, false] },
           { label: "جلسه‌ی گروهی زنده هر هفته", has: [true, false, false] },
+          { label: "گواهی پایان دوره", has: [true, true, true] },
+          { label: "گروه دانشجویی", has: [true, true, true] },
         ],
         price: "قیمت",
         from: (p: string) => `از ${p}`,
@@ -230,6 +234,14 @@ export const COURSE = {
         videoMentor: {
           q: "این دوره منتور یا بررسی تسک داره؟",
           a: "نه. این دوره فقط ویدیوئه و برنامه‌ی هفتگی یا بررسی تسک نداره. اگه اینا رو می‌خوای، دوره‌های رابط کاربری و تجربه کاربری نسخه‌ی ویدیویی + منتور دارن.",
+        },
+        videoGroup: {
+          q: "گروه دانشجویی و گواهی هم دارم؟",
+          a: "بله. توی گروه دانشجوهای دوره عضو می‌شی، پشتیبانی ۱۲ ماهه‌ی تلگرامی داری و بعد از دوره گواهی پایان دوره می‌گیری.",
+        },
+        refund: {
+          q: "سیاست بازگشت وجه چیه؟",
+          a: "تا یک هفته بعد از ثبت‌نام می‌تونی درخواست بازگشت وجه بدی. از پشتیبانی تلگرام پیگیری کن.",
         },
         videoAccess: {
           q: "تا کِی به ویدیوها دسترسی دارم؟",
@@ -425,6 +437,7 @@ export const COURSE = {
           video: [
             { title: "At your own tempo", desc: "No weekly plan and no deadlines; watch whenever you like." },
             { title: "Practise along", desc: "You build the projects in the videos step by step yourself." },
+            { title: "Student group", desc: "You join the course's student group, where you can ask questions and share your work with the others." },
             { title: "SpotPlayer licence", desc: "After purchase you get a SpotPlayer licence and the videos stay with you to revisit whenever you want." },
           ],
         },
@@ -490,6 +503,8 @@ export const COURSE = {
           { label: "A weekly plan", has: [true, true, false] },
           { label: "Tasks and project reviewed by a mentor", has: [true, true, false] },
           { label: "A live group session every week", has: [true, false, false] },
+          { label: "Certificate of completion", has: [true, true, true] },
+          { label: "A student group", has: [true, true, true] },
         ],
         price: "Price",
         from: (p: string) => `from ${p}`,
@@ -524,6 +539,14 @@ export const COURSE = {
         videoMentor: {
           q: "Does this course have a mentor or task review?",
           a: "No. This course is video only, with no weekly plan or task review. If you want those, the UI and UX courses have a video + mentor version.",
+        },
+        videoGroup: {
+          q: "Is there a student group and a certificate?",
+          a: "Yes. You join the course's student group, get 12 months of Telegram support, and receive a certificate of completion after the course.",
+        },
+        refund: {
+          q: "What is the refund policy?",
+          a: "You can ask for a refund up to one week after you enrol. Follow it up with support on Telegram.",
         },
         videoAccess: {
           q: "How long do I have access to the videos?",
