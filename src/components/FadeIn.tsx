@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 
 interface Props {
   children: ReactNode;
@@ -13,7 +13,16 @@ interface Props {
 export default function FadeIn({ children, delay = 0, y = 28, className = "" }: Props) {
   // با «کاهش حرکت» محتوا از اول دیده می‌شه؛ هیچ‌وقت پنهانش نمی‌کنیم
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  // سرور از «کاهش حرکت» خبر نداره و همین div رو با opacity: 0 می‌فرسته؛ موقع
+  // hydration ری‌اکت استایلِ سرور رو دست نمی‌زنه، پس اگه خودمون پاکش نکنیم
+  // محتوا روی گوشی‌ای که «کاهش حرکت» روشنه برای همیشه نامرئی می‌مونه.
+  useEffect(() => {
+    if (!reduce || !ref.current) return;
+    ref.current.style.opacity = "";
+    ref.current.style.transform = "";
+  }, [reduce]);
+  if (reduce) return <div ref={ref} className={className}>{children}</div>;
 
   return (
     <motion.div

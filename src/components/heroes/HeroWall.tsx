@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
 import { HeroCtas, TrustLine } from "./shared";
+import { PomGlyph } from "@/components/yalda/YaldaArt";
 import { NEW_HERO_COPY, WORK_DARK, WORK_LIGHT } from "./work";
 import { studentProjects } from "@/lib/mock-data";
 import s from "./heroes.module.css";
@@ -62,7 +63,7 @@ function Row({ items, className }: { items: Work[]; className: string }) {
   );
 }
 
-export default function HeroWall({ lang }: { lang: Lang }) {
+export default function HeroWall({ lang, badge }: { lang: Lang; badge?: { text: string; href: string } }) {
   const c = NEW_HERO_COPY[lang];
   // تیره و روشن یکی‌درمیون، تا دیوار یکنواخت نشه
   const mix = (a: string[], b: string[]) => a.flatMap((v, i) => (b[i] ? [v, b[i]] : [v])).flatMap(toWork);
@@ -94,13 +95,23 @@ export default function HeroWall({ lang }: { lang: Lang }) {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="relative mx-auto max-w-2xl pt-12 text-center lg:pt-16">
-          <Link
-            href="/robotype"
-            className="inline-flex items-center gap-2 rounded-full border border-[#e0d6ff] bg-white px-3 py-1.5 font-body text-[12.5px] text-[#5b3fd4] transition-colors hover:border-[#7c5cfc]/50"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#7c5cfc]" aria-hidden />
-            {c.badge}
-          </Link>
+          {badge ? (
+            <Link
+              href={badge.href}
+              className="inline-flex items-center gap-2 rounded-full border border-[#f3b9c6] bg-white px-3 py-1.5 font-body text-[12.5px] font-bold text-[#cf2347] transition-colors hover:border-[#cf2347]/60"
+            >
+              <PomGlyph size={13} />
+              {badge.text}
+            </Link>
+          ) : (
+            <Link
+              href="/robotype"
+              className="inline-flex items-center gap-2 rounded-full border border-[#e0d6ff] bg-white px-3 py-1.5 font-body text-[12.5px] text-[#5b3fd4] transition-colors hover:border-[#7c5cfc]/50"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#7c5cfc]" aria-hidden />
+              {c.badge}
+            </Link>
+          )}
           <h1 className="mt-5 font-body font-black text-[#1a1714] text-[clamp(1.55rem,3vw,2.5rem)] leading-[1.45] tracking-tight">
             {c.title[0]}
             <br />

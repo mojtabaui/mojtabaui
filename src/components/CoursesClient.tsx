@@ -41,9 +41,10 @@ export default function CoursesClient({ infinityCourses, videoCourses, workshopC
   const lang = useLang();
   const copy = TAB_COPY[lang];
   const [active, setActive] = useState<TabKey>("video");
-  // تب‌های خالی نمایش داده نمی‌شن (مثلاً وقتی کارگاهی فعال نیست)
+  // تب‌های خالی نمایش داده نمی‌شن (مثلاً وقتی کارگاهی فعال نیست، یا وقتی
+  // صفحه دوره‌های بی‌نهایت رو نمی‌فرسته). با یک تب، خودِ نوارِ تب هم لازم نیست.
   const tabs = (Object.keys(copy) as TabKey[])
-    .filter((key) => (key === "workshop" ? workshopCourses.length > 0 : true))
+    .filter((key) => (key === "workshop" ? workshopCourses.length > 0 : key === "infinity" ? infinityCourses.length > 0 : true))
     .map((key) => ({ key, icon: TAB_ICON[key], ...copy[key] }));
   const list =
     active === "infinity" ? infinityCourses : active === "workshop" ? workshopCourses : videoCourses;
@@ -51,7 +52,7 @@ export default function CoursesClient({ infinityCourses, videoCourses, workshopC
   return (
     <div>
       {/* Tabs */}
-      <div className="flex items-center gap-2 mb-10 p-1 bg-white border border-[#e8e2d9] rounded-2xl w-fit">
+      <div className={`items-center gap-2 mb-10 p-1 bg-white border border-[#e8e2d9] rounded-2xl w-fit ${tabs.length > 1 ? "flex" : "hidden"}`}>
         {tabs.map((tab) => (
           <button
             key={tab.key}

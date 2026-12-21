@@ -108,8 +108,12 @@ export default function CampaignBanner({
           style={{ backgroundImage: "radial-gradient(#4a0d33 1.4px, transparent 1.7px)", backgroundSize: "8px 8px" }}
         />
         {/* تصویرهای دو لبه؛ فقط روی صفحهٔ پهن و بیرون‌زده از لبه */}
-        <YaldaArt kind="half" ground="red" size={92} grain={false} className="pointer-events-none absolute -start-6 -top-5 hidden rotate-[-14deg] sm:block" />
-        <YaldaArt kind="moon" ground="red" size={62} grain={false} className="pointer-events-none absolute -end-2 -top-1 hidden sm:block" />
+        <div className="pointer-events-none absolute -start-6 -top-5 hidden rotate-[-14deg] sm:block">
+          <YaldaArt kind="half" ground="red" size={92} grain={false} />
+        </div>
+        <div className="pointer-events-none absolute -end-2 -top-1 hidden sm:block">
+          <YaldaArt kind="moon" ground="red" size={62} grain={false} />
+        </div>
 
         <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0 sm:ps-16">

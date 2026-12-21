@@ -27,7 +27,7 @@ import { isYalda, yaldaPeriod } from "@/lib/yalda-meta";
 import { YaldaArt, YaldaHangers } from "@/components/yalda/YaldaArt";
 import YaldaBand from "@/components/yalda/YaldaBand";
 import { MISSIONS, EPISODE_COUNT } from "@/lib/odyssey";
-import { ROBOTYPE_CAMPAIGN_ID, ROBOTYPE_PRICE } from "@/lib/ai7-curriculum";
+import { ROBOTYPE_PRICE } from "@/lib/ai7-curriculum";
 
 
 /**
@@ -39,6 +39,13 @@ import { ROBOTYPE_CAMPAIGN_ID, ROBOTYPE_PRICE } from "@/lib/ai7-curriculum";
  * هیروی پیش‌فرض wall هست (دیوار متحرکِ پروژه‌های دانشجوها)؛ کلیدِ ناموجود
  * (مثل classic) هیروی قدیمی رو نشون می‌ده. فهرست کلیدها در /hero-lab.
  */
+/**
+ * موقتاً خاموش: دوره‌های بی‌نهایت ثبت‌نامشون بسته‌ست و دیدنشون کنارِ دوره‌های
+ * ویدیویی توی صفحهٔ اصلی گیج‌کننده بود. با true شدنِ این، تبِ بی‌نهایت، ستونِ
+ * بی‌نهایت در «روند دوره‌ها» و سؤال‌های رایجِ بی‌نهایت برمی‌گردن.
+ */
+const SHOW_INFINITY = false;
+
 export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang; heroKey?: string }) {
   const heroEntry = HEROES[heroKey];
   const Hero = heroEntry?.Component;
@@ -54,7 +61,12 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
   const { campaign, now } = await getCurrentCampaign();
   const infinity = localizeCourses(applyCampaignPrices(infinityCourses, campaign, now), lang);
   const videos = localizeCourses(applyCampaignPrices(videoCourses, campaign, now), lang);
-  const faqs = (infinity[0]?.faqs ?? []).slice(0, 6);
+  const faqs = ((SHOW_INFINITY ? infinity : videos)[0]?.faqs ?? infinity[0]?.faqs ?? [])
+    .filter((f) => SHOW_INFINITY || !/بی‌نهایت|infinity/i.test(f.q))
+    .slice(0, 6);
+  const tracks = SHOW_INFINITY ? t.howItWorks.tracks : t.howItWorks.tracks.slice(1);
+  // نکتهٔ دوم («جلسات آنلاین بی‌نهایت») فقط به بی‌نهایت مربوطه
+  const notes = t.howItWorks.notes.map((n, i) => ({ ...n, i })).filter((n) => SHOW_INFINITY || n.i !== 1);
   // کارت روبوتایپ توی شبکهٔ دوره‌ها
   const rOffer = robotypeOffer(campaign, now, lang);
   const rFull = ROBOTYPE_PRICE.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
@@ -81,7 +93,14 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
             نمایشگرِ کوتاه، بلوکِ ته‌چینِ دسکتاپ از بالا می‌زد بیرون و
             نوتِ «+۶٬۵۰۰ نفر» می‌رفت زیر منو. */}
         {Hero ? (
-          <Hero lang={lang} />
+          <Hero
+            lang={lang}
+            badge={
+              yalda
+                ? { text: rtl ? "تخفیف یلدایی تا سوم دی ماه!" : "Yalda sale until 24 December!", href: "/courses" }
+                : undefined
+            }
+          />
         ) : (
         <section
           className="dot-bg overflow-hidden relative flex flex-col pt-[var(--nav-h)]"
@@ -191,9 +210,6 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
           <YaldaBand
             lang={lang}
             period={yaldaPeriod(campaign, lang)}
-            robotype={campaign.prices[ROBOTYPE_CAMPAIGN_ID]}
-            robotypeWas={ROBOTYPE_PRICE}
-            offline={campaign.prices["ui-offline"]}
           />
         )}
 
@@ -288,7 +304,11 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
                   {t.courses.title}
                 </h2>
                 <p className="text-[#a09990] text-sm font-body mt-1">
-                  {t.courses.subtitle}
+                  {SHOW_INFINITY
+                    ? t.courses.subtitle
+                    : rtl
+                      ? "ویدیویی، با برنامهٔ هفتگی و بررسیِ منتور"
+                      : "Video courses with a weekly plan and mentor review"}
                 </p>
               </div>
               <Link
@@ -300,7 +320,7 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
               </Link>
             </div>
           </FadeIn>
-          <CoursesClient infinityCourses={infinity} videoCourses={videos} workshopCourses={[]} robotype={robotypeCard} />
+          <CoursesClient infinityCourses={SHOW_INFINITY ? infinity : []} videoCourses={videos} workshopCourses={[]} robotype={robotypeCard} />
         </div>
         </section>
 
@@ -325,8 +345,8 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
               </div>
             </FadeIn>
 
-            <div className="grid lg:grid-cols-2 gap-6">
-              {t.howItWorks.tracks.map((track, ti) => (
+            <div className={`grid gap-6 ${tracks.length > 1 ? "lg:grid-cols-2" : ""}`}>
+              {tracks.map((track, ti) => (
                 <FadeIn key={track.name} delay={ti === 0 ? 0 : 0.1}>
                   <div
                     className={`h-full rounded-3xl p-8 border ${
@@ -367,8 +387,8 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
 
             {/* نوارِ نکته‌ها: چیزهایی که فارغ از نسخه، برای همه صادقه */}
             <FadeIn delay={0.15}>
-              <div className="grid sm:grid-cols-3 gap-4 mt-6">
-                {t.howItWorks.notes.map(({ title, desc }, i) => {
+              <div className={`grid gap-4 mt-6 ${notes.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                {notes.map(({ title, desc, i }) => {
                   const Icon = [Gift, MonitorPlay, MessageCircle][i] ?? Gift;
                   return (
                   <div key={title} className="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
@@ -595,9 +615,17 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
         <section className="py-28 md:py-32 bg-[#1a1714] relative overflow-hidden">
           {yalda && (
             <>
-              <YaldaArt kind="half" ground="dark" size={260} className="yalda-float pointer-events-none absolute -bottom-16 -start-14 hidden lg:block" />
-              <YaldaArt kind="book" ground="dark" size={190} className="pointer-events-none absolute -end-6 top-10 hidden rotate-12 lg:block" />
-              <YaldaArt kind="moon" ground="dark" size={84} className="pointer-events-none absolute end-6 top-4 lg:hidden" />
+              {/* globals.css به svg می‌گه display: block و کلاسِ hidden رو خنثی می‌کنه؛
+                  پس پنهان‌کردنِ واکنش‌گرا روی یک div دورِ تصویر انجام می‌شه. */}
+              <div className="pointer-events-none absolute -bottom-16 -start-14 hidden lg:block">
+                <YaldaArt kind="half" ground="dark" size={260} className="yalda-float" />
+              </div>
+              <div className="pointer-events-none absolute -end-6 top-10 hidden rotate-12 lg:block">
+                <YaldaArt kind="book" ground="dark" size={190} />
+              </div>
+              <div className="pointer-events-none absolute end-6 top-4 lg:hidden">
+                <YaldaArt kind="moon" ground="dark" size={84} />
+              </div>
             </>
           )}
           {/* Violet glow */}

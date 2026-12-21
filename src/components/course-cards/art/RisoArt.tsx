@@ -140,6 +140,13 @@ export default function RisoArt({ slug, id, className }: { slug: string; id: str
   return (
     <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" aria-hidden focusable="false" className={className} direction="ltr">
       <defs>
+        {/* بافتِ کاغذ و مرکب فقط روی دسکتاپ: این فیلترها (به‌خصوص کاغذ که کلِ BLEED
+            رو می‌پوشونه) روی iOS حافظهٔ زیادی می‌برن و بخش‌های صفحه خالی رندر می‌شن. */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `@media (min-width:1024px) and (pointer:fine){.${id}-i{filter:url(#${id}-ink)}.${id}-p{display:inline;filter:url(#${id}-paper)}}`,
+          }}
+        />
         <pattern id={`${id}-dotA`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
           <circle cx="3" cy="3" r="1.9" fill={a} />
         </pattern>
@@ -158,17 +165,17 @@ export default function RisoArt({ slug, id, className }: { slug: string; id: str
       </defs>
 
       <rect {...BLEED} fill="#f1ebe0" />
-      <rect {...BLEED} filter={`url(#${id}-paper)`} opacity=".45" />
+      <rect {...BLEED} className={`${id}-p`} display="none" opacity=".45" />
 
-      <g style={ink} filter={`url(#${id}-ink)`} opacity=".92">
+      <g style={ink} className={`${id}-i`} opacity=".92">
         <Subject a={a} b={b} id={id} layer="a" />
         <RegMark x={276} y={24} color={a} />
       </g>
-      <g style={ink} filter={`url(#${id}-ink)`} opacity=".9" transform="translate(2.5 -2)">
+      <g style={ink} className={`${id}-i`} opacity=".9" transform="translate(2.5 -2)">
         <Subject a={a} b={b} id={id} layer="b" />
         <RegMark x={276} y={24} color={b} />
       </g>
-      <g style={ink} fill={i1} fontSize="9" letterSpacing="2.4" filter={`url(#${id}-ink)`}>
+      <g style={ink} fill={i1} fontSize="9" letterSpacing="2.4" className={`${id}-i`}>
         <text x="22" y="286" style={{ fontFamily: FONT_EN, fontWeight: 700 }}>
           {ISSUE[kind]} · {SUBJECT_EN[kind]}
         </text>

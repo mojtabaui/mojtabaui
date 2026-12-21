@@ -16,7 +16,8 @@ import HeroCompare from "./HeroCompare";
 
 export type HeroEntry = {
   name: string;
-  Component: (props: { lang: Lang }) => JSX.Element | Promise<JSX.Element>;
+  /** badge: متنِ موقتِ قرصِ بالای تیتر (مثلاً کمپین)؛ هیرویی که قرص نداره نادیده‌اش می‌گیره */
+  Component: (props: { lang: Lang; badge?: { text: string; href: string } }) => JSX.Element | Promise<JSX.Element>;
   /** سکشن ROBOTYPE درست زیر همین هیرو بیاد (قبل از نوار آمار): section سکشن کامل، panel کارتی که روی هیرو بالا میاد */
   robotypeNext?: "section" | "panel";
 };

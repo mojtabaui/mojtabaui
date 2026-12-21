@@ -98,7 +98,8 @@ export function YaldaArt({
   const t = TONE[ground];
   const dots = `url(#${id}d)`;
   const ink: CSSProperties = t.mul ? { mixBlendMode: "multiply" } : {};
-  const f = grain ? `url(#${id}g)` : undefined;
+  // بافتِ مرکب با کلاس و فقط روی دسکتاپ اعمال می‌شه (پایینِ همین فایل، تگِ style)
+  const f = grain ? `${id}i` : undefined;
   // لایهٔ دوم مثل چاپِ واقعی دقیق روی لایهٔ اول نمی‌افته
   const off = "translate(3 -2.5)";
 
@@ -107,11 +108,11 @@ export function YaldaArt({
     case "pom":
       art = (
         <>
-          <g style={ink} filter={f}>
+          <g style={ink} className={f}>
             <path d={POM_BODY} fill={t.body} />
             <path d={POM_CROWN} fill={t.body} />
           </g>
-          <g style={ink} filter={f} transform={off}>
+          <g style={ink} className={f} transform={off}>
             <path d="M172 118 C172 158 140 186 100 186 C76 186 55 176 42 160 C86 176 146 150 152 78 C165 90 172 103 172 118Z" fill={dots} />
             <path d="M122 46 C134 12 170 8 190 22 C180 54 146 62 122 46Z" fill={t.shade} />
           </g>
@@ -125,17 +126,17 @@ export function YaldaArt({
     case "half":
       art = (
         <>
-          <g style={ink} filter={f}>
+          <g style={ink} className={f}>
             <path d="M84 32 L78 6 L92 19 L100 4 L108 19 L122 6 L116 32Z" fill={t.body} />
             <circle cx="100" cy="106" r="86" fill={t.body} />
           </g>
           <circle cx="100" cy="106" r="73" fill={t.knock} />
-          <g style={ink} filter={f}>
+          <g style={ink} className={f}>
             {HALF_SEEDS.map((s, i) => (
               <path key={i} d={SEED} transform={`translate(${s.x} ${s.y}) rotate(${s.rot}) scale(.9)`} fill={t.body} />
             ))}
           </g>
-          <g style={ink} filter={f} transform={off}>
+          <g style={ink} className={f} transform={off}>
             <path d="M100 33 A73 73 0 0 1 100 179 A95 95 0 0 0 100 33Z" fill={dots} />
             <circle cx="100" cy="106" r="86" fill="none" stroke={t.shade} strokeWidth="3" />
           </g>
@@ -146,10 +147,10 @@ export function YaldaArt({
     case "melon":
       art = (
         <g transform="rotate(-18 100 100) translate(0 22)">
-          <g style={ink} filter={f}>
+          <g style={ink} className={f}>
             <path d="M36 78 A64 64 0 0 0 164 78Z" fill={t.body} />
           </g>
-          <g style={ink} filter={f} transform={off}>
+          <g style={ink} className={f} transform={off}>
             <path d="M16 78 A84 84 0 0 0 184 78 L171 78 A71 71 0 0 1 29 78Z" fill={t.shade} />
             <path d="M36 78 A64 64 0 0 0 164 78 L142 78 A42 42 0 0 1 58 78Z" fill={dots} />
           </g>
@@ -174,13 +175,13 @@ export function YaldaArt({
             <circle cx="94" cy="106" r="68" fill="#fff" />
             <circle cx="124" cy="86" r="58" fill="#000" />
           </mask>
-          <g style={ink} filter={f} transform={off}>
+          <g style={ink} className={f} transform={off}>
             <circle cx="112" cy="100" r="78" fill={dots} opacity=".85" />
           </g>
-          <g style={ink} filter={f}>
+          <g style={ink} className={f}>
             <rect width="200" height="200" fill={t.pop} mask={`url(#${id}m)`} />
           </g>
-          <g style={ink} filter={f}>
+          <g style={ink} className={f}>
             <path d={sparkle(138, 78, 22)} fill={t.body} />
             <path d={sparkle(170, 128, 11)} fill={t.body} />
             <path d={sparkle(110, 36, 9)} fill={t.pop} />
@@ -192,12 +193,12 @@ export function YaldaArt({
     case "book":
       art = (
         <>
-          <g style={ink} filter={f} transform={off}>
+          <g style={ink} className={f} transform={off}>
             <circle cx="100" cy="96" r="80" fill={dots} opacity=".8" />
           </g>
           <path d="M100 66 C82 52 50 50 22 60 V156 C50 146 82 148 100 160Z" fill={t.page} />
           <path d="M100 66 C118 52 150 50 178 60 V156 C150 146 118 148 100 160Z" fill={t.page} />
-          <g fill="none" stroke={t.shade} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" style={ink} filter={f}>
+          <g fill="none" stroke={t.shade} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" style={ink} className={f}>
             <path d="M100 66 C82 52 50 50 22 60 V156 C50 146 82 148 100 160Z" />
             <path d="M100 66 C118 52 150 50 178 60 V156 C150 146 118 148 100 160Z" />
           </g>
@@ -215,7 +216,7 @@ export function YaldaArt({
     case "seeds":
       art = (
         <>
-          <g style={ink} filter={f}>
+          <g style={ink} className={f}>
             {[
               [40, 44, -30, 1.5],
               [104, 30, 20, 1.2],
@@ -228,7 +229,7 @@ export function YaldaArt({
               <path key={`${x}-${y}`} d={SEED} transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} fill={t.body} />
             ))}
           </g>
-          <g style={ink} filter={f} transform={off}>
+          <g style={ink} className={f} transform={off}>
             {[
               [160, 60, 70, 1.5],
               [70, 104, 110, 1.3],
@@ -258,6 +259,9 @@ export function YaldaArt({
         <pattern id={`${id}d`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
           <circle cx="3.5" cy="3.5" r="2.2" fill={t.shade} />
         </pattern>
+        {/* فیلترِ بافت روی گوشی خاموشه: feTurbulence روی iOS حافظهٔ زیادی می‌بره و
+            بخش‌های صفحه خالی رندر می‌شن. شکل و ترام و رنگ همون می‌مونه. */}
+        {grain && <style dangerouslySetInnerHTML={{ __html: `@media (min-width:1024px) and (pointer:fine){.${id}i{filter:url(#${id}g)}}` }} />}
         {grain && (
           <filter id={`${id}g`} x="-10%" y="-10%" width="120%" height="120%">
             <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="4" result="n" />
