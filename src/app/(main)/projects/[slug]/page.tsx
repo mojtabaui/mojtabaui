@@ -15,7 +15,7 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-/** فقط اسلاگ‌های موجود؛ بقیه ۴۰۴ واقعی می‌گیرن، نه صفحهٔ خالی با کد ۲۰۰ */
+/** فقط اسلاگ‌های موجود معتبرن؛ بقیه صفحهٔ ۴۰۴ رو می‌بینن */
 export const dynamicParams = false;
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
