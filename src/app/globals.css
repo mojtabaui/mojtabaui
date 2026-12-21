@@ -516,4 +516,10 @@ html[lang="fa"] .neo-cap {
   50% { transform: rotate(2.5deg); }
 }
 .yalda-sway { animation: yalda-sway 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
-@media (prefers-reduced-motion: reduce) { .yalda-sway { animation: none; } }
+/* نوارِ متحرکِ یلدا: چهار تکرار داره، پس یک‌چهارم که بره دوباره همون‌جاست */
+@keyframes yalda-marquee { to { transform: translateX(-25%); } }
+.yalda-marquee { animation: yalda-marquee 38s linear infinite; }
+/* شناورِ ملایمِ انارِ بزرگِ پوستر */
+@keyframes yalda-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+.yalda-float { animation: yalda-float 9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .yalda-sway, .yalda-marquee, .yalda-float { animation: none; } }

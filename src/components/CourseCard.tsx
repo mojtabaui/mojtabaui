@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Course, formatPrice, formatStudents, courseTypeLabel } from "@/lib/mock-data";
 import { useLang } from "@/components/Providers";
 import { YALDA_ID } from "@/lib/yalda-meta";
-import { Pomegranate, YaldaRibbon } from "@/components/yalda/YaldaArt";
+import { YaldaArt, YaldaRibbon } from "@/components/yalda/YaldaArt";
 import RisoArt, { RISO_INKS } from "@/components/course-cards/art/RisoArt";
 import { artKind } from "@/components/course-cards/art/shared";
 
@@ -75,11 +75,9 @@ export default function CourseCard({ course }: { course: Course }) {
             {flag}
           </span>
         )}
+        {/* انارِ ریسو روی همون کاغذِ تصویر چاپ می‌شه (multiply) */}
         {yalda && (
-          <>
-            <Pomegranate size={44} className="pointer-events-none absolute -start-2 -bottom-2 rotate-[-16deg]" />
-            <YaldaRibbon className="absolute start-9 bottom-3">{lang === "fa" ? "تخفیف یلدایی" : "Yalda sale"}</YaldaRibbon>
-          </>
+          <YaldaArt kind="pom" ground="paper" size={86} className="pointer-events-none absolute -start-3 -top-4 rotate-[-14deg]" />
         )}
       </div>
 
@@ -107,7 +105,8 @@ export default function CourseCard({ course }: { course: Course }) {
           {course.comingSoon ? (
             <div className="font-body text-[15px] font-black text-[#1a1714]">{tc.closed}</div>
           ) : (
-            <div className="flex items-baseline gap-2">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1.5">
+              {yalda && <YaldaRibbon className="basis-full">{lang === "fa" ? "تخفیف یلدایی" : "Yalda sale"}</YaldaRibbon>}
               <span className="font-body text-[17px] font-black text-[#1a1714]">{formatPrice(course.price, lang)}</span>
               {course.originalPrice && (
                 <span className="font-body text-[12.5px] text-[#a09990] line-through">{formatPrice(course.originalPrice, lang)}</span>

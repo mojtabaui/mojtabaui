@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { campaignPhase, type CampaignInfo } from "@/lib/campaign";
 import { isYalda, yaldaPeriod } from "@/lib/yalda-meta";
-import { Pomegranate, PomegranateHalf, Seeds, YaldaRibbon } from "@/components/yalda/YaldaArt";
+import { PomGlyph, YaldaArt, YaldaRibbon } from "@/components/yalda/YaldaArt";
 
 const COPY = {
   fa: {
@@ -87,50 +87,53 @@ export default function CampaignBanner({
         <div
           key={i}
           className={`flex flex-col items-center min-w-[2.15rem] sm:min-w-[2.4rem] rounded-md px-1 py-0.5 ${
-            yalda ? "bg-black/25 ring-1 ring-[#e8b04b]/35" : "bg-white/[0.08]"
+            yalda ? "bg-[#1a1714]" : "bg-white/[0.08]"
           }`}
         >
           <span className="font-display font-bold text-[13px] sm:text-sm leading-4 tabular-nums">{num(parts[i])}</span>
-          <span className={`font-body text-[9px] leading-3 ${yalda ? "text-[#f6cf7a]/80" : "text-white/45"}`}>{t.units[i]}</span>
+          <span className={`font-body text-[9px] leading-3 ${yalda ? "text-[#f6efe2]/70" : "text-white/45"}`}>{t.units[i]}</span>
         </div>
       ))}
     </div>
   );
 
-  // نسخهٔ یلدا: زمینهٔ شرابی، ربان و انار. همون ارتفاع ثابتِ یک ردیف.
+  // نسخهٔ یلدا: زمینهٔ قرمزِ انار با ترامِ نقطه‌ای و تصویرهای ریسو. همون
+  // ارتفاعِ ثابتِ یک ردیف (--campaign-h).
   if (yalda) {
     return (
-      <div
-        className="campaign-bar relative w-full h-[var(--campaign-h)] overflow-hidden text-[#fff3e3] border-b border-[#e8b04b]/40"
-        style={{ background: "linear-gradient(90deg,#3b0a16 0%,#7a1230 50%,#3b0a16 100%)" }}
-      >
-        {/* انارهای کنج‌ها؛ فقط روی صفحهٔ پهن، و بیرون‌زده از لبه */}
-        <PomegranateHalf size={74} className="pointer-events-none absolute -start-5 -top-4 hidden rotate-[-14deg] sm:block" />
-        <Seeds size={44} className="pointer-events-none absolute start-14 top-1 hidden opacity-90 lg:block" />
-        <Pomegranate size={60} className="pointer-events-none absolute -end-4 -top-3 hidden rotate-[14deg] sm:block" />
-        <Seeds size={40} className="pointer-events-none absolute end-14 top-2 hidden rotate-45 opacity-90 lg:block" />
+      <div className="campaign-bar relative w-full h-[var(--campaign-h)] overflow-hidden bg-[#cf2347] text-[#f6efe2]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-25"
+          style={{ backgroundImage: "radial-gradient(#4a0d33 1.4px, transparent 1.7px)", backgroundSize: "8px 8px" }}
+        />
+        {/* تصویرهای دو لبه؛ فقط روی صفحهٔ پهن و بیرون‌زده از لبه */}
+        <YaldaArt kind="half" ground="red" size={92} grain={false} className="pointer-events-none absolute -start-6 -top-5 hidden rotate-[-14deg] sm:block" />
+        <YaldaArt kind="moon" ground="red" size={62} grain={false} className="pointer-events-none absolute -end-2 -top-1 hidden sm:block" />
 
         <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0 sm:ps-16">
-            <YaldaRibbon tone="gold" className="hidden md:inline-flex shrink-0">
+            <YaldaRibbon tone="paper" className="hidden md:inline-flex shrink-0">
               {t.yaldaTitle}
             </YaldaRibbon>
-            <Pomegranate size={26} leaf={false} className="shrink-0 md:hidden" />
             <div className="min-w-0">
-              <p className="font-body font-extrabold text-[13px] sm:text-sm leading-5 truncate md:hidden">{t.yaldaTitle}</p>
-              <p className="font-body text-[11px] sm:text-[13px] leading-4 sm:leading-5 text-[#fff3e3]/85 truncate">
-                <span className="font-bold text-[#f6cf7a]">{t.yaldaPeriod}:</span> {yaldaPeriod(campaign, lang)}
+              <p className="flex items-center gap-1.5 font-body font-black text-[13px] sm:text-sm leading-5 truncate md:hidden">
+                <PomGlyph size={14} className="shrink-0" />
+                {t.yaldaTitle}
+              </p>
+              <p className="font-body text-[11px] sm:text-[13px] font-semibold leading-4 sm:leading-5 truncate">
+                <span className="font-extrabold text-[#ffd23f]">{t.yaldaPeriod}:</span> {yaldaPeriod(campaign, lang)}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0 sm:pe-14">
-            <span className="hidden lg:inline font-body text-xs text-[#fff3e3]/70">{live ? t.live : t.upcoming}</span>
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0 sm:pe-12">
+            <span className="hidden lg:inline font-body text-xs font-semibold text-[#f6efe2]/90">{live ? t.live : t.upcoming}</span>
             {timer}
             {live && (
               <Link
                 href="/courses"
-                className="hidden md:inline-flex font-body text-xs font-bold bg-[#e8b04b] text-[#3b0a16] rounded-full px-4 py-1.5 hover:bg-[#f6cf7a] transition-colors"
+                className="hidden md:inline-flex font-body text-xs font-extrabold bg-[#f6efe2] text-[#1a1714] rounded-full px-4 py-1.5 shadow-[2px_-2px_0_#1a1714] hover:bg-white transition-colors"
               >
                 {t.cta}
               </Link>
