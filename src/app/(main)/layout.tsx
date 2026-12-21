@@ -73,6 +73,10 @@ export async function generateMetadata(): Promise<Metadata> {
 import Providers from "@/components/Providers";
 import { getCurrentCampaign } from "@/lib/campaign.server";
 
+// قیمت‌های کمپین (مثل یلدا) توی صفحه‌های ایستا پخته می‌شن؛ با این بازهٔ ده‌دقیقه‌ای
+// بعد از پایان کمپین قیمت‌ها خودشون برمی‌گردن.
+export const revalidate = 600;
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // زبان از پروکسی میاد؛ همین‌جا روی <html> می‌شینه تا جهت، فونت و
   // معنای صفحه برای مرورگر و اسکرین‌ریدر یکی باشه

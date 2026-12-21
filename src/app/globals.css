@@ -507,3 +507,13 @@ img, svg, video, canvas {
 html[lang="fa"] .neo-cap {
   letter-spacing: normal;
 }
+
+/* ── یلدا ───────────────────────────────────────────────────────────
+   تکان خیلی ملایمِ اناره‌ها. فقط transform، هیچ محتوایی پنهان نمی‌شه، و
+   با «کاهش حرکت» (سیستم‌عامل) کلاً خاموشه. */
+@keyframes yalda-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+.yalda-sway { animation: yalda-sway 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+@media (prefers-reduced-motion: reduce) { .yalda-sway { animation: none; } }

@@ -3,6 +3,7 @@ import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { pickCampaign, seatsFromPrices, type CampaignInfo } from "@/lib/campaign";
 import { robotypeOffer } from "@/lib/ai7-curriculum";
+import { YALDA_CAMPAIGN } from "@/lib/yalda";
 
 export const CAMPAIGN_TAG = "campaign";
 
@@ -43,7 +44,8 @@ const loadActiveCampaigns = unstable_cache(
 /** کمپینی که الان باید روی سایت دیده بشه، به‌همراه لحظه‌ای که باهاش سنجیده شد */
 export async function getCurrentCampaign(): Promise<{ campaign: CampaignInfo | null; now: number }> {
   const now = Date.now();
-  const list = await loadActiveCampaigns();
+  // یلدا اول میاد تا تا وقتی در جریانه روی کمپین‌های پنل ادمین برنده بشه
+  const list = [YALDA_CAMPAIGN, ...(await loadActiveCampaigns())];
   return { campaign: pickCampaign(list, now), now };
 }
 

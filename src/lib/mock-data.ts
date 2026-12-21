@@ -35,6 +35,8 @@ export interface Course {
   longDescription: string;
   price: number;
   originalPrice?: number;
+  /** کمپینی که قیمتِ این دوره رو پایین آورده؛ applyCampaignPrice پرش می‌کنه */
+  campaignId?: string;
   thumbnail: string;
   videoHours: number;
   mentoringHours: number;
@@ -334,6 +336,8 @@ const allCourses: Course[] = [
     afterCompletion: uiAfterCompletion,
     instructor: "مجتبا یزدانپناه",
     isBestseller: true,
+    // ثبت‌نام بسته‌ست (۳۰ آذر ۱۴۰۵). برای باز کردن دوباره این خط رو بردار.
+    comingSoon: true,
     testimonials: uiInfinityTestimonials,
   },
 
@@ -366,6 +370,8 @@ const allCourses: Course[] = [
     afterCompletion: uxAfterCompletion,
     instructor: "مجتبا یزدانپناه",
     isNew: false,
+    // ثبت‌نام بسته‌ست (۳۰ آذر ۱۴۰۵). برای باز کردن دوباره این خط رو بردار.
+    comingSoon: true,
     testimonials: uxInfinityTestimonials,
   },
 

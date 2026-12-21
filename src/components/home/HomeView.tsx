@@ -22,7 +22,9 @@ import { TESTIMONIALS } from "@/lib/i18n/dict/testimonials";
 import { localizeCourses } from "@/lib/i18n/content/courses";
 import { getCurrentCampaign } from "@/lib/campaign.server";
 import { robotypeOffer } from "@/lib/ai7-curriculum";
-import { applyCampaignPrices } from "@/lib/campaign";
+import { applyCampaignPrices, campaignPhase } from "@/lib/campaign";
+import { isYalda } from "@/lib/yalda-meta";
+import { YaldaGarland, YaldaCorner, YaldaRibbon, Seeds } from "@/components/yalda/YaldaArt";
 
 
 /**
@@ -50,6 +52,8 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
   const infinity = localizeCourses(applyCampaignPrices(infinityCourses, campaign, now), lang);
   const videos = localizeCourses(applyCampaignPrices(videoCourses, campaign, now), lang);
   const faqs = (infinity[0]?.faqs ?? []).slice(0, 6);
+  // المان‌های یلدایی فقط تا پایان کمپین نشون داده می‌شن
+  const yalda = !!campaign && isYalda(campaign) && campaignPhase(campaign, now) !== "ended";
 
   return (
     <>
@@ -170,6 +174,23 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
         </section>
         )}
 
+        {yalda && (
+          <section aria-label={rtl ? "تخفیف یلدایی" : "Yalda sale"} className="relative overflow-hidden border-b border-[#e8b04b]/30" style={{ background: "linear-gradient(180deg,#3b0a16,#5a0d24)" }}>
+            <YaldaGarland className="absolute inset-x-0 top-0 h-14 w-full opacity-95" />
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-8 flex flex-col items-center text-center gap-3">
+              <YaldaRibbon tone="gold">{rtl ? "تخفیف یلدایی" : "Yalda sale"}</YaldaRibbon>
+              <p className="font-body font-extrabold text-xl sm:text-2xl text-[#fff3e3] leading-snug">
+                {rtl ? "شب یلدا، شب انار و یادگیری" : "A Yalda night for pomegranates and learning"}
+              </p>
+              <p className="font-body text-sm text-[#fff3e3]/75 max-w-xl">
+                {rtl ? "روبوتایپ ۷ میلیون تومان و دوره‌های آفلاین هرکدوم ۴ میلیون تومان، تا ۳ دی." : "Robotype at 7M toman and each offline course at 4M toman, until 24 Dec."}
+              </p>
+            </div>
+            <Seeds size={60} className="pointer-events-none absolute start-4 bottom-1 opacity-80" />
+            <Seeds size={60} className="pointer-events-none absolute end-4 bottom-1 rotate-90 opacity-80" />
+          </section>
+        )}
+
         {robotypeFirst && <RobotypePromo lang={lang} offer={robotypeOffer(campaign, now, lang)} variant={robotypeNext} />}
 
         {/* ─── Stats band ─── */}
@@ -248,7 +269,9 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
         {/* ─── دوره‌ها (تب‌دار) ─── */}
         {/* دو سکشنِ جدا (بی‌نهایت و ویدیویی) شدن یک سکشنِ تب‌دار تا صفحه کوتاه‌تر
             بشه. تبِ کارگاه چون workshopCourses خالیه اصلاً نشون داده نمی‌شه. */}
-        <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6">
+        <section className="relative overflow-hidden">
+        {yalda && <YaldaCorner side="start" />}
+        <div className="py-24 max-w-7xl mx-auto px-4 sm:px-6">
           <FadeIn>
             <div className="flex items-end justify-between mb-10">
               <div>
@@ -272,12 +295,14 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
             </div>
           </FadeIn>
           <CoursesClient infinityCourses={infinity} videoCourses={videos} workshopCourses={[]} />
+        </div>
         </section>
 
         {/* ─── روند دوره‌ها ─── */}
         {/* دو مسیر واقعی: بی‌نهایت ۱۰ هفته با منتورینگ گروهی، آفلاین ۸ هفته با
             بررسی منتور. متن‌ها از همون اسلایدهای روند دوره اومدن. */}
         <section className="py-24 bg-[#1a1714] relative overflow-hidden">
+          {yalda && <YaldaCorner side="end" light />}
           <div className="grain-static absolute inset-0 pointer-events-none mix-blend-overlay" style={{ opacity: 0.1 }} />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
             <FadeIn>
@@ -562,6 +587,12 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
 
         {/* ─── CTA ─── */}
         <section className="py-28 md:py-32 bg-[#1a1714] relative overflow-hidden">
+          {yalda && (
+            <>
+              <YaldaCorner side="start" light />
+              <YaldaCorner side="end" light />
+            </>
+          )}
           {/* Violet glow */}
           <div
             className="absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[680px] rounded-full pointer-events-none"

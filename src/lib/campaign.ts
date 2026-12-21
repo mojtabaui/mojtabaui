@@ -103,7 +103,7 @@ export function applyCampaignPrice<T extends Course>(
   if (!campaign || campaignPhase(campaign, now) !== "live") return course;
   const p = campaign.prices[course.id];
   if (!p || p <= 0 || p >= course.price) return course;
-  return { ...course, price: p, originalPrice: course.originalPrice ?? course.price };
+  return { ...course, price: p, originalPrice: course.originalPrice ?? course.price, campaignId: campaign.id };
 }
 
 // ─── تاریخ شمسی ⇄ زمان واقعی (ساعت تهران) ───────────────────────────

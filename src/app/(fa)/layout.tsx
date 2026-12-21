@@ -5,6 +5,10 @@ import Providers from "@/components/Providers";
 import { getCurrentCampaign } from "@/lib/campaign.server";
 import { JsonLd, SITE_URL, organizationLd, personLd, websiteLd } from "@/lib/seo";
 
+// قیمت‌های کمپین (مثل یلدا) توی صفحه‌های ایستا پخته می‌شن؛ با این بازهٔ ده‌دقیقه‌ای
+// بعد از پایان کمپین قیمت‌ها خودشون برمی‌گردن.
+export const revalidate = 600;
+
 /**
  * لِی‌اوت ریشهٔ بخش‌های فقط‌فارسی (مقاله‌ها، ابزارها، منابع، کامپوننت‌ها،
  * آموزش متنی، هوش مصنوعی، تست).

@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { Clock, Users, Layers, ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Course, formatPrice, formatStudents, courseTypeLabel } from "@/lib/mock-data";
 import { useLang } from "@/components/Providers";
+import { YALDA_ID } from "@/lib/yalda-meta";
+import { Pomegranate, YaldaRibbon } from "@/components/yalda/YaldaArt";
+import RisoArt, { RISO_INKS } from "@/components/course-cards/art/RisoArt";
+import { artKind } from "@/components/course-cards/art/shared";
 
 /** برچسب‌های خود کارت. دادهٔ دوره جداگانه از i18n/content/courses ترجمه می‌شه. */
 const CARD = {
   fa: {
     students: "دانشجو",
-    closed: "ثبت‌نام باز نیست",
+    closed: "ثبت‌نام بسته‌ست",
     bestseller: "پرفروش",
     isNew: "جدید",
     hours: (n?: number) => `${n} ساعت`,
@@ -37,190 +39,90 @@ const CARD = {
   },
 } as const;
 
-const imageMap: Record<string, string> = {
-  "ui-infinity": "/images/courses/ui.webp",
-  "ux-infinity": "/images/courses/ux.webp",
-  "ui-offline":  "/images/courses/ui.webp",
-  "ux-offline":  "/images/courses/ux.webp",
-  "portfolio":   "/images/courses/portfolio.webp",
-  "prototype":   "/images/courses/prototype.webp",
-};
-
-// رنگ پس‌زمینه‌ی کارت از تُن تصویر هر دوره می‌آد (بنفش UI، هلویی UX، زرد پرتفولیو)
-const colorMap: Record<string, { bg: string; badge: string; tag: string; accent: string }> = {
-  "ui-infinity": { bg: "#F3F0FF", badge: "#DDD5FF",  tag: "#DDD5FF99",  accent: "#5B3FD9" },
-  "ux-infinity": { bg: "#FFF3EA", badge: "#FFD9BE",  tag: "#FFD9BE99",  accent: "#C2571A" },
-  "ui-offline":  { bg: "#F3F0FF", badge: "#DDD5FF",  tag: "#DDD5FF99",  accent: "#5B3FD9" },
-  "ux-offline":  { bg: "#FFF3EA", badge: "#FFD9BE",  tag: "#FFD9BE99",  accent: "#C2571A" },
-  "portfolio":   { bg: "#FFF8DD", badge: "#FBE59A",  tag: "#FBE59A99",  accent: "#A06A00" },
-  "prototype":   { bg: "#F1EEF6", badge: "#D9D2E6",  tag: "#D9D2E699",  accent: "#5B3FD9" },
-  "prompt-to-product": { bg: "#FBF0EA", badge: "#F3D9C7", tag: "#F3D9C799", accent: "#C2410C" },
-};
-
+/**
+ * کارت دوره به سبک ریسو (کاغذ کرم و دو مرکب چاپی)؛ همون سبکی که توی
+ * /card-lab انتخاب شد. تصویر تزئینیه و همهٔ اطلاعات توی متنِ کارت هست.
+ * تصویر روی موبایل بالا و از lg به بعد کنار کارته (ستون‌های نیمه‌عرض).
+ */
 export default function CourseCard({ course }: { course: Course }) {
   const lang = useLang();
   const tc = CARD[lang];
   const Forward = lang === "fa" ? ArrowLeft : ArrowRight;
-  const c   = colorMap[course.slug] ?? colorMap["ui-infinity"];
-  const img = imageMap[course.slug];
+  const [ink, ink2] = RISO_INKS[artKind(course.slug)];
+  const yalda = course.campaignId === YALDA_ID;
+  const hours = course.videoHours || course.durationHours || 0;
+  const flag = course.comingSoon ? tc.closed : course.isBestseller ? tc.bestseller : course.isNew ? tc.isNew : null;
+  const chips = [
+    hours ? tc.videoHours(hours) : null,
+    course.projects ? tc.projects(course.projects) : null,
+    course.level,
+  ].filter(Boolean) as string[];
 
-  // کارت همیشه به صفحه‌ی خود دوره می‌ره، حتی وقتی دوره لینک خرید بیرونی داره.
-  // قبلاً externalUrl کاربر رو مستقیم می‌برد اسپات‌پلیر و صفحه‌ی دوره با
-  // سرفصل و توضیحاتش اصلاً دیده نمی‌شد. لینک بیرونی جای خودش، روی دکمه‌ی
-  // خرید داخل همون صفحه‌ست.
+  // کارت همیشه به صفحهٔ خودِ دوره می‌ره؛ لینک خریدِ بیرونی داخل همون صفحه‌ست.
   return (
-    <Link href={`/courses/${course.slug}`} className="block group">
-      <motion.div
-        whileHover={{ y: -4, scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
-        transition={{ type: "spring", stiffness: 300, damping: 22 }}
-        style={{ backgroundColor: c.bg }}
-        className="rounded-3xl p-7 cursor-pointer"
-      >
-        {/* ── تگ دانشجو، بالای عکس در گوشه‌ی چپ ──
-            justify-end در RTL یعنی لبه‌ی چپ. دوره‌ی بدون دانشجو تگ نمی‌گیره. */}
-        {course.students > 0 && (
-          <div className="flex justify-end -mt-2 mb-2">
-            <span
-              className="inline-flex items-center gap-1.5 text-[11px] font-body font-bold px-2.5 py-1 rounded-full"
-              style={{ backgroundColor: c.badge, color: c.accent }}
-            >
-              <User size={11} />
-              {formatStudents(course.students, lang)} {tc.students}
-            </span>
-          </div>
+    <Link
+      href={`/courses/${course.slug}`}
+      className="group relative flex h-full flex-col overflow-hidden rounded-[24px] bg-[#fbf7f0] shadow-[0_0_0_1px_rgba(26,23,20,0.09)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(26,23,20,0.12),0_28px_50px_-30px_rgba(26,23,20,0.45)] lg:flex-row focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7c5cfc]"
+    >
+      <div className="relative aspect-[16/10] shrink-0 overflow-hidden border-b border-dashed border-[#1a1714]/15 lg:aspect-auto lg:min-h-[272px] lg:w-[42%] lg:border-b-0 lg:border-e">
+        <RisoArt
+          slug={course.slug}
+          id={`riso-${course.slug}`}
+          className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+        {flag && (
+          <span className="absolute end-3 top-3 rounded-full px-3 py-1 font-body text-[11.5px] font-bold text-white" style={{ background: ink }}>
+            {flag}
+          </span>
         )}
+        {yalda && (
+          <>
+            <Pomegranate size={44} className="pointer-events-none absolute -start-2 -bottom-2 rotate-[-16deg]" />
+            <YaldaRibbon className="absolute start-9 bottom-3">{lang === "fa" ? "تخفیف یلدایی" : "Yalda sale"}</YaldaRibbon>
+          </>
+        )}
+      </div>
 
-        {/* ── Header: subtitle+title (right) | image (left) ── */}
-        <div className="flex items-start justify-between gap-5 mb-5">
-
-          {/* Text — right side in RTL */}
-          <div className="flex-1 min-w-0 pt-1">
-            <div
-              className="font-display text-[10px] font-bold tracking-[0.2em] uppercase mb-2"
-              style={{ color: c.accent }}
-            >
-              {course.subtitle}
-            </div>
-            <h3 className="font-body font-bold text-[#1a1714] text-2xl leading-tight">
-              {course.title}
-            </h3>
-          </div>
-
-          {/* Image — left side in RTL, large, no bg */}
-          {img && (
-            <motion.div
-              className="flex-shrink-0"
-              whileHover={{ rotate: 8, scale: 1.08 }}
-              transition={{ type: "spring", stiffness: 350, damping: 18 }}
-            >
-              <Image
-                src={img}
-                alt={course.title}
-                width={144}
-                height={144}
-                sizes="144px"
-                className="rounded-2xl object-cover shadow-md"
-              />
-            </motion.div>
-          )}
-        </div>
-
-        {/* ── Badges ── */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {course.comingSoon && (
-            <span className="text-[11px] font-body font-semibold px-3 py-1 rounded-full bg-[#1a1714] text-white">
-              {tc.closed}
-            </span>
-          )}
-          {course.isBestseller && (
-            <span className="text-[11px] font-body font-semibold px-3 py-1 rounded-full"
-              style={{ backgroundColor: c.badge, color: c.accent }}>
-              {tc.bestseller}
-            </span>
-          )}
-          {course.isNew && (
-            <span className="text-[11px] font-body font-semibold px-3 py-1 rounded-full"
-              style={{ backgroundColor: c.badge, color: c.accent }}>
-              {tc.isNew}
-            </span>
-          )}
-          <span className="text-[11px] font-body font-semibold px-3 py-1 rounded-full"
-            style={{ backgroundColor: c.badge, color: c.accent }}>
+      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full px-2.5 py-1 font-body text-[11px] font-bold text-white" style={{ background: ink }}>
             {courseTypeLabel(course, lang)}
           </span>
-        </div>
-
-        {/* ── Price ── */}
-        <div className="flex items-baseline gap-3 mb-4">
-          <span className="font-body font-bold text-xl text-[#1a1714]">
-            {formatPrice(course.price, lang)}
-          </span>
-          {course.originalPrice && (
-            <span className="font-body text-sm text-[#a09990] line-through">
-              {formatPrice(course.originalPrice, lang)}
+          {course.students > 0 && (
+            <span className="font-body text-[11.5px] text-[#8a837a]">
+              {formatStudents(course.students, lang)} {tc.students}
             </span>
           )}
         </div>
-
-        {/* ── Description ── */}
-        <p className="text-[#6b6560] text-sm font-body leading-relaxed line-clamp-2 mb-5">
-          {course.description}
-        </p>
-
-        {/* ── Stats ── */}
-        <div className="flex items-center flex-wrap gap-4 text-[#6b6560] text-xs font-body mb-5">
-          {course.type === "workshop" ? (
-            <>
-              <span className="flex items-center gap-1.5">
-                <Clock size={12} /> {tc.hours(course.durationHours)}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Calendar size={12} /> {course.sessionDate}
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="flex items-center gap-1.5">
-                <Clock size={12} /> {tc.videoHours(course.videoHours)}
-              </span>
-              {course.type === "infinity" ? (
-                <span className="flex items-center gap-1.5">
-                  <Users size={12} /> {tc.mentoringHours(course.mentoringHours)}
-                </span>
-              ) : (
-                <span className="flex items-center gap-1.5">
-                  <Calendar size={12} /> {tc.support(course.supportMonths)}
-                </span>
-              )}
-              <span className="flex items-center gap-1.5">
-                <Layers size={12} /> {tc.projects(course.projects)}
-              </span>
-            </>
-          )}
-        </div>
-
-        {/* ── Tags ── */}
-        <div className="flex flex-wrap gap-1.5 mb-6">
-          {course.tags.slice(0, 4).map((tag) => (
-            <span key={tag} className="text-[10px] font-body px-2.5 py-1 rounded-full"
-              style={{ backgroundColor: c.tag, color: c.accent }}>
-              {tag}
+        <h3 className="mt-3 font-body text-[20px] font-black leading-[1.5] text-[#1a1714]">{course.title}</h3>
+        <p className="mt-1.5 line-clamp-2 font-body text-[13px] leading-7 text-[#6b6560]">{course.description}</p>
+        <div className="mt-3 flex flex-wrap gap-1.5 font-body text-[11.5px] font-semibold text-[#4a4540]">
+          {chips.map((t) => (
+            <span key={t} className="rounded-full border border-dashed border-[#1a1714]/25 px-2.5 py-0.5">
+              {t}
             </span>
           ))}
         </div>
-
-        {/* ── CTA ── */}
-        <motion.div
-          className="inline-flex items-center gap-2 bg-[#1a1714] text-white font-body font-semibold text-sm px-5 py-2.5 rounded-xl"
-          whileHover={{ gap: "10px" }}
-          transition={{ type: "spring", stiffness: 400 }}
-        >
-          {tc.cta}
-          <Forward size={14} />
-        </motion.div>
-
-      </motion.div>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+          {course.comingSoon ? (
+            <div className="font-body text-[15px] font-black text-[#1a1714]">{tc.closed}</div>
+          ) : (
+            <div className="flex items-baseline gap-2">
+              <span className="font-body text-[17px] font-black text-[#1a1714]">{formatPrice(course.price, lang)}</span>
+              {course.originalPrice && (
+                <span className="font-body text-[12.5px] text-[#a09990] line-through">{formatPrice(course.originalPrice, lang)}</span>
+              )}
+            </div>
+          )}
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-body text-[12.5px] font-bold text-white transition-transform duration-300 group-hover:-translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+            style={{ background: ink, boxShadow: `2px -2px 0 ${ink2}` }}
+          >
+            {tc.cta}
+            <Forward size={14} aria-hidden />
+          </span>
+        </div>
+      </div>
     </Link>
   );
 }

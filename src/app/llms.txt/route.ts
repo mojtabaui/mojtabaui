@@ -36,7 +36,7 @@ export function GET() {
     ...courses.map(
       (c) =>
         `- [${c.title}](${link(`/courses/${c.slug}`)}): ${c.description}` +
-        (c.comingSoon ? " (به‌زودی)" : c.price > 0 ? ` قیمت: ${formatPrice(c.price)}.` : ""),
+        (c.comingSoon ? " (ثبت‌نام بسته است)" : c.price > 0 ? ` قیمت: ${formatPrice(c.price)}.` : ""),
     ),
     `- [ROBOTYPE، طراحی محصول AI-Native](${link("/robotype")}): طراحی محصول AI-Native در هفت فصل، از اولین پرامپت تا محصولی که می‌شود لینکش را فرستاد.`,
     "",
