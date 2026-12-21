@@ -18,12 +18,12 @@ interface Props {
 const TAB_COPY = {
   fa: {
     infinity: { label: "بی‌نهایت", desc: "ویدیو + منتورینگ + پروژه" },
-    video: { label: "ویدیویی", desc: "بدون منتورینگ، به تمپو خودت" },
+    video: { label: "ویدیویی", desc: "ویدیو + بررسی هفتگی منتور + پروژه" },
     workshop: { label: "کارگاه‌ها", desc: "کارگاه‌های زنده و فشرده" },
   },
   en: {
     infinity: { label: "Infinity", desc: "video + mentoring + a project" },
-    video: { label: "Video only", desc: "no mentoring, at your own tempo" },
+    video: { label: "Video", desc: "video + weekly mentor review + a project" },
     workshop: { label: "Workshops", desc: "live and intensive" },
   },
 } as const;
@@ -37,7 +37,7 @@ const TAB_ICON: Record<TabKey, React.ReactNode> = {
 export default function CoursesClient({ infinityCourses, videoCourses, workshopCourses }: Props) {
   const lang = useLang();
   const copy = TAB_COPY[lang];
-  const [active, setActive] = useState<TabKey>("infinity");
+  const [active, setActive] = useState<TabKey>("video");
   // تب‌های خالی نمایش داده نمی‌شن (مثلاً وقتی کارگاهی فعال نیست)
   const tabs = (Object.keys(copy) as TabKey[])
     .filter((key) => (key === "workshop" ? workshopCourses.length > 0 : true))
