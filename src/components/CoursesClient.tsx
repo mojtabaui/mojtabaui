@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import CourseCard from "./CourseCard";
+import RobotypeGridCard, { type RobotypeCardData } from "./robotype/RobotypeGridCard";
 import { Course } from "@/lib/mock-data";
 import { Sparkles, Video, Presentation } from "lucide-react";
 import { useLang } from "@/components/Providers";
@@ -13,6 +14,8 @@ interface Props {
   infinityCourses: Course[];
   videoCourses: Course[];
   workshopCourses: Course[];
+  /** کارت روبوتایپ؛ اولِ تبِ ویدیویی و تمام‌عرض می‌شینه */
+  robotype?: RobotypeCardData;
 }
 
 const TAB_COPY = {
@@ -34,7 +37,7 @@ const TAB_ICON: Record<TabKey, React.ReactNode> = {
   workshop: <Presentation size={14} />,
 };
 
-export default function CoursesClient({ infinityCourses, videoCourses, workshopCourses }: Props) {
+export default function CoursesClient({ infinityCourses, videoCourses, workshopCourses, robotype }: Props) {
   const lang = useLang();
   const copy = TAB_COPY[lang];
   const [active, setActive] = useState<TabKey>("video");
@@ -83,6 +86,16 @@ export default function CoursesClient({ infinityCourses, videoCourses, workshopC
           transition={{ duration: 0.3, ease: "easeOut" }}
           className="grid grid-cols-1 md:grid-cols-2 gap-5"
         >
+          {robotype && active === "video" && (
+            <motion.div
+              className="md:col-span-2"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+            >
+              <RobotypeGridCard lang={lang} data={robotype} />
+            </motion.div>
+          )}
           {list.map((course, i) => (
             <motion.div
               key={course.id}

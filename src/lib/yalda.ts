@@ -9,9 +9,9 @@ import { YALDA_ID } from "@/lib/yalda-meta";
  * بازه: ۳۰ آذر ۱۴۰۵ (شب یلدا) تا ۳ دی ۱۴۰۵، ساعت ۲۳:۵۹ به وقت تهران.
  * برای تمدید یا کوتاه کردن فقط YALDA_END رو عوض کن.
  *
- * قیمت‌ها فقط روی دوره‌هایی اثر می‌کنن که از این قیمت گرون‌تر باشن
- * (applyCampaignPrice قیمتِ بالاتر از قیمت اصلی رو رد می‌کنه)، پس
- * «پروتوتایپ» که ۳ میلیونه همون ۳ میلیون می‌مونه.
+ * قیمت‌ها: روبوتایپ ۷، دوره‌های ویدیویی + منتورینگ (UI و UX) هرکدام ۴،
+ * پرتفولیو ۳ و پروتوتایپ ۲ میلیون تومان. قیمتِ کمپین فقط وقتی اثر می‌کنه
+ * که از قیمت اصلیِ دوره کمتر باشه (applyCampaignPrice).
  */
 
 const START = fromTehranParts({ year: 1405, month: 9, day: 30, hour: 0, minute: 0 });
@@ -34,8 +34,8 @@ export const YALDA_CAMPAIGN: CampaignInfo = {
     [ROBOTYPE_CAMPAIGN_ID]: 7_000_000,
     "ui-offline": OFFLINE,
     "ux-offline": OFFLINE,
-    portfolio: OFFLINE,
-    prototype: OFFLINE,
+    portfolio: 3_000_000,
+    prototype: 2_000_000,
     "prompt-to-product": OFFLINE,
   },
   seats: null,

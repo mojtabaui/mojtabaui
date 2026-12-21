@@ -9,7 +9,8 @@ import { langAlternates, resolveLang } from "@/lib/i18n";
 import { PAGES } from "@/lib/i18n/dict/pages";
 import { getCurrentCampaign, getRobotypeOffer } from "@/lib/campaign.server";
 import { applyCampaignPrices } from "@/lib/campaign";
-import RobotypeCourseCard from "@/components/robotype/RobotypeCourseCard";
+import { MISSIONS, EPISODE_COUNT } from "@/lib/odyssey";
+import { isYalda } from "@/lib/yalda-meta";
 import { ROBOTYPE_PRICE } from "@/lib/ai7-curriculum";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -70,16 +71,17 @@ export default async function CoursesPage({ params }: Props) {
 
         {/* Grid */}
         <section className="pb-24 pt-16 max-w-7xl mx-auto px-4 sm:px-6">
-          <RobotypeCourseCard
-            lang={lang}
-            price={robotypeOffer?.price ?? robotypeFull}
-            original={robotypeOffer ? robotypeFull : undefined}
-            off={robotypeOffer?.off}
-          />
           <CoursesClient
             infinityCourses={applyCampaignPrices(infinityCourses, campaign, now)}
             videoCourses={applyCampaignPrices(videoCourses, campaign, now)}
             workshopCourses={applyCampaignPrices(workshopCourses, campaign, now)}
+            robotype={{
+              price: robotypeOffer?.price ?? robotypeFull,
+              original: robotypeOffer ? robotypeFull : undefined,
+              chapters: MISSIONS.length,
+              lessons: EPISODE_COUNT,
+              yalda: !!robotypeOffer && isYalda(campaign),
+            }}
           />
         </section>
 

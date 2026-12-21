@@ -26,6 +26,7 @@ import { applyCampaignPrices, campaignPhase } from "@/lib/campaign";
 import { isYalda, yaldaPeriod } from "@/lib/yalda-meta";
 import { YaldaArt, YaldaHangers } from "@/components/yalda/YaldaArt";
 import YaldaBand from "@/components/yalda/YaldaBand";
+import { MISSIONS, EPISODE_COUNT } from "@/lib/odyssey";
 import { ROBOTYPE_CAMPAIGN_ID, ROBOTYPE_PRICE } from "@/lib/ai7-curriculum";
 
 
@@ -54,6 +55,16 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
   const infinity = localizeCourses(applyCampaignPrices(infinityCourses, campaign, now), lang);
   const videos = localizeCourses(applyCampaignPrices(videoCourses, campaign, now), lang);
   const faqs = (infinity[0]?.faqs ?? []).slice(0, 6);
+  // کارت روبوتایپ توی شبکهٔ دوره‌ها
+  const rOffer = robotypeOffer(campaign, now, lang);
+  const rFull = ROBOTYPE_PRICE.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
+  const robotypeCard = {
+    price: rOffer?.price ?? rFull,
+    original: rOffer ? rFull : undefined,
+    chapters: MISSIONS.length,
+    lessons: EPISODE_COUNT,
+    yalda: !!rOffer && isYalda(campaign),
+  };
   // المان‌های یلدایی فقط تا پایان کمپین نشون داده می‌شن
   const yalda = !!campaign && isYalda(campaign) && campaignPhase(campaign, now) !== "ended";
 
@@ -289,7 +300,7 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
               </Link>
             </div>
           </FadeIn>
-          <CoursesClient infinityCourses={infinity} videoCourses={videos} workshopCourses={[]} />
+          <CoursesClient infinityCourses={infinity} videoCourses={videos} workshopCourses={[]} robotype={robotypeCard} />
         </div>
         </section>
 
