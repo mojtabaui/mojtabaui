@@ -20,6 +20,18 @@ export type ProjectOverlay = Partial<
 >;
 
 const EN: Record<string, ProjectOverlay> = {
+  sp33: {
+    studentName: "Karen Alaei, Yalda Mehrabian, Amir Mohsen Zarei, Mahtab Malekzadeh",
+    projectTitle: "Fontnegar — a Persian font platform",
+    description:
+      "A full case study, from interviews with designers to the final UI: 40+ screens and 100+ components.",
+  },
+  sp34: {
+    studentName: "Aynaz Ilchi, Ilia Asadpour",
+    projectTitle: "BeMaBespar — redesigning a digital agency's site",
+    description:
+      "A full case study of a redesign built around trust: user research, a style guide and 30+ screens in eight weeks.",
+  },
   sp1: {
     studentName: "Mohammad Talebi, Bahar Javadnia, Niayesh Akhavan, Reyhaneh Falahati, Fariba Mohammadi",
     projectTitle: "iLearn — an online course marketplace",

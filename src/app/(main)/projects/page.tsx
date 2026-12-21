@@ -119,7 +119,7 @@ function ProjectCard({ project, lang }: { project: StudentProject; lang: Lang })
   const accent  = isUI ? "#dc2626" : "#1d4ed8";
 
   return (
-    <div className="bg-white border border-[#e8e2d9] rounded-2xl overflow-hidden group hover:shadow-md transition-shadow">
+    <div className="relative bg-white border border-[#e8e2d9] rounded-2xl overflow-hidden group hover:shadow-md transition-shadow">
 
       {/* Cover image */}
       <div className="relative aspect-[16/9] overflow-hidden">
@@ -149,7 +149,7 @@ function ProjectCard({ project, lang }: { project: StudentProject; lang: Lang })
             {isUI ? "UI" : "UX"}
           </span>
           <span className="flex items-center gap-1 text-[10px] font-body text-[#6b6560] bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full">
-            {isFigma ? <><Layers size={9} /> Figma</> : <><Send size={9} /> PDF</>}
+            {project.caseStudy ? <><ClipboardList size={9} /> Case Study</> : isFigma ? <><Layers size={9} /> Figma</> : <><Send size={9} /> PDF</>}
           </span>
         </div>
       </div>
@@ -178,16 +178,27 @@ function ProjectCard({ project, lang }: { project: StudentProject; lang: Lang })
           <span className="text-[#a09990] text-xs font-body leading-relaxed min-w-0">
             {project.studentName}
           </span>
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap text-xs font-body font-semibold transition-colors"
-            style={{ color: accent }}
-          >
-            {isFigma ? t.openFigma : t.downloadPdf}
-            <ExternalLink size={11} />
-          </a>
+          {project.caseStudy ? (
+            <Link
+              href={`/projects/${project.caseStudy}`}
+              className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap text-xs font-body font-semibold transition-colors after:absolute after:inset-0"
+              style={{ color: accent }}
+            >
+              {t.openCase}
+              <ArrowLeft size={11} className="ltr:rotate-180" aria-hidden />
+            </Link>
+          ) : (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap text-xs font-body font-semibold transition-colors"
+              style={{ color: accent }}
+            >
+              {isFigma ? t.openFigma : t.downloadPdf}
+              <ExternalLink size={11} />
+            </a>
+          )}
         </div>
       </div>
     </div>

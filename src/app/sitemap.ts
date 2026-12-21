@@ -8,6 +8,7 @@ import { UX_LAWS } from "@/lib/tools/ux-laws";
 import { COMPONENTS } from "@/lib/ui-components";
 import { LEARN_TRACKS, flatLessons } from "@/lib/learn";
 import { TOOLS } from "@/lib/tools/registry";
+import { caseStudies } from "@/lib/case-studies";
 
 /**
  * نقشهٔ سایت: فقط صفحه‌هایی که می‌خوایم ایندکس بشن. صفحه‌های داخلی،
@@ -52,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.9,
       alternates: bilingual(`/courses/${c.slug}`),
+    })),
+    ...caseStudies.map((c) => ({
+      url: url(`/projects/${c.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: bilingual(`/projects/${c.slug}`),
     })),
     // ابزارها فقط فارسی‌ان
     { url: url("/tools"), changeFrequency: "monthly" as const, priority: 0.8 },

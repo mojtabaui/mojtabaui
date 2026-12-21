@@ -66,6 +66,7 @@ export const PAGES = {
       filters: { all: "همه", ui: "رابط کاربری", ux: "تجربه کاربری" },
       empty: "به‌زودی پروژه‌ها اضافه می‌شن...",
       openFigma: "باز کن در Figma",
+      openCase: "دیدن کیس استادی",
       downloadPdf: "دانلود PDF",
       outro: {
         title: "می‌خوای پروژه‌ات اینجا باشه؟",
@@ -249,6 +250,7 @@ export const PAGES = {
       filters: { all: "All", ui: "UI design", ux: "UX design" },
       empty: "Projects are being added soon…",
       openFigma: "Open in Figma",
+      openCase: "Read the case study",
       downloadPdf: "Download PDF",
       outro: {
         title: "Want your project up here?",

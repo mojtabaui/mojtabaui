@@ -1806,9 +1806,35 @@ export interface StudentProject {
   tags: string[];
   cohort?: string;
   coverImage?: string;
+  /** اسلاگ کیس استادی کامل در lib/case-studies؛ کارت به‌جای فیگما به /projects/[slug] می‌ره */
+  caseStudy?: string;
 }
 
 export const studentProjects: StudentProject[] = [
+  {
+    id: "sp33",
+    studentName: "کارن علائی، یلدا محرابیان، امیرمحسن زارعی، مهتاب ملک‌زاده",
+    projectTitle: "فونت‌نگار — پلتفرم فونت فارسی",
+    description: "کیس استادی کامل، از مصاحبه با طراح‌ها تا رابط نهایی؛ +۴۰ صفحه و +۱۰۰ کامپوننت.",
+    courseType: "ux",
+    linkType: "figma",
+    url: "https://www.figma.com/design/pYnfxIulz0brUKOYkqhM5u/Fontnegar-Project",
+    tags: ["Case Study", "UX Research", "UI Design", "Design System"],
+    coverImage: "/images/case-studies/fontnegar/cover.webp",
+    caseStudy: "fontnegar",
+  },
+  {
+    id: "sp34",
+    studentName: "آیناز ایلچی، ایلیا اسدپور",
+    projectTitle: "به‌مابسپار — بازطراحی سایت آژانس دیجیتال",
+    description: "کیس استادی کامل یک بازطراحی با هدف جلب اعتماد؛ تحقیق کاربر، استایل گاید و +۳۰ صفحه در ۸ هفته.",
+    courseType: "ux",
+    linkType: "figma",
+    url: "https://www.figma.com/design/Q1fhz0Aw826qq0lBLDkiDK/BeMaBespar--Copy-",
+    tags: ["Case Study", "Design Thinking", "UX Redesign", "Trust UX"],
+    coverImage: "/images/case-studies/bemabespar/cover.webp",
+    caseStudy: "bemabespar",
+  },
   {
     id: "sp1",
     studentName: "محمد طالبی، بهار جوادنیا، نیایش اخوان، ریحانه فلاحتی، فریبا محمدی",
