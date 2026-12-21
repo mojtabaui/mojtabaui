@@ -141,9 +141,11 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
             {[
               [t.duration, study.duration[lang]],
-              [t.screens, study.screens[lang]],
-              [t.year, study.year[lang]],
-            ].map(([label, value]) => (
+              [t.screens, study.screens?.[lang]],
+              [t.year, study.year?.[lang]],
+            ]
+              .filter(([, value]) => value)
+              .map(([label, value]) => (
               <div key={label} className="flex justify-between gap-4">
                 <dt className="text-[#756d65]">{label}</dt>
                 <dd className="font-bold text-[#1a1714]">{value}</dd>

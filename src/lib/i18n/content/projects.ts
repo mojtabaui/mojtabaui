@@ -32,6 +32,24 @@ const EN: Record<string, ProjectOverlay> = {
     description:
       "A full case study of a redesign built around trust: user research, a style guide and 30+ screens in eight weeks.",
   },
+  sp35: {
+    studentName: "Zohreh Farbod, Behshad Davoodi, Karen Alaei",
+    projectTitle: "GulfGate — an immigration firm's website",
+    description:
+      "A full redesign case study, from stakeholder interviews to usability testing: 70+ screens in eight weeks.",
+  },
+  sp36: {
+    studentName: "Zeinab Hasanpor, Mobina Jamshidjam, Marjan Karimi, Mahsa Mirjamali, Maryam Harami",
+    projectTitle: "Blue Mohajer — a study-abroad service",
+    description:
+      "A full redesign case study: survey and interviews, personas, a university comparison tool and an AI assistant.",
+  },
+  sp37: {
+    studentName: "Nafiseh Fathi, Atefeh Helmi, Maryam Panahi, Maryam Tahmasebi",
+    projectTitle: "Sarir Academy — an art school's website",
+    description:
+      "A full case study of an art academy's first website: research with parents and students, sitemap, style guide and final UI.",
+  },
   sp1: {
     studentName: "Mohammad Talebi, Bahar Javadnia, Niayesh Akhavan, Reyhaneh Falahati, Fariba Mohammadi",
     projectTitle: "iLearn — an online course marketplace",
