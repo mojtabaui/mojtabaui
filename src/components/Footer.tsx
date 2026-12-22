@@ -13,6 +13,10 @@ const socials = [
   { href: "mailto:mojtaba.yazdanpanah0771@gmail.com",  label: "Email",     Icon: Mail   },
 ];
 
+/* نماد اعتماد الکترونیکی. کدِ خودِ اینماده: referrerPolicy="origin" لازمه،
+   وگرنه لوگو نمیاد و تأییدِ دامنه رد می‌شه؛ پس rel="noreferrer" نذار. */
+const ENAMAD = "id=620382&Code=EmAnWABqQFUuKnUEhhssb3NYSeUJC4CW";
+
 export default function Footer() {
   const lang = useLang();
   const t = COMMON[lang];
@@ -163,6 +167,21 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+            <a
+              referrerPolicy="origin"
+              target="_blank"
+              href={`https://trustseal.enamad.ir/?${ENAMAD}`}
+              className="mt-6 inline-flex h-[104px] w-[104px] items-center justify-center rounded-2xl bg-white p-2"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- لوگو باید مستقیم از اینماد بیاد */}
+              <img
+                referrerPolicy="origin"
+                src={`https://trustseal.enamad.ir/logo.aspx?${ENAMAD}`}
+                alt={rtl ? "نماد اعتماد الکترونیکی" : "Enamad trust seal"}
+                className="max-h-full w-auto cursor-pointer"
+                {...{ code: "EmAnWABqQFUuKnUEhhssb3NYSeUJC4CW" }}
+              />
+            </a>
           </div>
         </div>
       </div>
