@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ToolPage, { type Faq } from "@/components/tools/pack/ToolPage";
+import { mainCourse } from "@/lib/main-course";
 import ColorBlindness from "@/components/tools/pack/ColorBlindness";
 
 const URL = "/tools/color-blindness";
@@ -57,7 +58,7 @@ export default function ColorBlindnessPage() {
         body: "طراحی برای همه، از کنتراست و رنگ تا صفحه‌خوان و کیبورد، در درس رایگان دسترس‌پذیری توضیح داده شده. دورهٔ تجربه کاربری هم همین‌ها رو روی پروژهٔ واقعی تمرین می‌کنه.",
         href: "/learn/ux/accessibility",
         label: "درس رایگان دسترس‌پذیری",
-        secondary: { href: "/courses/ux-infinity", label: "دورهٔ تجربه کاربری" },
+        secondary: { href: mainCourse("ux").href, label: "دورهٔ تجربه کاربری" },
       }}
       guide={
         <>

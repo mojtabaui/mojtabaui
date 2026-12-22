@@ -8,6 +8,8 @@ import { SITE_URL } from "@/lib/seo";
  *
  * فقط بخش‌های خصوصی بسته‌ان. صفحه‌های آزمایشی رو اینجا نمی‌بندیم، چون
  * خودشون noindex دارن و اگه خزنده نتونه بخونه‌شون، noindex رو هم نمی‌بینه.
+ * /dashboard و /auth هم به همین دلیل باز شدن: بسته بودن ولی گوگل آدرس‌شون
+ * رو توی نتیجه‌ها نشون می‌داد.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -15,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/dashboard", "/api/", "/auth/"],
+        disallow: ["/admin", "/api/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

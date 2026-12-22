@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ToolPage, { type Faq } from "@/components/tools/pack/ToolPage";
+import { mainCourse } from "@/lib/main-course";
 import AppIcons from "@/components/tools/pack/AppIcons";
 
 const URL = "/tools/app-icon-sizes";
@@ -57,7 +58,7 @@ export default function AppIconSizesPage() {
         body: "اندازه، ضخامت خط، ناحیهٔ امن و هماهنگی آیکون‌ها با تایپوگرافی در درس رایگان «آیکون‌ها» توضیح داده شده. طراحی کامل یک اپ از آیکون تا تحویل هم در دورهٔ طراحی رابط کاربری تمرین می‌شه.",
         href: "/learn/ui/icons",
         label: "درس رایگان آیکون‌ها",
-        secondary: { href: "/courses/ui-infinity", label: "دورهٔ طراحی رابط کاربری" },
+        secondary: { href: mainCourse("ui").href, label: "دورهٔ طراحی رابط کاربری" },
       }}
       guide={
         <>

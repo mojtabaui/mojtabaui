@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ToolPage, { type Faq } from "@/components/tools/pack/ToolPage";
+import { mainCourse } from "@/lib/main-course";
 import AspectRatio from "@/components/tools/pack/AspectRatio";
 
 const URL = "/tools/aspect-ratio";
@@ -57,7 +58,7 @@ export default function AspectRatioPage() {
         body: "نسبت تصویر، گرید و نقطه‌های شکست (breakpoint) پایهٔ طراحی واکنش‌گرا هستن. درس رایگان «طراحی واکنش‌گرا» رو ببین، یا در دورهٔ طراحی رابط کاربری روی پروژهٔ واقعی تمرینش کن.",
         href: "/learn/ui/responsive",
         label: "درس رایگان طراحی واکنش‌گرا",
-        secondary: { href: "/courses/ui-infinity", label: "دورهٔ طراحی رابط کاربری" },
+        secondary: { href: mainCourse("ui").href, label: "دورهٔ طراحی رابط کاربری" },
       }}
       guide={
         <>

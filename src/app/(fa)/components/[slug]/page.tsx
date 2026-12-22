@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ChevronLeft, ChevronRight, Eye, ExternalLink, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { mainCourse } from "@/lib/main-course";
 import Footer from "@/components/Footer";
 import { DetailCta, H2 } from "@/components/detail/Detail";
 import PageHero, { HeroFrame } from "@/components/PageHero";
@@ -18,7 +19,7 @@ interface Props {
 }
 
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
-const COURSE = { href: "/courses/ui-infinity", title: "طراحی رابط کاربری بی‌نهایت" };
+const COURSE = mainCourse("ui");
 
 export function generateStaticParams() {
   return COMPONENTS.map((c) => ({ slug: c.slug }));
@@ -529,7 +530,7 @@ export default async function ComponentPage({ params }: Props) {
 
             <DetailCta
               className="mt-16"
-              eyebrow="UI DESIGN INFINITY"
+              eyebrow={COURSE.eyebrow}
               title="کامپوننت‌ها رو توی پروژهٔ واقعی بساز"
               body={`توی دورهٔ «${COURSE.title}» از فیگما تا دیزاین سیستم پیش می‌ری و همین کامپوننت‌ها رو با حالت‌ها و متغیرهاشون، روی پروژه‌های واقعی طراحی می‌کنی.`}
               primary={{ href: COURSE.href, label: "دربارهٔ دوره" }}

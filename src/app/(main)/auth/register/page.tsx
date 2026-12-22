@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "ثبت‌نام رایگان",
   description: "حساب رایگان مدرسه دیزاین ملینا: دانلود فایل‌های آموزشی، دسترسی به دوره‌ها و پیشرفت درس‌ها.",
   alternates: { canonical: "/auth/register" },
+  robots: { index: false, follow: true },
 };
 
 interface Props {

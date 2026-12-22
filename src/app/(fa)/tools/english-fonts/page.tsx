@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { mainCourse } from "@/lib/main-course";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
 import FontTester, { type TesterFont } from "@/components/tools/FontTester";
@@ -239,7 +240,7 @@ export default function EnglishFontsPage() {
                 واقعی و منتورینگ.
               </p>
               <Link
-                href="/courses/ui-infinity"
+                href={mainCourse("ui").href}
                 className="inline-flex rounded-xl bg-white text-[#1a1714] font-bold px-5 py-3 hover:bg-[#f0ebe3] transition-colors"
               >
                 دورهٔ طراحی رابط کاربری

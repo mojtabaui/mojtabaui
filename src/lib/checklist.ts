@@ -35,8 +35,8 @@ export interface ChecklistTrack {
   stages: ChecklistStage[];
 }
 
-const UI_COURSE = { label: "رابط کاربری بی‌نهایت", slug: "ui-infinity" };
-const UX_COURSE = { label: "تجربه کاربری بی‌نهایت", slug: "ux-infinity" };
+const UI_COURSE = { label: "دوره رابط کاربری", slug: "ui-offline" };
+const UX_COURSE = { label: "دوره تجربه کاربری", slug: "ux-offline" };
 const PORTFOLIO_COURSE = { label: "دوره پرتفولیو", slug: "portfolio" };
 
 const uiStages: ChecklistStage[] = [

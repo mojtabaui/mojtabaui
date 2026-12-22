@@ -52,6 +52,7 @@ import HowItRuns from "@/components/course-detail/HowItRuns";
 import WeeklyPlan from "@/components/course-detail/WeeklyPlan";
 import NotForYou from "@/components/course-detail/NotForYou";
 import FormatTable, { type FormatColumn } from "@/components/course-detail/FormatTable";
+import { COURSE_SEO } from "@/lib/course-seo";
 import StickyBuyBar from "@/components/course-detail/StickyBuyBar";
 
 /**
@@ -88,14 +89,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = resolveLang(rawLang);
   const course = localizeCourse(found, lang);
   const brand = lang === "fa" ? "مدرسه دیزاین ملینا" : "Melina Design School";
+  const seo = COURSE_SEO[slug]?.[lang];
+  const title = seo?.title ?? `${course.title} | ${brand}`;
+  const description = seo?.description ?? course.description;
   return {
-    title: `${course.title} | ${brand}`,
-    description: course.description,
+    title,
+    description,
     keywords: course.tags,
     alternates: langAlternates(`/courses/${slug}`, lang),
     openGraph: {
-      title: course.title,
-      description: course.description,
+      title,
+      description,
       type: "website",
       locale: lang === "fa" ? "fa_IR" : "en_US",
       images: [{ url: "/og.jpg", width: 1200, height: 630, alt: course.title }],
@@ -118,7 +122,7 @@ function courseLd(course: Course, lang: "fa" | "en", faqs: FAQ[] = course.faqs) 
       {
         "@type": "Course",
         "@id": `${url}#course`,
-        name: course.title,
+        name: COURSE_SEO[course.slug]?.[lang].h1 ?? course.title,
         alternateName: course.subtitle,
         description: course.longDescription || course.description,
         url,
@@ -372,7 +376,7 @@ export default async function CourseDetailPage({ params }: Props) {
                 </div>
 
                 <h1 className="font-body font-black text-4xl md:text-5xl text-[#1a1714] leading-[1.25] mb-5">
-                  {course.title}
+                  {COURSE_SEO[slug]?.[lang].h1 ?? course.title}
                 </h1>
                 <p className="text-[#6b6560] font-body text-base leading-relaxed mb-8 max-w-lg">
                   {course.longDescription}

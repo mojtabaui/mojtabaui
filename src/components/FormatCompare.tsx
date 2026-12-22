@@ -28,7 +28,8 @@ export default async function FormatCompare({ lang: given }: { lang?: Lang } = {
   const plans = [
     {
       name: t.infinity.name,
-      tag: t.infinity.tag,
+      href: "/courses/ui-infinity",
+      tag: infinityCourses[0]?.comingSoon ? t.infinity.closedTag : t.infinity.tag,
       price: priceOf(infinityCourses[0]),
       desc: t.infinity.desc,
       featured: false,
@@ -36,6 +37,7 @@ export default async function FormatCompare({ lang: given }: { lang?: Lang } = {
     },
     {
       name: t.offline.name,
+      href: "/courses/ui-offline",
       tag: t.offline.tag,
       price: priceOf(videoCourses.find((c) => c.slug === "ui-offline")),
       desc: t.offline.desc,
@@ -140,7 +142,7 @@ export default async function FormatCompare({ lang: given }: { lang?: Lang } = {
                 </ul>
 
                 <Link
-                  href={plan.featured ? "/courses/ui-infinity" : "/courses/ui-offline"}
+                  href={plan.href}
                   className={`inline-flex items-center justify-center gap-2 w-full font-body font-bold text-sm px-6 py-3.5 rounded-2xl transition-all hover:scale-[1.01] ${
                     plan.featured
                       ? "bg-white text-[#1a1714] hover:bg-white/90"

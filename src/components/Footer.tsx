@@ -24,9 +24,9 @@ export default function Footer() {
   const Forward = rtl ? ArrowLeft : ArrowRight;
 
   const courses = [
-    { href: "/courses/ui-infinity", label: t.footer.courses.uiInfinity },
-    { href: "/courses/ux-infinity", label: t.footer.courses.uxInfinity },
     { href: "/courses/ui-offline",  label: t.footer.courses.uiOffline  },
+    { href: "/courses/ux-offline",  label: t.footer.courses.uxOffline  },
+    { href: "/robotype",            label: t.footer.courses.robotype   },
     { href: "/courses/portfolio",   label: t.footer.courses.portfolio  },
     { href: "/courses/prototype",   label: t.footer.courses.prototype  },
   ];

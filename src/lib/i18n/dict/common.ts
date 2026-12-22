@@ -49,7 +49,9 @@ export const COMMON = {
       courses: {
         uiInfinity: "UI بی‌نهایت",
         uxInfinity: "UX بی‌نهایت",
-        uiOffline: "UI ویدیویی + منتور",
+        uiOffline: "دوره‌ی UI با منتور",
+        uxOffline: "دوره‌ی UX با منتور",
+        robotype: "روبوتایپ، طراحی با AI",
         portfolio: "پرتفولیو",
         prototype: "پروتوتایپ",
       },
@@ -135,7 +137,9 @@ export const COMMON = {
       courses: {
         uiInfinity: "UI Infinity",
         uxInfinity: "UX Infinity",
-        uiOffline: "UI video + mentor",
+        uiOffline: "UI course with a mentor",
+        uxOffline: "UX course with a mentor",
+        robotype: "Robotype, design with AI",
         portfolio: "Portfolio",
         prototype: "Prototyping",
       },

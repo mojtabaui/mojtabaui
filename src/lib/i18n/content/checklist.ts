@@ -21,14 +21,14 @@ interface StageOverlay {
   items: { title: string; desc: string }[];
 }
 
-const UI_COURSE_EN = "UI Design Infinity";
-const UX_COURSE_EN = "UX Design Infinity";
+const UI_COURSE_EN = "The UI design course";
+const UX_COURSE_EN = "The UX design course";
 const PORTFOLIO_COURSE_EN = "The portfolio course";
 
 /** برچسب دوره‌ها به فارسیه؛ اینجا برگردانده می‌شه تا لینکِ ته مرحله هم انگلیسی شه */
 const COURSE_LABEL_EN: Record<string, string> = {
-  "رابط کاربری بی‌نهایت": UI_COURSE_EN,
-  "تجربه کاربری بی‌نهایت": UX_COURSE_EN,
+  "دوره رابط کاربری": UI_COURSE_EN,
+  "دوره تجربه کاربری": UX_COURSE_EN,
   "دوره پرتفولیو": PORTFOLIO_COURSE_EN,
 };
 

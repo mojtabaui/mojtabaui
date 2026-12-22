@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronLeft, Clock, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { mainCourse } from "@/lib/main-course";
 import Footer from "@/components/Footer";
 import { DetailCta } from "@/components/detail/Detail";
 import LessonBlocks from "@/components/learn/LessonBlocks";
@@ -16,14 +17,14 @@ import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl } from "@/lib/seo";
 /** دورهٔ هم‌موضوعِ هر مسیر متنی، برای جعبهٔ پایانی */
 const COURSE_FOR: Record<string, { href: string; eyebrow: string; title: string; body: string }> = {
   ux: {
-    href: "/courses/ux-infinity",
-    eyebrow: "UX DESIGN INFINITY",
+    href: mainCourse("ux").href,
+    eyebrow: mainCourse("ux").eyebrow,
     title: "این‌ها رو روی پروژهٔ واقعی تمرین کن",
     body: "توی دورهٔ طراحی تجربه کاربری از تحقیق تا تست روی پروژهٔ خودت کار می‌کنی و منتور هر هفته کارت رو می‌بینه و نظر می‌ده.",
   },
   ui: {
-    href: "/courses/ui-infinity",
-    eyebrow: "UI DESIGN INFINITY",
+    href: mainCourse("ui").href,
+    eyebrow: mainCourse("ui").eyebrow,
     title: "این‌ها رو روی پروژهٔ واقعی تمرین کن",
     body: "توی دورهٔ طراحی رابط کاربری از فیگما تا دیزاین سیستم پیش می‌ری و منتور هر هفته کارت رو می‌بینه و نظر می‌ده.",
   },

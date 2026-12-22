@@ -261,6 +261,7 @@ export const COURSE = {
       infinity: {
         name: "بی‌نهایت",
         tag: "الان باز است",
+        closedTag: "ثبت‌نام بسته‌ست",
         desc: "برای کسی که می‌خواد کنارش کسی باشه.",
         rows: [
           "۵۵ ساعت ویدیوی کامل",
@@ -570,6 +571,7 @@ export const COURSE = {
       infinity: {
         name: "Infinity",
         tag: "Open now",
+        closedTag: "Enrolment closed",
         desc: "For someone who wants a person alongside them.",
         rows: [
           "55 hours of full video",

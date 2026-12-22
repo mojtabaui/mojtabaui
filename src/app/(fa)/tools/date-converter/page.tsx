@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ToolPage, { type Faq } from "@/components/tools/pack/ToolPage";
+import { mainCourse } from "@/lib/main-course";
 import DateConverter from "@/components/tools/pack/DateConverter";
 
 const URL = "/tools/date-converter";
@@ -57,7 +58,7 @@ export default function DateConverterPage() {
         body: "قالب تاریخ، عدد، قیمت و تایپوگرافی فارسی در رابط کاربری بخشی از درس‌های رایگان آموزش UI هست. اگر می‌خوای با پروژهٔ واقعی و منتور یاد بگیری، دورهٔ طراحی رابط کاربری هم هست.",
         href: "/learn/ui/persian-typography",
         label: "درس رایگان تایپوگرافی فارسی",
-        secondary: { href: "/courses/ui-infinity", label: "دورهٔ طراحی رابط کاربری" },
+        secondary: { href: mainCourse("ui").href, label: "دورهٔ طراحی رابط کاربری" },
       }}
       guide={
         <>

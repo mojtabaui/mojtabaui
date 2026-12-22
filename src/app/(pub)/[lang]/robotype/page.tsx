@@ -13,10 +13,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: en
       ? "ROBOTYPE — AI Native Product Design | Melina Design School"
-      : "ROBOTYPE — AI Native Product Design | مدرسه دیزاین ملینا",
+      : "دوره روبوتایپ (ROBOTYPE) | طراحی محصول با هوش مصنوعی",
     description: en
       ? "Seven chapters, from your first prompt to a product you can send a link to."
-      : "هفت فصل، و آخرش یک چیز که می‌شود لینکش را فرستاد.",
+      : "دوره‌ی ویدیویی طراحی محصول با هوش مصنوعی برای طراح‌ها: هفت فصل، از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. با ChatGPT، Claude، Codex و Figma AI.",
     alternates: langAlternates("/robotype", lang),
   };
 }

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { mainCourse } from "@/lib/main-course";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
 import LawCard from "@/components/tools/ux-laws/LawCard";
 import { UX_LAWS, UX_LAW_CATEGORIES } from "@/lib/tools/ux-laws";
-import { courses } from "@/lib/mock-data";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
 import RelatedTools from "@/components/tools/RelatedTools";
 
 const URL = "/tools/ux-laws";
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
-const COURSE = courses.find((c) => c.slug === "ux-infinity");
+const COURSE = mainCourse("ux");
 
 export const metadata: Metadata = {
   title: "قوانین تجربه کاربری (UX Laws) به زبان ساده | مدرسه دیزاین ملینا",
@@ -179,10 +179,10 @@ export default function UxLawsPage() {
             <div className="rounded-3xl bg-[#1a1714] text-white p-8">
               <p className="font-bold text-xl mb-2">این قوانین رو روی پروژهٔ واقعی تمرین کن</p>
               <p className="text-white/60 leading-loose mb-5">
-                {`در دورهٔ «${COURSE?.title ?? "طراحی تجربه کاربری بی‌نهایت"}» از تحقیق کاربر تا معماری اطلاعات رو روی پروژهٔ واقعی و با منتورینگ کار می‌کنیم.`}
+                {`در دورهٔ «${COURSE.title}» از تحقیق کاربر تا معماری اطلاعات رو روی پروژهٔ واقعی و با منتورینگ کار می‌کنیم.`}
               </p>
               <Link
-                href="/courses/ux-infinity"
+                href={COURSE.href}
                 className="inline-flex rounded-xl bg-white text-[#1a1714] font-bold px-5 py-3 hover:bg-[#f0ebe3] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48cff]"
               >
                 دربارهٔ دورهٔ تجربه کاربری

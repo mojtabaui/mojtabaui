@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { mainCourse } from "@/lib/main-course";
 import Footer from "@/components/Footer";
 import { DetailCta, H2 } from "@/components/detail/Detail";
 import ToolHero from "@/components/tools/ToolHero";
@@ -223,10 +224,10 @@ export default async function UxLawPage({ params }: Props) {
 
           <DetailCta
             className="mt-16"
-            eyebrow="UX DESIGN INFINITY"
+            eyebrow={mainCourse("ux").eyebrow}
             title="قانون‌ها رو روی محصول واقعی به کار ببر"
             body="توی دورهٔ طراحی تجربه کاربری از تحقیق کاربر تا تست، همین قانون‌ها رو روی پروژهٔ خودت پیاده می‌کنی و منتور هر هفته کارت رو می‌بینه."
-            primary={{ href: "/courses/ux-infinity", label: "دربارهٔ دوره" }}
+            primary={{ href: mainCourse("ux").href, label: "دربارهٔ دوره" }}
           />
         </article>
       </main>

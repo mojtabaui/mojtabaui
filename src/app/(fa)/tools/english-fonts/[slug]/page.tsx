@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { mainCourse } from "@/lib/main-course";
 import Footer from "@/components/Footer";
 import { DetailCta, H2 } from "@/components/detail/Detail";
 import ToolHero from "@/components/tools/ToolHero";
@@ -312,10 +313,10 @@ export default async function EnglishFontPage({ params }: Props) {
 
           <DetailCta
             className="mt-16"
-            eyebrow="UI DESIGN INFINITY"
+            eyebrow={mainCourse("ui").eyebrow}
             title={`${font.family} رو توی یک رابط واقعی امتحان کن`}
             body="تایپوگرافی رابط فارسی یکی از فصل‌های دورهٔ طراحی رابط کاربریه: از انتخاب فونت تا مقیاس تایپ و ترکیب فارسی و انگلیسی، روی پروژهٔ واقعی."
-            primary={{ href: "/courses/ui-infinity", label: "دربارهٔ دوره" }}
+            primary={{ href: mainCourse("ui").href, label: "دربارهٔ دوره" }}
           />
         </div>
       </main>

@@ -13,9 +13,9 @@ import type { Lang } from "@/lib/i18n";
 export const PAGES = {
   fa: {
     courses: {
-      metaTitle: "دوره‌ها | مدرسه دیزاین ملینا",
+      metaTitle: "دوره‌های آموزش UI/UX و طراحی محصول | مدرسه دیزاین ملینا",
       metaDescription:
-        "دوره‌های طراحی رابط و تجربه کاربری، از مقدماتی تا حرفه‌ای. دوره‌های UI و UX با منتور و برنامهٔ هفتگی.",
+        "دوره‌های آموزش طراحی رابط کاربری (UI)، تجربه کاربری (UX)، پرتفولیو، پروتوتایپ و طراحی با هوش مصنوعی. دوره‌های UI و UX با منتور و برنامه‌ی هفتگی.",
       title: "دوره‌ها",
       body: "از مقدماتی تا حرفه‌ای. دوره‌های UI و UX منتور دارن: نسخهٔ بی‌نهایت با جلسهٔ گروهی زنده، و نسخهٔ ویدیویی با برنامهٔ هفتگی که منتور هر هفته تسک‌هاش رو چک می‌کنه. پرتفولیو و پروتوتایپ دوره‌های ویدیویی‌ان.",
       instructor: "مجتبا یزدانپناه",
@@ -197,7 +197,7 @@ export const PAGES = {
 
   en: {
     courses: {
-      metaTitle: "Courses | Melina Design School",
+      metaTitle: "UI/UX and Product Design Courses | Melina Design School",
       metaDescription:
         "UI and UX design courses, from first steps to professional. The UI and UX courses come with a mentor and a weekly plan.",
       title: "Courses",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ToolPage, { type Faq } from "@/components/tools/pack/ToolPage";
+import { mainCourse } from "@/lib/main-course";
 import TailwindPalette from "@/components/tools/pack/TailwindPalette";
 
 const URL = "/tools/tailwind-palette";
@@ -57,7 +58,7 @@ export default function TailwindPalettePage() {
         body: "اینکه هر پله کجا استفاده بشه، رنگ‌های وضعیت چطور ساخته بشن و تم تاریک از کجا دربیاد، در درس رایگان «پالت رنگ» توضیح داده شده. ساختن دیزاین سیستم کامل با پروژهٔ واقعی هم بخشی از دورهٔ طراحی رابط کاربریه.",
         href: "/learn/ui/palette",
         label: "درس رایگان پالت رنگ",
-        secondary: { href: "/courses/ui-infinity", label: "دورهٔ طراحی رابط کاربری" },
+        secondary: { href: mainCourse("ui").href, label: "دورهٔ طراحی رابط کاربری" },
       }}
       guide={
         <>
