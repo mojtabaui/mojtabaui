@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Send, X } from "lucide-react";
 import { BrandGlyph } from "@/components/BrandMark";
 import type { Lang } from "@/lib/i18n";
+import { track } from "@/lib/track";
 
 /**
  * مودال ثبت‌نام کارت‌به‌کارت.
@@ -131,6 +132,12 @@ export default function EnrollModal({
   const n = (v: number) => v.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
 
   useEffect(() => {
+    track("enroll_open", { course, amount });
+    // فقط یک بار برای هر باز شدنِ مودال
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     const el = ref.current;
     if (el && !el.open) el.showModal();
     const root = document.documentElement;
@@ -151,6 +158,7 @@ export default function EnrollModal({
     try {
       await navigator.clipboard.writeText(CARD_NUMBER.replace(/\s/g, ""));
       setCopied(true);
+      track("enroll_copy_card", { course });
     } catch {
       // بدون دسترسی به کلیپ‌بورد، شماره همان‌جا قابل انتخاب است
     }

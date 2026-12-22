@@ -4,6 +4,7 @@ import { SessionProvider } from "next-auth/react";
 import { createContext, useContext } from "react";
 import { DEFAULT_LANG, type Lang } from "@/lib/i18n";
 import type { CampaignInfo } from "@/lib/campaign";
+import Analytics from "@/components/Analytics";
 
 /**
  * زبان از لِی‌اوت ریشه میاد پایین.
@@ -48,6 +49,7 @@ export default function Providers({
     <LangContext.Provider value={lang}>
       <CampaignContext.Provider value={campaign}>
         <SessionProvider>{children}</SessionProvider>
+        <Analytics />
       </CampaignContext.Provider>
     </LangContext.Provider>
   );

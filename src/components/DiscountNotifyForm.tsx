@@ -4,6 +4,7 @@ import { useState } from "react";
 import { BellRing, Check } from "lucide-react";
 import { useLang } from "@/components/Providers";
 import { FORMS } from "@/lib/i18n/dict/forms";
+import { track } from "@/lib/track";
 
 export default function DiscountNotifyForm() {
   const t = FORMS[useLang()].notify;
@@ -32,6 +33,7 @@ export default function DiscountNotifyForm() {
         setError(data.error || t.error);
       } else {
         setDone(true);
+        track("discount_notify_join");
       }
     } catch {
       setError(t.failed);
