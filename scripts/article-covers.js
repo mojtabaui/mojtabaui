@@ -2,7 +2,7 @@
 // style as the existing covers: cream background, big soft circle, white card
 // with a soft offset shadow, violet / yellow / orange / ink accents. Shapes only,
 // no text, so it renders identically on any machine.
-// Usage: node scripts/article-covers.js
+// Usage: node scripts/article-covers.js [slug ...]
 const sharp = require("sharp");
 const path = require("path");
 
@@ -27,6 +27,35 @@ const base = (inner) =>
   `<rect width="1600" height="900" fill="${C.bg}"/><circle cx="800" cy="450" r="330" fill="${C.circle}"/>${inner}</svg>`;
 
 const covers = {
+  // کارت دوره‌ها کنار هم و چک‌لیستِ سؤال‌ها
+  "choose-ui-ux-course": base(
+    card(390, 250, 250, 360, 32) +
+      rect(420, 280, 190, 130, 20, C.lilac) + circ(515, 345, 34, C.violet2) + bar(420, 444, 180) + bar(420, 478, 130) + rect(420, 530, 110, 44, 22, C.bar) +
+      card(960, 250, 250, 360, 32) +
+      rect(990, 280, 190, 130, 20, C.bar) + rect(1050, 312, 70, 66, 14, C.orange) + bar(990, 444, 180) + bar(990, 478, 130) + rect(990, 530, 110, 44, 22, C.bar) +
+      card(620, 160, 360, 560, 40) +
+      rect(668, 212, 170, 26, 13, C.ink) + bar(668, 258, 240, 14) +
+      [330, 410, 490, 570].map((y, i) =>
+        circ(692, y, 24, i === 3 ? C.bar : C.violet) +
+        (i === 3 ? "" : `<path d="M681 ${y} L689 ${y + 9} L704 ${y - 9}" fill="none" stroke="${C.white}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`) +
+        bar(736, y - 9, [190, 150, 176, 130][i])).join("") +
+      rect(668, 634, 264, 48, 24, C.yellow) +
+      star(1240, 220, 38, C.yellow) + star(360, 670, 26, C.orange)
+  ),
+
+  // دو حرف از دو خط، روی یک خط کرسیِ مشترک
+  "persian-english-font-pairing": base(
+    card(390, 220, 380, 440) +
+      `<path d="M480 560 L580 300 L680 560" fill="none" stroke="${C.ink}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="M524 478 L636 478" stroke="${C.ink}" stroke-width="28" stroke-linecap="round"/>` +
+      card(830, 220, 380, 440, 36, C.violet) +
+      `<path d="M1130 400 Q1150 560 1020 560 Q890 560 912 420" fill="none" stroke="${C.white}" stroke-width="38" stroke-linecap="round"/>` +
+      `<g transform="rotate(45 1020 380)">${rect(998, 358, 44, 44, 6, C.yellow)}</g>` +
+      dash("M350 580 L1250 580", C.orange, 5) + dash("M350 300 L1250 300", C.ink, 3) +
+      circ(800, 440, 50, C.yellow) + `<path d="M800 418 L800 462 M778 440 L822 440" stroke="${C.ink}" stroke-width="9" stroke-linecap="round"/>` +
+      star(1250, 210, 30, C.orange)
+  ),
+
   // نمونه‌ی حروف + خط‌های راهنمای تایپوگرافی
   "best-persian-fonts": base(
     card(430, 190, 360, 520) +
@@ -140,7 +169,9 @@ const covers = {
 
 (async () => {
   const out = path.join(__dirname, "..", "public", "images", "articles");
+  const only = process.argv.slice(2); // بدون آرگومان همه ساخته می‌شن
   for (const [slug, svg] of Object.entries(covers)) {
+    if (only.length && !only.includes(slug)) continue;
     await sharp(Buffer.from(svg)).jpeg({ quality: 90, mozjpeg: true }).toFile(path.join(out, `${slug}.jpg`));
     console.log("wrote", slug);
   }

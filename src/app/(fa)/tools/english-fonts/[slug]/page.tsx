@@ -12,6 +12,7 @@ import { UiPreview } from "@/components/tools/FontTester";
 import { ENGLISH_FONTS, EN_CATEGORY_LABEL, englishFontBySlug, type EnglishFont } from "@/lib/tools/english-fonts";
 import { fontBySlug, type PersianFont } from "@/lib/tools/fonts";
 import { EN_FONT_FAMILY } from "@/lib/tools/english-font-loaders";
+import { FONT_GUIDES } from "@/lib/tools/font-guides";
 import { FONT_FAMILY } from "@/lib/tools/font-loaders";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
 
@@ -287,6 +288,24 @@ export default async function EnglishFontPage({ params }: Props) {
               اول فونت انگلیسی، بعد فارسی: فونت‌های انگلیسی حروف فارسی ندارن، پس مرورگر هر حرف رو از فونتی می‌گیره که
               داردش. برای سایتی که مخاطب ایرانی داره، بهتره فایل‌ها رو دانلود کنی و روی سرور خودت بذاری.
             </p>
+          </section>
+
+          {/* راهنماهای مرتبط */}
+          <section className="mb-14">
+            <h2 className={`${H2} mb-5`}>راهنمای انتخاب و استفاده</h2>
+            <ul className="grid sm:grid-cols-3 gap-3">
+              {FONT_GUIDES.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={`/articles/${g.slug}`}
+                    className="block h-full rounded-2xl bg-white border border-[#e8e2d9] p-5 hover:border-[#1a1714] transition-colors"
+                  >
+                    <span className="block font-bold mb-1 leading-relaxed">{g.title}</span>
+                    <span className="block text-xs text-[#6b6560] leading-relaxed">{g.body}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* فونت‌های مشابه */}

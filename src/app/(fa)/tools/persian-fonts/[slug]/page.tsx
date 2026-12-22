@@ -11,6 +11,9 @@ import CopyButton from "@/components/tools/CopyButton";
 import { UiPreview } from "@/components/tools/FontTester";
 import { PERSIAN_FONTS, CATEGORY_LABEL, fontBySlug, type PersianFont } from "@/lib/tools/fonts";
 import { FONT_FAMILY } from "@/lib/tools/font-loaders";
+import { ENGLISH_FONTS } from "@/lib/tools/english-fonts";
+import { EN_FONT_FAMILY } from "@/lib/tools/english-font-loaders";
+import { FONT_GUIDES } from "@/lib/tools/font-guides";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
 
 interface Props {
@@ -73,6 +76,10 @@ export default async function FontPage({ params }: Props) {
   if (!font) notFound();
   const ff = FONT_FAMILY[font.slug];
   const url = `/tools/persian-fonts/${font.slug}`;
+  // فونت‌های انگلیسی‌ای که همین فونت رو پیشنهاد کردن؛ اول اون‌هایی که پیشنهاد اصلی‌شونه
+  const pairs = ENGLISH_FONTS.filter((f) => f.pairsWith.includes(font.slug))
+    .sort((a, b) => a.pairsWith.indexOf(font.slug) - b.pairsWith.indexOf(font.slug))
+    .slice(0, 3);
   const similar = PERSIAN_FONTS.filter((f) => f.category === font.category && f.slug !== font.slug).slice(0, 6);
 
   const facts: [string, string][] = [
@@ -204,6 +211,40 @@ export default async function FontPage({ params }: Props) {
             </ul>
           </section>
 
+          {/* ترکیب با انگلیسی */}
+          {pairs.length > 0 && (
+            <section className="mb-14">
+              <h2 className={`${H2} mb-3`}>{`فونت انگلیسی مناسب کنار ${font.nameFa}`}</h2>
+              <p className="text-[#4a4540] leading-loose mb-6">
+                حروف لاتین هر نمونه با فونت پیشنهادی نوشته شده و حروف فارسی با {font.nameFa}.
+              </p>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {pairs.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/tools/english-fonts/${p.slug}`}
+                    className="group rounded-3xl bg-white border border-[#e8e2d9] p-6 hover:border-[#1a1714] transition-colors"
+                  >
+                    <span className="block mb-5 text-xs text-[#6b6560]">
+                      {font.nameFa} + <span dir="ltr">{p.family}</span>
+                    </span>
+                    <span className="block" style={{ fontFamily: `${EN_FONT_FAMILY[p.slug].split(",")[0]}, ${ff}` }}>
+                      <span className="block text-2xl leading-[1.6] mb-2" style={{ fontWeight: 700 }}>
+                        داشبورد Analytics نسخهٔ 2.4
+                      </span>
+                      <span className="block text-base leading-loose text-[#4a4540]">
+                        ورود با Google یا Email، و خروجی گرفتن به PDF در کمتر از ۳۰ ثانیه.
+                      </span>
+                    </span>
+                    <span className="block mt-4 text-xs font-bold text-[#5B3FD9] group-hover:underline underline-offset-4">
+                      فونت <span dir="ltr">{p.family}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* کد */}
           <section className="mb-14">
             <div className="flex items-center justify-between gap-4 mb-4">
@@ -218,6 +259,24 @@ export default async function FontPage({ params }: Props) {
                 فایل woff2 رو از گیت‌هاب بگیر، در پوشهٔ fonts سایتت بذار و مسیر بالا رو با اسم فایل خودت عوض کن.
               </p>
             )}
+          </section>
+
+          {/* راهنماهای مرتبط */}
+          <section className="mb-14">
+            <h2 className={`${H2} mb-5`}>راهنمای انتخاب و استفاده</h2>
+            <ul className="grid sm:grid-cols-3 gap-3">
+              {FONT_GUIDES.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={`/articles/${g.slug}`}
+                    className="block h-full rounded-2xl bg-white border border-[#e8e2d9] p-5 hover:border-[#1a1714] transition-colors"
+                  >
+                    <span className="block font-bold mb-1 leading-relaxed">{g.title}</span>
+                    <span className="block text-xs text-[#6b6560] leading-relaxed">{g.body}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* فونت‌های مشابه */}

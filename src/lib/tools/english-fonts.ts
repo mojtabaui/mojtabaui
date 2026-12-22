@@ -79,7 +79,7 @@ export const ENGLISH_FONTS: EnglishFont[] = [
       "نسخهٔ مونواسپیس هم‌خانواده (Geist Mono) داره که برای تکه‌های کد کنارش یکدست درمیاد.",
       "کنار استعداد خوب می‌شینه؛ هر دو فرم هندسی و مدرن دارن.",
     ],
-    pairsWith: ["estedad", "vazirmatn"],
+    pairsWith: ["estedad", "vazirmatn", "mada"],
   }),
   font({
     slug: "manrope",
@@ -139,7 +139,7 @@ export const ENGLISH_FONTS: EnglishFont[] = [
       "وزن‌هاش از ۳۰۰ شروع می‌شه؛ اگه وزن خیلی نازک لازم داری، گزینهٔ دیگه‌ای انتخاب کن.",
       "با شبنم یا وزیرمتن حس سبک و بازِ مشابهی داره.",
     ],
-    pairsWith: ["vazirmatn", "shabnam"],
+    pairsWith: ["vazirmatn", "shabnam", "rubik"],
   }),
   font({
     slug: "outfit",
@@ -168,7 +168,7 @@ export const ENGLISH_FONTS: EnglishFont[] = [
       "حروفش کمی پهن‌تره و متن جای بیشتری می‌گیره.",
       "کنار شبنم یا وزیرمتن جفت آرامی می‌سازه.",
     ],
-    pairsWith: ["shabnam", "vazirmatn"],
+    pairsWith: ["shabnam", "vazirmatn", "noto-sans-arabic"],
   }),
   font({
     slug: "ibm-plex-sans",
@@ -229,7 +229,7 @@ export const ENGLISH_FONTS: EnglishFont[] = [
       "برای خوندن طولانی روی صفحه‌نمایش طراحی شده.",
       "کنار پرستو یا نوتو نسخ، بخش محتوایی دوزبانهٔ یکدستی می‌سازه.",
     ],
-    pairsWith: ["parastoo", "noto-naskh-arabic"],
+    pairsWith: ["parastoo", "noto-naskh-arabic", "scheherazade-new"],
   }),
   font({
     slug: "lora",
@@ -379,7 +379,7 @@ export const ENGLISH_FONTS: EnglishFont[] = [
       "برای متن بدنهٔ رابط کاربری زیادی پهنه؛ برای متن یک بی‌سریف ساده‌تر کنارش بذار.",
       "کنار استعداد یا الکساندریا در تیتر هم‌وزن دیده می‌شه.",
     ],
-    pairsWith: ["estedad", "alexandria"],
+    pairsWith: ["estedad", "alexandria", "noto-kufi-arabic"],
   }),
 
   // ── مونواسپیس و کد ──────────────────────────────────────────
