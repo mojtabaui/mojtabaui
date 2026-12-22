@@ -117,9 +117,10 @@ export default function CampaignBanner({
 
         <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0 sm:ps-16">
-            <YaldaRibbon tone="paper" className="hidden md:inline-flex shrink-0">
-              {t.yaldaTitle}
-            </YaldaRibbon>
+            {/* hidden روی خودِ روبان اثر نداره چون inline-flex خودش رو داره */}
+            <div className="hidden shrink-0 md:block">
+              <YaldaRibbon tone="paper">{t.yaldaTitle}</YaldaRibbon>
+            </div>
             <div className="min-w-0">
               <p className="flex items-center gap-1.5 font-body font-black text-[13px] sm:text-sm leading-5 truncate md:hidden">
                 <PomGlyph size={14} className="shrink-0" />

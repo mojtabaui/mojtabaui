@@ -34,8 +34,7 @@ export default function WaitlistForm({ slug }: { slug: WaitlistSlug }) {
         setDone(true);
         track("waitlist_join", { course: slug });
       } else {
-        const data = await res.json().catch(() => null);
-        setError(res.status === 400 && lang === "fa" && data?.error ? data.error : res.status === 400 ? n.needPhone : n.error);
+        setError(res.status === 400 ? t.invalid : n.error);
       }
     } catch {
       setError(n.failed);
