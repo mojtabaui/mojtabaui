@@ -46,6 +46,15 @@ export const FORMS = {
       doneBody: "زمان تخفیف‌ها و ثبت‌نام‌های ویژه رو برات پیامک می‌کنیم.",
     },
 
+    waitlist: {
+      title: "ثبت‌نام بسته‌ست؛ باز شد خبرت کنیم؟",
+      body: "شماره‌ت رو بذار. وقتی تاریخ دوره‌ی بعدی مشخص شد بهت پیامک می‌دیم.",
+      submit: "باز شد خبرم کن",
+      done: "ثبت شد. وقتی ثبت‌نام باز بشه بهت پیامک می‌دیم.",
+      alt: "نمی‌خوای صبر کنی؟ همین محتوا با برنامه‌ی هفتگی و منتور، الان بازه.",
+      altLink: "دیدن نسخه‌ی ویدیویی + منتور",
+    },
+
     lookup: {
       label: "کد گواهی",
       hint: "کد درج‌شده روی گواهی — حروف کوچک و اعداد فارسی هم قبوله",
@@ -150,6 +159,15 @@ export const FORMS = {
       note: "Only for discounts and new courses — no spam.",
       doneTitle: "You're on the list ✓",
       doneBody: "We'll text you when discounts and special enrolments open.",
+    },
+
+    waitlist: {
+      title: "Enrolment is closed. Want to know when it opens?",
+      body: "Leave your number. We'll text you once the next run has a date.",
+      submit: "Tell me when it opens",
+      done: "You're on the list. We'll text you when enrolment opens.",
+      alt: "Don't want to wait? The same content, with a weekly plan and a mentor, is open now.",
+      altLink: "See the video + mentor version",
     },
 
     lookup: {

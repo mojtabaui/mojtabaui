@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isWaitlistSlug, mergeSubscriber } from "@/lib/waitlist";
 
 /** ارقام فارسی (۰-۹) و عربی (٠-٩) رو به لاتین تبدیل می‌کنه */
 function toLatinDigits(input: string): string {
@@ -23,7 +24,7 @@ function normalizeIranMobile(raw: string): string | null {
 }
 
 export async function POST(req: NextRequest) {
-  const { phone, name } = await req.json();
+  const { phone, name, interest } = await req.json().catch(() => ({}));
 
   const normalized = normalizeIranMobile(String(phone ?? ""));
   if (!normalized) {
@@ -33,13 +34,19 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const cleanName = name ? String(name).trim().slice(0, 80) : null;
-
-  // شماره‌ی تکراری خطا نیست — همون رکورد به‌روز می‌شه (اسم اگه اومده)
+  // شماره‌ی تکراری خطا نیست — همون رکورد به‌روز می‌شه (اسم یا دوره‌ی تازه اگه اومده)
+  const existing = await prisma.discountSubscriber.findUnique({
+    where: { phone: normalized },
+    select: { name: true },
+  });
+  const merged = mergeSubscriber(existing?.name, {
+    name: name ? String(name) : null,
+    interest: isWaitlistSlug(interest) ? interest : undefined,
+  });
   await prisma.discountSubscriber.upsert({
     where: { phone: normalized },
-    update: cleanName ? { name: cleanName } : {},
-    create: { phone: normalized, name: cleanName },
+    update: { name: merged },
+    create: { phone: normalized, name: merged },
   });
 
   return NextResponse.json({ ok: true }, { status: 201 });

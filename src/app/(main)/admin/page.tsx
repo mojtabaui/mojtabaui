@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { parseSubscriber } from "@/lib/waitlist";
 import CertificateForm from "@/components/admin/CertificateForm";
 import DeleteCertificateButton from "@/components/admin/DeleteCertificateButton";
 import CopyButton from "@/components/admin/CopyButton";
@@ -308,7 +309,7 @@ export default async function AdminPage() {
 
         <Card id="subscribers" className="lg:col-span-2 scroll-mt-20">
           <CardHeader
-            title="مشترکین اطلاع‌رسانی تخفیف"
+            title="خبرم کن: تخفیف و لیست انتظار"
             icon={BellRing}
             accent="var(--warn)"
             meta={`${fa(subscribers.length)} شماره`}
@@ -318,7 +319,7 @@ export default async function AdminPage() {
           ) : (
             <ScrollArea max="36rem">
               <List>
-                {subscribers.map((sub) => (
+                {subscribers.map((s) => ({ ...s, ...parseSubscriber(s.name) })).map((sub) => (
                   <div key={sub.id} className="px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <a
@@ -332,6 +333,14 @@ export default async function AdminPage() {
                       {sub.name && (
                         <span className="font-body text-[var(--ink-4)] text-xs truncate">{sub.name}</span>
                       )}
+                      {sub.interests.map((x) => (
+                        <span
+                          key={x}
+                          className="shrink-0 rounded-full border border-[var(--violet-deep)]/30 bg-[var(--violet-deep)]/10 px-2 py-0.5 font-body text-[11px] text-[var(--violet)]"
+                        >
+                          {x}
+                        </span>
+                      ))}
                     </div>
                     <time className="font-body text-[var(--ink-4)] text-xs shrink-0">
                       {sub.createdAt.toLocaleDateString("fa-IR")}

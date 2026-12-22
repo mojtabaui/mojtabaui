@@ -8,6 +8,8 @@ import { useState } from "react";
 import { useLang } from "@/components/Providers";
 import EnrollModal from "@/components/EnrollModal";
 import { FORMS } from "@/lib/i18n/dict/forms";
+import WaitlistForm from "@/components/WaitlistForm";
+import { isWaitlistSlug } from "@/lib/waitlist";
 
 interface Props {
   slug: string;
@@ -19,10 +21,12 @@ interface Props {
   externalUrl?: string;
 }
 
-export default function BuyButton({ title, price, originalPrice, comingSoon }: Props) {
+export default function BuyButton({ slug, title, price, originalPrice, comingSoon }: Props) {
   const lang = useLang();
   const t = FORMS[lang].buy;
   const [open, setOpen] = useState(false);
+
+  if (comingSoon && isWaitlistSlug(slug)) return <WaitlistForm slug={slug} />;
 
   if (comingSoon) {
     return (
