@@ -97,7 +97,7 @@ export default async function HomeView({ lang, heroKey = "wall" }: { lang: Lang;
             lang={lang}
             badge={
               yalda
-                ? { text: rtl ? "تخفیف یلدایی تا سوم دی ماه!" : "Yalda sale until 24 December!", href: "/courses" }
+                ? { text: rtl ? "تخفیف یلدایی تمدید شد، تا سه‌شنبه ۸ دی!" : "Yalda sale extended to Tuesday, 29 December!", href: "/courses" }
                 : undefined
             }
           />

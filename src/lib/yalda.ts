@@ -6,7 +6,7 @@ import { YALDA_ID } from "@/lib/yalda-meta";
  * کمپین یلدا. توی کد نوشته شده نه دیتابیس، چون شکل و قیمتش ثابته و با
  * دیپلوی عوض می‌شه؛ کمپین‌های پنل ادمین کنارش مثل قبل کار می‌کنن.
  *
- * بازه: ۳۰ آذر ۱۴۰۵ (شب یلدا) تا ۳ دی ۱۴۰۵، ساعت ۲۳:۵۹ به وقت تهران.
+ * بازه: ۳۰ آذر ۱۴۰۵ (شب یلدا) تا سه‌شنبه ۸ دی ۱۴۰۵، ساعت ۲۳:۵۹ به وقت تهران (تمدیدشده؛ اول تا ۳ دی بود).
  * برای تمدید یا کوتاه کردن فقط YALDA_END رو عوض کن.
  *
  * قیمت‌ها: روبوتایپ ۷، دوره‌های ویدیویی + منتورینگ (UI و UX) هرکدام ۴،
@@ -15,7 +15,7 @@ import { YALDA_ID } from "@/lib/yalda-meta";
  */
 
 const START = fromTehranParts({ year: 1405, month: 9, day: 30, hour: 0, minute: 0 });
-const END = fromTehranParts({ year: 1405, month: 10, day: 3, hour: 23, minute: 59 });
+const END = fromTehranParts({ year: 1405, month: 10, day: 8, hour: 23, minute: 59 });
 if (!START || !END) throw new Error("yalda: invalid campaign dates");
 
 export const YALDA_START = START;
