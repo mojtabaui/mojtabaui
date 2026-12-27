@@ -102,7 +102,7 @@ export function getPaths(lang: Lang, offer?: RobotypeOffer | null): PathData[] {
           href: "/robotype",
           meta: [
             fa ? `${num(MISSIONS.length, lang)} فصل` : `${MISSIONS.length} chapters`,
-            fa ? `${num(EPISODE_COUNT, lang)} درس` : `${EPISODE_COUNT} lessons`,
+            fa ? `${num(EPISODE_COUNT, lang)} درس ضبط‌شده` : `${EPISODE_COUNT} recorded lessons`,
             `${offer?.price ?? tier.price} ${PRICING[lang].unit}`,
           ],
         },

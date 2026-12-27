@@ -288,8 +288,6 @@ export const MISSIONS: Mission[] = [
       { fa: "Designing the Experience", en: "Designing the Experience" },
       { fa: "Building It in 3D", en: "Building It in 3D" },
     ],
-    // دکش ساخته شده ولی ضبطش هنوز اعلام نشده؛ بعد از ضبط این خط را بردار
-    draft: true,
     demos: [
       {
         name: { fa: "سالادتو", en: "Saladeto" },

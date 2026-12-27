@@ -136,7 +136,7 @@ export default function CertificateDocument({
   if (cert.track === "QC") return <QuadcampCertificate cert={cert} qrDataUrl={qrDataUrl} thumb={thumb} />;
   // منتورها سند جدا و کاملاً متفاوت از دانشجوها دارن
   if (cert.track === "MENTOR") return <MentorCertificate cert={cert} qrDataUrl={qrDataUrl} />;
-  // روبوتایپ هم سند تیره‌ی خودش رو داره، با هفت فصل دوره
+  // روبوتایپ هم سند تیره‌ی خودش رو داره، با فهرست فصل‌های دوره
   if (cert.track === "RT") return <RobotypeCertificate cert={cert} qrDataUrl={qrDataUrl} thumb={thumb} />;
 
   const Title = thumb ? "div" : "h1";

@@ -8,8 +8,8 @@ import type { CertificateData } from "@/components/CertificateDocument";
  * صفحهٔ دوره عمداً مونوکروم‌ه (کرم روی مشکی، بدون لهجهٔ رنگی)، پس سند هم
  * همین‌طوره: بنفشِ کوادکمپ و شامپاینیِ منتور اینجا نمی‌آد و فقط کرم و
  * خاکستریِ کرم می‌مونه. تفاوتش با اون دو از چیدمانه: ستون چپ نام و متن،
- * ستون راست هفت فصل دوره به‌صورت فهرست شماره‌دار، و ردیفِ فصل آخر
- * («Ship It») چون خروجی دوره‌ست کمی پررنگ‌تره.
+ * ستون راست فصل‌های دوره به‌صورت فهرست شماره‌دار، و ردیفِ فصل آخر کمی
+ * پررنگ‌تره.
  *
  * عمداً ساعت آموزش روش نیست: دوره ویدیوییه و به سرعت هر نفر بستگی داره،
  * پس عددی که کارفرما استعلامش می‌کنه نمی‌تونه ثابت باشه.
@@ -43,7 +43,7 @@ function enDate(d: Date) {
 }
 
 /**
- * هفت فصل دوره، به همون ترتیب و اسمِ `MISSIONS` در lib/odyssey.ts.
+ * فصل‌های دوره، به همون ترتیب و اسمِ `MISSIONS` در lib/odyssey.ts.
  * اون فایل منبعِ حقیقته؛ اگه فصلی عوض شد این‌جا هم عوض بشه.
  */
 const CHAPTERS = [
@@ -54,7 +54,14 @@ const CHAPTERS = [
   { name: "AI Native UI Design", does: "Building interfaces with AI" },
   { name: "Agentic UI Design", does: "Orchestrating a team of agents on the UI" },
   { name: "Vibe Coding For Product Designers", does: "Code it, ship it, link it" },
+  { name: "3D Web Design", does: "Designing and building 3D websites" },
 ];
+
+/**
+ * فصل هشتم از این لحظه به دوره اضافه شد. گواهی‌های قبل از اون برای دورهٔ
+ * هفت‌فصلی صادر شدن و باید همون‌طور بمونن؛ سندِ صادرشده بعداً عوض نمی‌شه.
+ */
+const EIGHT_CHAPTERS_SINCE = Date.parse("2026-12-27T17:13:25.783Z");
 
 /** پس‌زمینه: شبکه‌ی محو و یک درخششِ خنثیِ کرم؛ بدون هیچ رنگ دیگه */
 function Backdrop() {
@@ -89,8 +96,10 @@ function Backdrop() {
 }
 
 /** مهر گرد؛ متن با textPath روی دایره خم می‌شه تا چاپ برداری بمونه */
-function Seal() {
+function Seal({ chapters }: { chapters: number }) {
   const ring = "MELINA DESIGN SCHOOL • ROBOTYPE • ";
+  // با تعداد زوج یک نقطه درست بالای «8 / 8» می‌افته؛ دایره کمی جمع‌تر می‌شه
+  const r = chapters % 2 ? 30 : 26;
   return (
     <svg viewBox="0 0 200 200" className="w-full h-full" aria-hidden>
       <defs>
@@ -111,11 +120,11 @@ function Seal() {
           {ring}
         </textPath>
       </text>
-      {/* هفت نقطه: هفت فصل */}
+      {/* هر نقطه یک فصل */}
       <g fill={INK}>
-        {Array.from({ length: 7 }, (_, i) => {
-          const a = (i / 7) * Math.PI * 2 - Math.PI / 2;
-          return <circle key={i} cx={100 + Math.cos(a) * 30} cy={91 + Math.sin(a) * 30} r="4" />;
+        {Array.from({ length: chapters }, (_, i) => {
+          const a = (i / chapters) * Math.PI * 2 - Math.PI / 2;
+          return <circle key={i} cx={100 + Math.cos(a) * r} cy={91 + Math.sin(a) * r} r="4" />;
         })}
       </g>
       <text
@@ -128,7 +137,7 @@ function Seal() {
         letterSpacing="2.6"
         style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
       >
-        7 / 7
+        {`${chapters} / ${chapters}`}
       </text>
     </svg>
   );
@@ -158,6 +167,9 @@ export default function RobotypeCertificate({
 }) {
   const start = cert.startDate.trim();
   const end = cert.endDate.trim();
+  const full = new Date(cert.createdAt).getTime() >= EIGHT_CHAPTERS_SINCE;
+  const chapters = full ? CHAPTERS : CHAPTERS.slice(0, 7);
+  const count = full ? "eight" : "seven";
 
   return (
     <div
@@ -234,17 +246,17 @@ export default function RobotypeCertificate({
             />
 
             <p className="mt-[1.3cqw] leading-[1.75] max-w-[44cqw]" style={{ ...fs(1.02), color: INK_2 }}>
-              for completing ROBOTYPE, the AI Native Product Design course by Melina Design School:
-              seven chapters on thinking with AI, working with its tools, designing agents and
-              interfaces, and shipping the result as a real product. We wish them every success in
-              what they build next.
+              for completing ROBOTYPE, the AI Native Product Design course by Melina Design School:{" "}
+              {count} chapters on thinking with AI, working with its tools, designing agents and
+              interfaces, {full ? "shipping the result as a real product, and building 3D websites" : "and shipping the result as a real product"}.
+              We wish them every success in what they build next.
             </p>
 
             {/* آمار + مهر */}
             <div className="mt-auto flex items-end justify-between">
               <div className="flex items-stretch">
                 {[
-                  { v: "07", l: "Chapters completed", size: 2.5 },
+                  { v: String(chapters.length).padStart(2, "0"), l: "Chapters completed", size: 2.5 },
                   ...(start ? [{ v: start, l: "Start date", size: 1.5 }] : []),
                 ].map((s, i) => (
                   <div
@@ -260,21 +272,21 @@ export default function RobotypeCertificate({
                 ))}
               </div>
               <div className="w-[9cqw] aspect-square shrink-0">
-                <Seal />
+                <Seal chapters={chapters.length} />
               </div>
             </div>
           </div>
 
-          {/* ستون راست: هفت فصل */}
+          {/* ستون راست: فصل‌ها */}
           <div className="flex-1 flex flex-col min-w-0">
             <div className="flex items-center justify-between mb-[0.9cqw]">
-              <Label>The seven chapters</Label>
+              <Label>The {count} chapters</Label>
               <Label>Understand · Build · Ship</Label>
             </div>
 
             <ol className="flex-1 flex flex-col border" style={{ borderColor: LINE }}>
-              {CHAPTERS.map((c, i) => {
-                const last = i === CHAPTERS.length - 1;
+              {chapters.map((c, i) => {
+                const last = i === chapters.length - 1;
                 return (
                   <li
                     key={c.name}
