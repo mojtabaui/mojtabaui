@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, Infinity as InfinityIcon, Layers, ListTree, PlayCircle, Users } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ExternalLink, Infinity as InfinityIcon, Layers, ListTree, PlayCircle, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RobotypeEnroll from "@/components/robotype/RobotypeEnroll";
@@ -29,7 +29,7 @@ import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
 const URL = "/courses/robotype";
 const TITLE = "دورهٔ روبوتایپ: طراحی محصول AI-Native";
 const DESCRIPTION =
-  "آموزش طراحی با هوش مصنوعی در دورهٔ روبوتایپ مدرسه دیزاین ملینا: هفت فصل از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. کار با Claude، ChatGPT، Codex و Figma AI روی یک پروژهٔ واقعی، با دسترسی همیشگی.";
+  "آموزش طراحی با هوش مصنوعی در دورهٔ روبوتایپ مدرسه دیزاین ملینا: هشت فصل از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. کار با Claude، ChatGPT، Codex و Figma AI روی یک پروژهٔ واقعی، با دسترسی همیشگی.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | مدرسه دیزاین ملینا`,
@@ -52,11 +52,11 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 const NIGHT = "#0a0908";
 const NIGHT_INK = "#f4efe8";
 
-/** سه پرده روی هفت فصل، مثل صفحهٔ معرفی */
+/** سه پرده روی هشت فصل، مثل صفحهٔ معرفی */
 const ACTS = [
   { range: "فصل ۱ و ۲", t: "فهمیدن", d: "AI و ابزارهاش چطور کار می‌کنن، کجا خوب جواب می‌دن و کجا ممکنه گولت بزنن." },
   { range: "فصل ۳ تا ۶", t: "ساختن", d: "تجربه، ایجنت، رابط و تیمی از ایجنت‌ها؛ AI از دستیار ساده می‌شه بخشی از فرایند طراحی." },
-  { range: "فصل ۷", t: "منتشر کردن", d: "کد، انتشار و تموم کردن پروژه؛ چیزی که آدرس داره و می‌شه لینکش رو فرستاد." },
+  { range: "فصل ۷ و ۸", t: "منتشر کردن", d: "کد، انتشار و تموم کردن پروژه؛ چیزی که آدرس داره و می‌شه لینکش رو فرستاد. بعدش هم یک سایت سه‌بعدی." },
 ];
 
 const STEPS = [
@@ -183,7 +183,7 @@ export default async function RobotypeCoursePage() {
               </div>
               <h1 className="font-black text-3xl md:text-[52px] leading-[1.3] mb-5">دورهٔ روبوتایپ</h1>
               <p className="text-lg leading-9 text-[#f4efe8]/70 max-w-2xl mb-8">
-                هفت فصل؛ از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. با Claude، ChatGPT، Codex و Figma AI،
+                هشت فصل؛ از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. با Claude، ChatGPT، Codex و Figma AI،
                 روی یک پروژهٔ واقعی که فصل‌به‌فصل جلو می‌ره.
               </p>
 
@@ -234,7 +234,7 @@ export default async function RobotypeCoursePage() {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
           <SectionHead
             eyebrow="THE ARC"
-            title="هفت فصل جلو می‌ریم و آخرش یک محصول واقعی داری"
+            title="هشت فصل جلو می‌ریم و آخرش یک محصول واقعی داری"
             lede="هر فصل با یک مسئلهٔ واقعی شروع می‌شه و آخرش یک خروجی داری که می‌شه نشونش داد. ترتیب فصل‌ها اتفاقی نیست؛ هر کدوم روی قبلی ساخته می‌شه."
           />
           <div className="grid md:grid-cols-3 gap-4">
@@ -289,6 +289,30 @@ export default async function RobotypeCoursePage() {
                         </li>
                       ))}
                     </ol>
+                    {m.demos && (
+                      <div className="mt-6">
+                        <p className="text-sm font-bold text-[#1a1714] mb-3">نمونه‌های زندهٔ این فصل</p>
+                        <ul className="grid sm:grid-cols-2 gap-2">
+                          {m.demos.map((d) => (
+                            <li key={d.href}>
+                              <a
+                                href={d.href}
+                                target="_blank"
+                                rel="noopener"
+                                className={`flex h-full items-center gap-3 rounded-xl border border-[#e8e2d9] bg-white p-4 transition-colors hover:border-[#1a1714] ${FOCUS}`}
+                              >
+                                <span className="min-w-0 flex-1">
+                                  <span className="block font-bold text-[#1a1714]">{d.name.fa}</span>
+                                  <span className="block text-sm text-[#6b6560] leading-7">{d.what.fa}</span>
+                                </span>
+                                <ExternalLink size={16} className="shrink-0 text-[#6b6560]" aria-hidden />
+                                <span className="sr-only">در تب جدید باز می‌شود</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 </details>
               ))}

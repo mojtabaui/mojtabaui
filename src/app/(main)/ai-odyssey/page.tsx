@@ -9,8 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: en ? "AI Odyssey | Melina Design School" : "AI Odyssey | مدرسه دیزاین ملینا",
     description: en
-      ? "A seven-stage journey from your first prompt to a shipped product. Seven planets, seven missions, seven chapters."
-      : "سفری هفت‌مرحله‌ای از اولین پرامپت تا محصولی که منتشر می‌شود. هفت سیاره، هفت مأموریت، هفت فصل.",
+      ? "An eight-stage journey from your first prompt to a shipped product. Eight planets, eight missions, eight chapters."
+      : "سفری هشت‌مرحله‌ای از اولین پرامپت تا محصولی که منتشر می‌شود. هشت سیاره، هشت مأموریت، هشت فصل.",
     // صفحه هنوز منتشر نشده و فقط داخلی دیده می‌شه
     robots: { index: false, follow: false },
   };

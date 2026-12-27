@@ -38,7 +38,7 @@ export function GET() {
         `- [${c.title}](${link(`/courses/${c.slug}`)}): ${c.description}` +
         (c.comingSoon ? " (ثبت‌نام بسته است)" : c.price > 0 ? ` قیمت: ${formatPrice(c.price)}.` : ""),
     ),
-    `- [ROBOTYPE، طراحی محصول AI-Native](${link("/robotype")}): طراحی محصول AI-Native در هفت فصل، از اولین پرامپت تا محصولی که می‌شود لینکش را فرستاد.`,
+    `- [ROBOTYPE، طراحی محصول AI-Native](${link("/robotype")}): طراحی محصول AI-Native در هشت فصل، از اولین پرامپت تا محصولی که می‌شود لینکش را فرستاد.`,
     "",
     "## مقاله‌ها",
     "",

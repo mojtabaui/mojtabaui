@@ -26,7 +26,7 @@ const COPY = {
     title: "آموزش AI برای طراحان محصول",
     lede: "از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. هر فصل یک تکهٔ واقعی از یک پروژهٔ واقعی را جلو می‌برد، و آخرش چیزی داری که می‌شود لینکش را برای بقیه فرستاد.",
     facts: [
-      { k: "{ch} فصل", v: "{ep} درس ضبط‌شده" },
+      { k: "{ch} فصل", v: "{ep} درس" },
       { k: "پروژهٔ واقعی", v: "هم‌قدم، از پژوهش تا پروتوتایپ" },
       { k: "دسترسی همیشگی", v: "فصل‌های بعدی هم رایگان" },
     ],
@@ -40,7 +40,7 @@ const COPY = {
     title: "AI for product designers",
     lede: "From your first prompt to a product you build and ship yourself. Each chapter moves a real piece of a real project forward, and you finish with something you can send a link to.",
     facts: [
-      { k: "{ch} chapters", v: "{ep} recorded lessons" },
+      { k: "{ch} chapters", v: "{ep} lessons" },
       { k: "A real project", v: "Hamghadam, research to prototype" },
       { k: "Lifetime access", v: "later chapters included" },
     ],

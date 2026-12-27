@@ -11,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: en ? "AI7 · minimal | Melina Design School" : "AI7 · مینیمال | مدرسه دیزاین ملینا",
     description: en
-      ? "Seven chapters, from your first prompt to a shipped product."
-      : "هفت فصل، از اولین پرامپت تا محصولی که منتشر می‌شود.",
+      ? "Eight chapters, from your first prompt to a shipped product."
+      : "هشت فصل، از اولین پرامپت تا محصولی که منتشر می‌شود.",
     // هنوز منتشر نشده و فقط داخلی دیده می‌شود
     robots: { index: false, follow: false },
   };

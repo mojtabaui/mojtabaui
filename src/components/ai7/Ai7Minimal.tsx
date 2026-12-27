@@ -13,6 +13,7 @@ import {
   ListOrdered,
   Check,
   Clock,
+  ExternalLink,
   KeyRound,
   MonitorPlay,
   Sparkles,
@@ -245,6 +246,7 @@ const OUTCOME = {
     "یک دیزاین‌سیستمِ کوچک و چند صفحهٔ ساخته‌شده",
     "تیمی از ایجنت‌ها که رابط را می‌سازند و می‌سنجند",
     "نسخهٔ زندهٔ محصول، منتشرشده روی اینترنت",
+    "یک سایتِ سه‌بعدیِ تعاملی که خودت ساخته‌ای",
   ],
   en: [
     "A personal prompt kit you actually use day to day",
@@ -254,17 +256,22 @@ const OUTCOME = {
     "A small design system and several built screens",
     "A team of agents that builds the interface and checks it",
     "A live version of the product, on the internet",
+    "A 3D site you built yourself",
   ],
 } as const;
+
+/** خروجیِ یک بازه از فصل‌ها: مالِ فصلِ آخرش. مرحلهٔ سوم دو خروجیِ مستقل دارد (محصول و سایتِ سه‌بعدی) */
+const rangeOutcome = (lang: Lang, [from, to]: readonly [number, number]) =>
+  from === 6 ? OUTCOME[lang].slice(from, to + 1).join(lang === "fa" ? "؛ و " : "; and ") : OUTCOME[lang][to];
 
 const T = {
   fa: {
     kicker: "مدرسه دیزاین ملینا",
     title: "آموزش AI برای طراحان محصول",
-    lede: "هفت فصل؛ از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی.",
-    sub: "هفت فصل، {n} درس",
+    lede: "هشت فصل؛ از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی.",
+    sub: "هشت فصل، {n} درس",
     blurb:
-      "از اولین پرامپت شروع می‌کنیم و قدم‌به‌قدم می‌رسیم به چیزی که واقعاً ساخته شده، آدرس دارد و می‌شود لینکش را برای بقیه فرستاد. هفت فصل داریم و توی هر فصل یک بخش واقعی از پروژه را جلو می‌بریم.",
+      "از اولین پرامپت شروع می‌کنیم و قدم‌به‌قدم می‌رسیم به چیزی که واقعاً ساخته شده، آدرس دارد و می‌شود لینکش را برای بقیه فرستاد. هشت فصل داریم و توی هر فصل یک بخش واقعی از پروژه را جلو می‌بریم.",
     scroll: "اسکرول کن تا بیدار بشه!",
     /** دو خطِ کوتاه، نه یک جملهٔ بلند — روی سینه جا باز می‌کند */
     scrollLines: ["اسکرول کن", "تا بیدار بشه"],
@@ -273,7 +280,7 @@ const T = {
     heroCta: "ثبت‌نام",
     heroCta2: "سرفصل‌ها را ببین",
     briefLabel: "در یک نگاه",
-    briefHead: "هفت فصل جلو می‌ریم و آخرش یک محصول واقعی داری.",
+    briefHead: "هشت فصل جلو می‌ریم و آخرش یک محصول واقعی داری.",
     briefLede:
       "اگر عجله داری، همین‌جا خلاصه‌اش را ببین: اندازهٔ دوره و قیمت مشخص است. بقیهٔ جزئیات را پایین‌تر با حوصله توضیح داده‌ایم.",
     briefReady: "ضبط‌شده",
@@ -295,7 +302,7 @@ const T = {
       {
         no: "۰۳",
         head: "پروژه باید بالاخره منتشر بشه",
-        body: "فصل آخر جایی است که پروژه از فایل‌های روی لپ‌تاپت بیرون می‌آید و به یک محصول واقعی تبدیل می‌شود؛ همان بخشی که خیلی از پروژه‌ها معمولاً هیچ‌وقت به آن نمی‌رسند.",
+        body: "فصل هفتم جایی است که پروژه از فایل‌های روی لپ‌تاپت بیرون می‌آید و به یک محصول واقعی تبدیل می‌شود؛ همان بخشی که خیلی از پروژه‌ها معمولاً هیچ‌وقت به آن نمی‌رسند.",
       },
     ],
     pathTitle: "سه مرحله که قدم‌به‌قدم جلو می‌رن",
@@ -314,7 +321,7 @@ const T = {
       {
         n: "۳",
         t: "رساندن",
-        d: "فصل آخر — می‌رسیم به کد، انتشار و تمام کردن پروژه. یعنی جایی که دیگر فقط یک فایل طراحی نداری و چیزی ساخته‌ای که واقعاً می‌شود از آن استفاده کرد.",
+        d: "فصل‌های ۷ و ۸ — می‌رسیم به کد، انتشار و تمام کردن پروژه. یعنی جایی که دیگر فقط یک فایل طراحی نداری و چیزی ساخته‌ای که واقعاً می‌شود از آن استفاده کرد. بعدش هم یک سایت سه‌بعدی می‌سازی.",
       },
     ],
     forTitle: "این دوره برای چه کسیه؟",
@@ -336,11 +343,13 @@ const T = {
     draftCount: "فصلِ در حال نهایی شدن",
     soon: "در حال نهایی شدن",
     ready: "ضبط‌شده",
+    demos: "نمونه‌های زندهٔ این فصل",
+    newTab: "در تب جدید باز می‌شود",
     takeSum:
-      "و وقتی این هفت فصل را کنار هم بگذاری، یک محصول واقعی داری که خودت از صفر جلو برده‌ای و می‌توانی با خیال راحت دربارهٔ فرآیند ساختش حرف بزنی.",
+      "و وقتی این فصل‌ها را کنار هم بگذاری، یک محصول واقعی داری که خودت از صفر جلو برده‌ای و می‌توانی با خیال راحت دربارهٔ فرآیند ساختش حرف بزنی.",
     takeTitle: "آخر دوره چی با خودت می‌بری؟",
     takeLede:
-      "آخر هر فصل یک خروجی واقعی داری. این هفت خروجی کنار هم تبدیل می‌شوند به پروژهٔ نهایی.",
+      "آخر هر فصل یک خروجی واقعی داری. هفت خروجیِ اول کنار هم می‌شوند پروژهٔ نهایی و هشتمی یک سایت سه‌بعدیِ جداست.",
     needTitle: "قبل از شروع چی لازم داری؟",
     joinTitle: "ثبت‌نام",
     joinHead: "ثبت‌نام کارت‌به‌کارت انجام می‌شه",
@@ -370,7 +379,7 @@ const T = {
     faqTitle: "سؤال‌هایی که معمولاً می‌پرسید",
     faq: ROBOTYPE_FAQ.fa,
     finalTitle: "از همین‌جا شروع می‌کنیم.",
-    finalBody: "هفت فصل؛ از اولین پرامپت تا محصولی که منتشرش می‌کنی.",
+    finalBody: "هشت فصل؛ از اولین پرامپت تا محصولی که منتشرش می‌کنی.",
     cta: "می‌خوام شروع کنم",
     back: "برگشت به مدرسه",
     others: "نسخه‌های دیگر",
@@ -381,8 +390,8 @@ const T = {
   },  en: {
     kicker: "Melina Design School",
     title: "AI for product designers",
-    lede: "Seven chapters, from your first prompt to a product you actually ship.",
-    sub: "Seven chapters, {n} lessons",
+    lede: "Eight chapters, from your first prompt to a product you actually ship.",
+    sub: "Eight chapters, {n} lessons",
     blurb:
       "From your first prompt to a product with a URL that opens. Not a tool list, not shortcuts — a method that still holds when the models move.",
     scroll: "scroll to wake it up",
@@ -392,7 +401,7 @@ const T = {
     heroCta: "Enrol",
     heroCta2: "See the outline",
     briefLabel: "At a glance",
-    briefHead: "Seven chapters, and at the end something you can send a link to.",
+    briefHead: "Eight chapters, and at the end something you can send a link to.",
     briefLede:
       "In a hurry? Stay right here — how big it is and what it costs. The rest is further down, at your own pace.",
     briefReady: "recorded",
@@ -414,7 +423,7 @@ const T = {
       {
         no: "03",
         head: "It isn't done until it ships",
-        body: "The last chapter is about getting the work in front of people — the exact place most projects stall.",
+        body: "Chapter seven is about getting the work in front of people — the exact place most projects stall.",
       },
     ],
     pathTitle: "Three stages that stand on each other",
@@ -433,7 +442,7 @@ const T = {
       {
         n: "3",
         t: "Ship",
-        d: "The last chapter — code, launch, and a project that actually finishes. Where the work leaves the file.",
+        d: "Chapters 7–8 — code, launch, and a project that actually finishes. Where the work leaves the file. Then you build a 3D site.",
       },
     ],
     forTitle: "Who it's for",
@@ -455,8 +464,10 @@ const T = {
     draftCount: "still being finished",
     soon: "outline still settling",
     ready: "recorded",
+    demos: "Live examples from this chapter",
+    newTab: "opens in a new tab",
     noteTitle: "Why I built this",
-    note: "For years my job was to design a product and then wait for someone to build it. That wait is gone now, but something else took its place: we no longer know where to give ground and where to hold it. These seven chapters are that line.",
+    note: "For years my job was to design a product and then wait for someone to build it. That wait is gone now, but something else took its place: we no longer know where to give ground and where to hold it. These eight chapters are that line.",
     noteBy: "Mojtaba — Melina Design School",
     noteRole: "Product and interface designer, founder of Melina Design School",
     note2:
@@ -471,10 +482,10 @@ const T = {
       { t: "Send your details", d: "Your name, email, mobile and the receipt photo, to support on Telegram." },
       { t: "Access opens", d: "The recorded chapters straight away, the rest as they are finished." },
     ],
-    takeSum: "Put the seven side by side and they are one product you built from nothing, and can tell the story of.",
+    takeSum: "Put the chapters side by side and they are one product you built from nothing, and can tell the story of.",
     takeTitle: "What you walk away with",
     takeLede:
-      "Each chapter ends in a thing you built, not a chapter you finished. These seven are what you hold afterwards.",
+      "Each chapter ends in a thing you built, not a chapter you finished. The first seven add up to the final project; the eighth is a 3D site of its own.",
     needTitle: "Before you start",
     joinTitle: "Enrolling",
     joinHead: "Enrolment is by card transfer",
@@ -485,7 +496,7 @@ const T = {
     faqTitle: "The usual questions",
     faq: ROBOTYPE_FAQ.en,
     finalTitle: "It starts here.",
-    finalBody: "Seven chapters, from first contact to launch.",
+    finalBody: "Eight chapters, from first contact to launch.",
     cta: "I want to start",
     back: "Back to the school",
     others: "Other versions",
@@ -907,11 +918,11 @@ export default function Ai7Minimal({
               /**
                * هر پرده یک *بازه از فصل‌ها* است، نه یک شعار.
                *
-               * سه پرده روی هفت فصل: فهمیدن (۱–۲)، ساختن (۳–۵)،
-               * رساندن (۶–۷). همان تقسیم‌بندیِ «مسیرِ دوره»، تا
+               * سه پرده روی هشت فصل: فهمیدن (۱–۲)، ساختن (۳–۶)،
+               * رساندن (۷–۸). همان تقسیم‌بندیِ «مسیرِ دوره»، تا
                * خواننده دو دسته‌بندیِ متفاوت در ذهنش نسازد.
                */
-              range={([[0, 1], [2, 5], [6, 6]] as const)[i]}
+              range={([[0, 1], [2, 5], [6, 7]] as const)[i]}
             />
           ))}
         </motion.div>
@@ -1582,6 +1593,36 @@ export default function Ai7Minimal({
                       );
                     })}
                   </ol>
+
+                  {m.demos && (
+                    <div className="mt-7">
+                      <p className="text-[0.72rem]" style={{ color: VIOLET_INK }}>
+                        {t.demos}
+                      </p>
+                      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                        {m.demos.map((d) => (
+                          <li key={d.href}>
+                            <a
+                              href={d.href}
+                              target="_blank"
+                              rel="noopener"
+                              className="flex h-full items-center gap-4 border p-4 transition-colors hover:border-current focus-visible:outline-2 focus-visible:outline-offset-2"
+                              style={{ borderColor: LINE }}
+                            >
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-sm font-bold sm:text-base">{d.name[lang]}</span>
+                                <span className="mt-1 block text-[0.75rem] leading-relaxed" style={{ color: MUTE }}>
+                                  {d.what[lang]}
+                                </span>
+                              </span>
+                              <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
+                              <span className="sr-only">{t.newTab}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
               </div>
             </li>
           ))}
@@ -2005,16 +2046,15 @@ export default function Ai7Minimal({
  * رد کند — و سرفصل چیزی است که باید بشود سریع مرورش کرد.
  */
 /**
- * سه مرحله روی هفت فصل.
+ * سه مرحله روی هشت فصل.
  *
- * کارتِ سوم فقط فصلِ آخر را می‌گیرد، نه دوتای آخر را. «رساندن»
- * یعنی همان Vibe Coding؛ فصلِ ششم هنوز طراحیِ رابط است و کنارِ
+ * کارتِ سوم فصل‌های هفتم و هشتم را می‌گیرد: Vibe Coding و سایتِ سه‌بعدی؛ فصلِ ششم هنوز طراحیِ رابط است و کنارِ
  * انتشار گذاشتنش، هر دو را مبهم می‌کرد.
  */
 const STAGE_RANGE = [
   [0, 1],
   [2, 5],
-  [6, 6],
+  [6, 7],
 ] as const;
 
 function PathStack({
@@ -2138,7 +2178,7 @@ function PathCard({
   total: number;
 }) {
   const missions = MISSIONS.slice(range[0], range[1] + 1);
-  const outcome = OUTCOME[lang][range[1]];
+  const outcome = rangeOutcome(lang, range);
   const stage =
     lang === "fa" ? `مرحلهٔ ${s.n} از ${faNum(total)}` : `Stage ${s.n} of ${total}`;
   const after = lang === "fa" ? "در انتهای این مرحله" : "At the end of this stage";
@@ -2667,7 +2707,7 @@ function Panel({
    */
   const chapters = missions.map((m) => m.chapter[lang]);
 
-  const outcome = OUTCOME[lang][range[1]];
+  const outcome = rangeOutcome(lang, range);
   const label = lang === "fa" ? "فصل" : "Chapters";
   const lessonWord = lang === "fa" ? "درس" : "lessons";
   const after = lang === "fa" ? "بعد از این بخش" : "After this stretch";

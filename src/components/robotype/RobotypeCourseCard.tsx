@@ -51,8 +51,8 @@ export default function RobotypeCourseCard({
         </h2>
         <p className="font-body text-[#f4efe8]/65 leading-8 max-w-xl mb-6">
           {fa
-            ? "هفت فصل؛ از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. با Claude، ChatGPT، Codex و Figma AI روی یک پروژهٔ واقعی."
-            : "Seven chapters, from your first prompt to a product you build and ship yourself, with Claude, ChatGPT, Codex and Figma AI."}
+            ? "هشت فصل؛ از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. با Claude، ChatGPT، Codex و Figma AI روی یک پروژهٔ واقعی."
+            : "Eight chapters, from your first prompt to a product you build and ship yourself, with Claude, ChatGPT, Codex and Figma AI."}
         </p>
         <div className="font-body text-sm text-[#9b9086] mb-7">
           {fa

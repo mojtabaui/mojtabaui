@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? "ROBOTYPE — AI Native Product Design | Melina Design School"
       : "دوره روبوتایپ (ROBOTYPE) | طراحی محصول با هوش مصنوعی",
     description: en
-      ? "Seven chapters, from your first prompt to a product you can send a link to."
-      : "دوره‌ی ویدیویی طراحی محصول با هوش مصنوعی برای طراح‌ها: هفت فصل، از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. با ChatGPT، Claude، Codex و Figma AI.",
+      ? "Eight chapters, from your first prompt to a product you can send a link to."
+      : "دوره‌ی ویدیویی طراحی محصول با هوش مصنوعی برای طراح‌ها: هشت فصل، از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. با ChatGPT، Claude، Codex و Figma AI.",
     alternates: langAlternates("/robotype", lang),
   };
 }

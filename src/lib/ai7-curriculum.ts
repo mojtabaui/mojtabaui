@@ -16,7 +16,7 @@ import { isYalda } from "@/lib/yalda-meta";
  * ترتیبِ `TOPICS[no][i]` با `MISSIONS[no].episodes[i]` یکی است و باید
  * یکی بماند؛ اگر درسی به فصلی اضافه شد، هر دو جا.
  *
- * هر هفت فصل حالا دک دارند و بندهایشان از همان دک‌ها استخراج شده.
+ * هر هشت فصل حالا دک دارند و بندهایشان از همان دک‌ها استخراج شده.
  * نوشتنِ زیرشاخه برای چیزی که ساخته نشده، همان وعده‌ای
  * است که بعداً باید پسش گرفت — و در `Ai7Minimal` ردیفِ بی‌کلید
  * اصلاً باز نمی‌شود.
@@ -577,6 +577,30 @@ TOPICS["07"] = [
   ],
 ];
 
+/** ۰۸ · 3D Web Design — deck-m8 */
+TOPICS["08"] = [
+  [
+    "One pattern, three worlds: salad, kebab, flowers",
+    "The idea test: assembled, visible, personal, finished",
+    "Ten ideas first, then a judge",
+    "The concept on one page: idea.md",
+  ],
+  [
+    "The phone path: one decision per step",
+    "Three art directions, pick one",
+    "The long brief, written by the model",
+  ],
+  [
+    "The real prompts, as they were sent",
+    "Four phases, before the first file",
+    "The scene, then the models",
+    "The interaction, then the interface",
+    "The revision prompt",
+    "A reel, and publishing",
+    "Your turn: a cake, a coffee or a burger",
+  ],
+];
+
 /** شمارِ زیرسرفصل‌های یک فصل — برای نوارِ مشخصاتِ کارتِ فصل */
 export const topicCount = (no: string) =>
   (TOPICS[no] ?? []).reduce((n, t) => n + t.length, 0);
@@ -808,7 +832,7 @@ export const FIT = {
       {
         t: "یک ایدهٔ نیمه‌کاره داری و دوست داری بالاخره تمومش کنی",
         d:
-          "فصل آخر دقیقاً برای همین است. از یک فایل و ایده شروع می‌کنیم و می‌رسیم به محصولی که یک آدرس دارد، باز می‌شود و می‌توانی لینکش را برای بقیه بفرستی.",
+          "فصل هفتم دقیقاً برای همین است. از یک فایل و ایده شروع می‌کنیم و می‌رسیم به محصولی که یک آدرس دارد، باز می‌شود و می‌توانی لینکش را برای بقیه بفرستی.",
       },
       {
         t: "می‌خوای سریع‌تر کار کنی، ولی نمی‌خوای تصمیم‌گیری رو بسپری دست AI",
@@ -851,7 +875,7 @@ export const FIT = {
       },
       {
         t: "Someone sitting on a half-finished idea who wants to land it",
-        d: "That is exactly the last chapter: from a file to a URL that opens and can be sent to someone.",
+        d: "That is exactly chapter seven: from a file to a URL that opens and can be sent to someone.",
       },
       {
         t: "Someone who wants speed without handing over judgement",

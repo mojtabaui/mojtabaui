@@ -15,9 +15,9 @@ import type { Lang } from "@/lib/i18n";
 const T = {
   fa: {
     kicker: "مدرسه دیزاین ملینا",
-    lede: "یک سفر هفت‌مرحله‌ای از اولین پرامپت تا محصولی که منتشرش می‌کنی. هفت سیاره، هفت مأموریت، هفت فصل.",
+    lede: "یک سفر هشت‌مرحله‌ای از اولین پرامپت تا محصولی که منتشرش می‌کنی. هشت سیاره، هشت مأموریت، هشت فصل.",
     start: "شروع سفر",
-    missions: "هفت مأموریت",
+    missions: "هشت مأموریت",
     scroll: "برای حرکت، اسکرول کن",
     statPlanets: "سیاره",
     statMissions: "مأموریت",
@@ -26,15 +26,15 @@ const T = {
     manifestoBody:
       "ابزارها هر سه ماه عوض می‌شوند. چیزی که عوض نمی‌شود، طرزِ فکر است: این‌که چه کاری را بسپاری، چطور نتیجه را بسنجی، و کجا خودت باید تصمیم بگیری. این سفر دربارهٔ همان است.",
     finalTitle: "آمادهٔ پرتاب؟",
-    finalBody: "هفت مأموریت، از اولین تماس تا انتشار. سفر از عطارد شروع می‌شود.",
+    finalBody: "هشت مأموریت، از اولین تماس تا انتشار. سفر از عطارد شروع می‌شود.",
     finalCta: "می‌خواهم شروع کنم",
     back: "بازگشت به مدرسه",
   },
   en: {
     kicker: "Melina Design School",
-    lede: "A seven-stage journey from your first prompt to a product you actually ship. Seven planets, seven missions, seven chapters.",
+    lede: "An eight-stage journey from your first prompt to a product you actually ship. Eight planets, eight missions, eight chapters.",
     start: "Begin the journey",
-    missions: "The seven missions",
+    missions: "The eight missions",
     scroll: "Scroll to travel",
     statPlanets: "planets",
     statMissions: "missions",
@@ -43,7 +43,7 @@ const T = {
     manifestoBody:
       "Tools change every three months. What does not change is the way of thinking: what to delegate, how to measure the result, and where the decision has to stay yours. That is what this journey is about.",
     finalTitle: "Ready for launch?",
-    finalBody: "Seven missions, from first contact to launch. The journey starts at Mercury.",
+    finalBody: "Eight missions, from first contact to launch. The journey starts at Mercury.",
     finalCta: "I want to start",
     back: "Back to the school",
   },
@@ -168,7 +168,7 @@ export default function OdysseyLanding({ lang }: { lang: Lang }) {
         </Reveal>
       </section>
 
-      {/* ═══ سه عدد هفت ════════════════════════════════════════════ */}
+      {/* ═══ سه عدد هشت ════════════════════════════════════════════ */}
       <section className="relative z-10 border-y border-white/10 bg-[#0F0F23]/60 backdrop-blur-sm">
         <div className="mx-auto grid max-w-4xl grid-cols-3 divide-x divide-white/10 px-6 rtl:divide-x-reverse">
           {[t.statPlanets, t.statMissions, t.statChapters].map((label, i) => (
@@ -183,7 +183,7 @@ export default function OdysseyLanding({ lang }: { lang: Lang }) {
                 className="font-[family-name:var(--font-space-grotesk)] text-4xl font-bold tabular-nums text-white sm:text-5xl"
                 dir="ltr"
               >
-                07
+                08
               </div>
               <div className="mt-2 text-[11px] uppercase tracking-[0.22em] text-[#A78BFA] sm:text-xs">
                 {label}
@@ -207,7 +207,7 @@ export default function OdysseyLanding({ lang }: { lang: Lang }) {
         </Reveal>
       </section>
 
-      {/* ═══ ردیف هفت سیاره ══════════════════════════════════════ */}
+      {/* ═══ ردیف هشت سیاره ══════════════════════════════════════ */}
       <section id="missions" className="relative z-10 scroll-mt-24 px-6 pb-6">
         <ul className="mx-auto flex max-w-5xl flex-wrap items-end justify-center gap-x-5 gap-y-6 sm:gap-x-8">
           {MISSIONS.map((m, i) => (
@@ -234,7 +234,7 @@ export default function OdysseyLanding({ lang }: { lang: Lang }) {
         </ul>
       </section>
 
-      {/* ═══ هفت مأموریت ═════════════════════════════════════════ */}
+      {/* ═══ هشت مأموریت ═════════════════════════════════════════ */}
       <div className="relative z-10">
         {MISSIONS.map((m, i) => (
           <div key={m.no} id={`mission-${m.no}`} className="scroll-mt-20">

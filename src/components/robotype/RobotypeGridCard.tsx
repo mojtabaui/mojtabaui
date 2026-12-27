@@ -55,8 +55,8 @@ export default function RobotypeGridCard({ lang, data }: { lang: "fa" | "en"; da
         <h3 className="mt-3 font-body text-[20px] font-black leading-[1.5] text-[#1a1714]">{fa ? "دورهٔ روبوتایپ" : "ROBOTYPE"}</h3>
         <p className="mt-1.5 line-clamp-2 max-w-2xl font-body text-[13px] leading-7 text-[#6b6560]">
           {fa
-            ? "هفت فصل؛ از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. با Claude، ChatGPT، Codex و Figma AI روی یک پروژهٔ واقعی."
-            : "Seven chapters, from your first prompt to a product you build and ship yourself, with Claude, ChatGPT, Codex and Figma AI."}
+            ? "هشت فصل؛ از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. با Claude، ChatGPT، Codex و Figma AI روی یک پروژهٔ واقعی."
+            : "Eight chapters, from your first prompt to a product you build and ship yourself, with Claude, ChatGPT, Codex and Figma AI."}
         </p>
         <div className="mt-3 flex flex-wrap gap-1.5 font-body text-[11.5px] font-semibold text-[#4a4540]">
           {chips.map((c) => (

@@ -1,5 +1,5 @@
 /**
- * هفت مأموریت دورهٔ AI Odyssey.
+ * هشت مأموریت دورهٔ AI Odyssey.
  *
  * هر مأموریت یک سیاره است و رنگ‌هایش همین‌جا زندگی می‌کنند نه توی
  * کامپوننت، چون کره از چند لایه ساخته می‌شود (بافت، برجستگی، سایه، جوّ)
@@ -28,6 +28,8 @@
  */
 export type Episode = { fa: string; en: string };
 
+export type Demo = { name: { fa: string; en: string }; what: { fa: string; en: string }; href: string };
+
 export type Mission = {
   /** شمارهٔ دو رقمی، همان‌طور که روی صفحه دیده می‌شود */
   no: string;
@@ -41,6 +43,8 @@ export type Mission = {
   episodes: Episode[];
   /** سرفصل‌ها هنوز نهایی نشده‌اند */
   draft?: boolean;
+  /** نمونه‌های زنده‌ای که خواننده می‌تواند بازشان کند */
+  demos?: Demo[];
 
   tint: string;
   /** رنگ لکه‌های روشن سطح */
@@ -245,7 +249,7 @@ export const MISSIONS: Mission[] = [
   },
   {
     no: "07",
-    planet: "Neptune",
+    planet: "Uranus",
     action: { fa: "بسازش و منتشر کن", en: "Ship It" },
     chapter: { fa: "Vibe Coding For Product Designers", en: "Vibe Coding For Product Designers" },
     body: {
@@ -257,6 +261,56 @@ export const MISSIONS: Mission[] = [
       { fa: "GitHub", en: "GitHub" },
       { fa: "Deployment", en: "Deployment" },
       { fa: "Build the Project", en: "Build the Project" },
+    ],
+    tint: "#a5dfe0", // 12.7:1
+    hi: "#8fd0d2",
+    base: "#3f8288",
+    deep: "#0c2a2e",
+    air: "#6bb8bc",
+    seed: 53,
+    freq: ".004 .020",
+    oct: 3,
+    rough: 0.5,
+    mix: 0.36,
+    size: 0.84,
+  },
+  {
+    no: "08",
+    planet: "Neptune",
+    action: { fa: "سه‌بعدی بساز", en: "Go 3D" },
+    chapter: { fa: "3D Web Design", en: "3D Web Design" },
+    body: {
+      fa: "طراحی و توسعهٔ سایت‌های سه‌بعدی، با پرامپت. از ایده و آرت‌دایرکشن تا اجرا و انتشار؛ سایتی که کاربر محصولش را خودش می‌چیند و هر انتخابش را همان لحظه می‌بیند.",
+      en: "Designing and building 3D websites, with prompts. From the idea and art direction to build and launch — a site where people assemble the product themselves and see every choice the moment they make it.",
+    },
+    episodes: [
+      { fa: "Finding the Idea", en: "Finding the Idea" },
+      { fa: "Designing the Experience", en: "Designing the Experience" },
+      { fa: "Building It in 3D", en: "Building It in 3D" },
+    ],
+    // دکش ساخته شده ولی ضبطش هنوز اعلام نشده؛ بعد از ضبط این خط را بردار
+    draft: true,
+    demos: [
+      {
+        name: { fa: "سالادتو", en: "Saladeto" },
+        what: { fa: "سالادت را توی کاسه بچین", en: "Fill your own salad bowl" },
+        href: "https://mojtabaui-education.github.io/persian-3d-ordering-demos/salad/",
+      },
+      {
+        name: { fa: "کباب استودیو", en: "Kebab Studio" },
+        what: { fa: "کبابت را بساز، از منقل تا سفره", en: "Your kebab, from grill to table" },
+        href: "https://mojtabaui-education.github.io/persian-3d-ordering-demos/kebab/",
+      },
+      {
+        name: { fa: "گل‌آرا", en: "Gol-Ara" },
+        what: { fa: "دسته‌گلت را شاخه‌به‌شاخه بچین", en: "Arrange a bouquet, stem by stem" },
+        href: "https://mojtabaui-education.github.io/persian-3d-ordering-demos/flower/",
+      },
+      {
+        name: { fa: "پیتزا استودیو", en: "Pizza Studio" },
+        what: { fa: "پیتزات را لایه‌لایه بساز و بپز", en: "Build and bake it, layer by layer" },
+        href: "https://mojtabaui-education.github.io/pizza-studio/",
+      },
     ],
     tint: "#94a8f0", // 8.1:1
     hi: "#5a78dc",
