@@ -1190,7 +1190,7 @@ export const ROBOTYPE_FAQ: Record<"fa" | "en", { q: string; a: string }[]> = {
     },
     {
       q: "همهٔ فصل‌ها آماده‌ان؟",
-      a: "فصل‌های اول ضبط شده‌اند و بقیه در حال نهایی شدن‌اند. وضعیت هر فصل را هم کنارش نوشته‌ایم تا دقیقاً بدانی چه چیزی آماده است و چه چیزی در راهه.",
+      a: "آره، هر هشت فصل ضبط شده و از لحظه‌ای که دسترسی‌ات باز بشه می‌تونی همه را ببینی.",
     },
     {
       q: "بعد از دوره چی دارم؟",
@@ -1224,7 +1224,7 @@ export const ROBOTYPE_FAQ: Record<"fa" | "en", { q: string; a: string }[]> = {
     },
     {
       q: "Is every chapter ready?",
-      a: "The early chapters are recorded and the rest are still being finished. Each chapter says where it stands.",
+      a: "Yes. All eight chapters are recorded, and you can watch every one of them as soon as your access opens.",
     },
     {
       q: "What do I walk away with?",

@@ -373,7 +373,7 @@ const T = {
       { t: "مشخصاتت رو بفرست", d: "اسم، ایمیل، موبایل و تصویر رسید رو توی تلگرام برای پشتیبانی بفرست." },
       {
         t: "دسترسی باز می‌شه",
-        d: "فصل‌های ضبط‌شده از همان لحظه در دسترست هستند و فصل‌های بعدی هم به‌محض آماده شدن برایت باز می‌شوند.",
+        d: "هر هشت فصل از همان لحظه در دسترست هستند.",
       },
     ],
     faqTitle: "سؤال‌هایی که معمولاً می‌پرسید",
@@ -480,7 +480,7 @@ const T = {
     steps: [
       { t: "Transfer", d: "Press enrol; the amount and the card number are right there." },
       { t: "Send your details", d: "Your name, email, mobile and the receipt photo, to support on Telegram." },
-      { t: "Access opens", d: "The recorded chapters straight away, the rest as they are finished." },
+      { t: "Access opens", d: "All eight chapters, straight away." },
     ],
     takeSum: "Put the chapters side by side and they are one product you built from nothing, and can tell the story of.",
     takeTitle: "What you walk away with",
