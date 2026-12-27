@@ -947,9 +947,12 @@ export default function Ai7Minimal({
         <section className="mx-auto max-w-5xl px-5 pt-16 sm:px-6 sm:pt-20" aria-label={offer.title}>
           <div className="border p-6 sm:p-9" style={{ borderColor: INK }}>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="neo-cap text-[0.66rem]" style={{ color: MUTE }}>
-                {offer.title}
-              </p>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h2 className="text-xl font-semibold sm:text-2xl">{offer.title}</h2>
+                <p className="text-sm" style={{ color: MUTE }}>
+                  {rtl ? `تا آخر ${offer.until}` : `Until the end of ${offer.until}`}
+                </p>
+              </div>
               <p className="px-3 py-1 text-xs font-semibold" style={{ background: VIOLET_INK, color: PAPER }}>
                 {offer.off}
               </p>
@@ -991,13 +994,15 @@ export default function Ai7Minimal({
                   ))}
                 </div>
                 <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
-                  <span>
-                    {rtl ? `ظرفیت: ${num(offer.seats.cap)} نفر` : `${offer.seats.cap} seats`}
+                  <span className="text-base font-semibold">
+                    {rtl
+                      ? `${num(offer.seats.cap - offer.seats.taken)} جا مانده`
+                      : `${offer.seats.cap - offer.seats.taken} seats left`}
                   </span>
                   <span style={{ color: MUTE }}>
                     {rtl
-                      ? `${num(offer.seats.taken)} نفر ثبت‌نام کرده‌اند، ${num(offer.seats.cap - offer.seats.taken)} جا مانده`
-                      : `${offer.seats.taken} taken, ${offer.seats.cap - offer.seats.taken} left`}
+                      ? `ظرفیت ${num(offer.seats.cap)} نفر، ${num(offer.seats.taken)} نفر ثبت‌نام کرده‌اند`
+                      : `${offer.seats.taken} of ${offer.seats.cap} taken`}
                   </span>
                 </p>
               </div>

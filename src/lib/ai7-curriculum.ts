@@ -1,4 +1,5 @@
 import { campaignPhase, type CampaignInfo, type CampaignSeats } from "@/lib/campaign";
+import { isYalda } from "@/lib/yalda-meta";
 
 /**
  * زیرشاخهٔ هر درس، و پروژه‌ای که کنارِ دوره می‌رود.
@@ -1100,6 +1101,8 @@ export interface RobotypeOffer {
   /** همون price به عدد، برای مودال ثبت‌نام */
   amount: number;
   off: string;
+  /** آخرین روز کمپین به وقت تهران: «سه‌شنبه ۸ دی» */
+  until: string;
   /** ظرفیتی که ادمین روی کمپین گذاشته؛ null یعنی بدون سقف */
   seats: CampaignSeats | null;
 }
@@ -1120,19 +1123,25 @@ export function robotypeOffer(
   const seats = campaign.seats ?? null;
   if (seats && seats.taken >= seats.cap) return null;
   const pct = Math.round((1 - amount / ROBOTYPE_PRICE) * 100);
+  const end = new Date(campaign.endsAt);
+  const endPart = (o: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(lang === "fa" ? "fa-IR-u-ca-persian" : "en-US", { timeZone: "Asia/Tehran", ...o }).format(end);
+  const until = `${endPart({ weekday: "long" })}${lang === "fa" ? " " : ", "}${endPart({ day: "numeric", month: "long" })}`;
   return lang === "fa"
     ? {
         title: campaign.title,
         price: amount.toLocaleString("fa-IR"),
         amount,
         off: `${pct.toLocaleString("fa-IR")}٪ تخفیف`,
+        until,
         seats,
       }
     : {
-        title: campaign.title,
+        title: isYalda(campaign) ? "Yalda sale" : campaign.title,
         price: amount.toLocaleString("en-US"),
         amount,
         off: `${pct}% off`,
+        until,
         seats,
       };
 }

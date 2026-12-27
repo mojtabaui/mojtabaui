@@ -107,6 +107,11 @@ export default async function RobotypeCoursePage() {
           </>
         )}
       </div>
+      {offer?.seats && (
+        <p className="font-body text-sm font-bold text-[#1a1714] leading-7">
+          {fa(offer.seats.cap - offer.seats.taken)} جا از {fa(offer.seats.cap)} جا مانده، تا آخر {offer.until}
+        </p>
+      )}
       <p className="font-body text-sm text-[#6b6560] leading-7 mb-6">
         یک‌بار پرداخت، دسترسی همیشگی. فصل‌هایی که بعداً اضافه بشن هم بدون پرداخت اضافه برات باز می‌شن.
       </p>

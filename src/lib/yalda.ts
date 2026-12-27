@@ -38,5 +38,7 @@ export const YALDA_CAMPAIGN: CampaignInfo = {
     prototype: 2_000_000,
     "prompt-to-product": OFFLINE,
   },
-  seats: null,
+  // ظرفیت روبوتایپ با قیمت یلدایی. با هر ثبت‌نام taken رو یکی زیاد کن؛
+  // به cap که برسه قیمت خودش برمی‌گرده روی قیمت اصلی.
+  seats: { cap: 15, taken: 4 },
 };
