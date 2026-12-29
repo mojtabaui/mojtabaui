@@ -623,6 +623,15 @@ export function formatPrice(price: number, lang: "fa" | "en" = "fa"): string {
 
 // ─── Articles ────────────────────────────────────────────────
 
+export interface ArticlePromo {
+  /** متن دقیق تیتری که جعبه قبلش میاد، بدون «## » */
+  before: string;
+  title: string;
+  body: string;
+  /** اولی دکمهٔ اصلیه */
+  links: { href: string; label: string }[];
+}
+
 export interface Article {
   id: string;
   slug: string;
@@ -639,6 +648,10 @@ export interface Article {
   cover?: string;
   /** تاریخ آخرین بازنگری محتوا (شمسی، مثل date)؛ برای dateModified اسکیما */
   updated?: string;
+  /** عنوان کوتاه برای نتیجهٔ گوگل (حدود ۵۵ حرف)؛ بدون اسم مدرسه. نبودش یعنی همون title */
+  seoTitle?: string;
+  /** جعبه‌های پیشنهاد وسط متن؛ هرکدوم درست قبل از تیتر `before` می‌شینه */
+  promos?: ArticlePromo[];
   downloadFile?: { name: string; size: string; url: string };
 }
 

@@ -1,4 +1,5 @@
 import type { Article } from "@/lib/mock-data";
+import { bestEnglishFonts } from "./best-english-fonts";
 import { chooseUiUxCourse } from "./choose-ui-ux-course";
 import { persianEnglishFontPairing } from "./persian-english-font-pairing";
 import { bestPersianFonts } from "./best-persian-fonts";
@@ -16,6 +17,7 @@ import { becomeUiUxDesigner } from "./become-ui-ux-designer";
  * import از mock-data فقط برای تایپه و در زمان اجرا حلقه نمی‌سازه.
  */
 export const decemberArticles: Article[] = [
+  bestEnglishFonts,
   chooseUiUxCourse,
   persianEnglishFontPairing,
   bestPersianFonts,

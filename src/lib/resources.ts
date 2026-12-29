@@ -66,6 +66,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
       "Typewolf و Fonts In Use رو برای دیدن ترکیب فونت در کار واقعی ببین.",
     ],
     items: [
+      { name: "تست فونت انگلیسی", url: "/tools/english-fonts", pricing: "free", internal: true, desc: "متن انگلیسی خودت رو با ۲۵ فونت رایگان ببین و مقایسه کن؛ هر فونت لینک دانلود و یک جفت فارسی داره." },
+      { name: "بهترین فونت‌های انگلیسی رایگان", url: "/articles/best-english-fonts", pricing: "free", internal: true, desc: "راهنمای ما: کدوم فونت برای سایت، تیتر، لوگو، متن بلند و کد خوبه." },
       { name: "Google Fonts", url: "https://fonts.google.com", pricing: "free", desc: "بزرگ‌ترین کتابخونهٔ فونت آزاد؛ همه با مجوز آزاد و قابل استفادهٔ تجاری." },
       { name: "Fontshare", url: "https://www.fontshare.com", pricing: "free", desc: "فونت‌های باکیفیت از Indian Type Foundry، رایگان برای استفادهٔ شخصی و تجاری." },
       { name: "Font Squirrel", url: "https://www.fontsquirrel.com", pricing: "free", desc: "فونت‌هایی که برای استفادهٔ تجاری آزادن، به‌اضافهٔ ابزار ساخت وب‌فونت." },

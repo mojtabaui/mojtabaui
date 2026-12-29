@@ -264,7 +264,7 @@ export default async function FontPage({ params }: Props) {
           {/* راهنماهای مرتبط */}
           <section className="mb-14">
             <h2 className={`${H2} mb-5`}>راهنمای انتخاب و استفاده</h2>
-            <ul className="grid sm:grid-cols-3 gap-3">
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {FONT_GUIDES.map((g) => (
                 <li key={g.slug}>
                   <Link

@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, Tag, Calendar } from "lucide-react";
+import { Fragment } from "react";
+import { ArrowLeft, Clock, Tag, Calendar } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { DetailCta, H2 } from "@/components/detail/Detail";
 import PageHero from "@/components/PageHero";
-import { articles } from "@/lib/mock-data";
+import { articles, type ArticlePromo } from "@/lib/mock-data";
 import type { Lang } from "@/lib/i18n";
 import { PAGES } from "@/lib/i18n/dict/pages";
 import type { Metadata } from "next";
@@ -16,6 +17,7 @@ import { JsonLd, ORG_ID, PERSON_ID, absoluteUrl, jalaliToIso, personLd } from "@
  * بدنهٔ مقاله رشته‌ی ساده‌ست. دو قرارداد کوچیک: پاراگرافی که با «## » شروع
  * بشه تیتر میانی می‌شه، و داخل متن [متن](/مسیر) لینک و **متن** پررنگ.
  */
+// dir="auto" روی لینک‌ها: چند اسم لاتین پشت هم وگرنه توی متن راست‌به‌چپ برعکس چیده می‌شن
 function Inline({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
   return (
@@ -26,9 +28,9 @@ function Inline({ text }: { text: string }) {
           const [, label, href] = link;
           const cls = "font-semibold text-[#1a1714] underline decoration-[#7c5cfc]/40 underline-offset-4 hover:decoration-[#7c5cfc]";
           return href.startsWith("/") ? (
-            <Link key={i} href={href} className={cls}>{label}</Link>
+            <Link key={i} href={href} dir="auto" className={cls}>{label}</Link>
           ) : (
-            <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={cls}>{label}</a>
+            <a key={i} href={href} dir="auto" target="_blank" rel="noopener noreferrer" className={cls}>{label}</a>
           );
         }
         const bold = p.match(/^\*\*([^*]+)\*\*$/);
@@ -36,6 +38,43 @@ function Inline({ text }: { text: string }) {
         return p;
       })}
     </>
+  );
+}
+
+/** جعبهٔ پیشنهاد وسط متن: ابزار، درس رایگان یا دورهٔ مرتبط */
+function Promo({ promo, accent }: { promo: ArticlePromo; accent: string }) {
+  const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cfc]";
+  return (
+    <aside
+      className="my-10 rounded-3xl border border-[#e8e2d9] border-t-[3px] bg-white p-6 md:p-8"
+      style={{ borderTopColor: accent }}
+      aria-label={promo.title}
+    >
+      <p className="mb-2 font-body text-lg font-black leading-snug text-[#1a1714] md:text-xl">{promo.title}</p>
+      <p className="mb-5 font-body leading-loose text-[#6b6560]">{promo.body}</p>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        {promo.links.map((l, i) =>
+          i === 0 ? (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#1a1714] px-5 py-3 font-body text-sm font-bold text-white transition-colors hover:bg-[#2e2a26] ${focus}`}
+            >
+              {l.label}
+              <ArrowLeft size={16} aria-hidden />
+            </Link>
+          ) : (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`inline-flex min-h-11 items-center font-body text-sm font-bold text-[#1a1714] underline decoration-[#1a1714]/25 underline-offset-4 hover:decoration-[#1a1714] ${focus}`}
+            >
+              {l.label}
+            </Link>
+          ),
+        )}
+      </div>
+    </aside>
   );
 }
 
@@ -49,7 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find((a) => a.slug === slug);
   if (!article) return {};
-  const title = `${article.title} | مدرسه دیزاین ملینا`;
+  const title = article.seoTitle ?? `${article.title} | مدرسه دیزاین ملینا`;
   const images = article.cover ? [{ url: article.cover, alt: article.title }] : undefined;
   return {
     title,
@@ -195,9 +234,14 @@ export default async function ArticleDetailPage({ params }: Props) {
             <div className="space-y-6">
               {paragraphs.map((paragraph, i) =>
                 paragraph.startsWith("## ") ? (
-                  <h2 key={i} className="font-body font-black text-xl md:text-2xl leading-snug text-[#1a1714] pt-6 text-balance">
-                    {paragraph.slice(3)}
-                  </h2>
+                  <Fragment key={i}>
+                    {article.promos
+                      ?.filter((p) => p.before === paragraph.slice(3))
+                      .map((p) => <Promo key={p.title} promo={p} accent={article.accent} />)}
+                    <h2 className="font-body font-black text-xl md:text-2xl leading-snug text-[#1a1714] pt-6 text-balance">
+                      {paragraph.slice(3)}
+                    </h2>
+                  </Fragment>
                 ) : (
                   <p key={i} className="text-[#4a4540] font-body text-[1.0625rem] leading-[2]">
                     <Inline text={paragraph} />

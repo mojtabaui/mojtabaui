@@ -36,7 +36,7 @@ export default function ResourceCard({ item }: { item: Resource }) {
           {letter}
         </span>
         <span className={`rounded-full px-2.5 py-1 text-xs font-body font-bold ${PRICE_STYLE[item.pricing]}`}>
-          {item.internal ? "ابزار ملینا" : PRICING_LABEL[item.pricing]}
+          {item.internal ? (item.url.startsWith("/articles") ? "مقاله‌ی ملینا" : "ابزار ملینا") : PRICING_LABEL[item.pricing]}
         </span>
       </div>
       <h3 className="font-body font-black text-lg text-[#1a1714] mb-1" dir="auto">
