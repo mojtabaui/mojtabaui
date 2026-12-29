@@ -1125,7 +1125,7 @@ export interface RobotypeOffer {
   /** همون price به عدد، برای مودال ثبت‌نام */
   amount: number;
   off: string;
-  /** آخرین روز کمپین به وقت تهران: «سه‌شنبه ۸ دی» */
+  /** آخرین روز کمپین به وقت تهران: «جمعه ۱۱ دی» */
   until: string;
   /** ظرفیتی که ادمین روی کمپین گذاشته؛ null یعنی بدون سقف */
   seats: CampaignSeats | null;
