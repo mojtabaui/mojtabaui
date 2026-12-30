@@ -7,15 +7,13 @@ import { Menu, X, ArrowLeft, ArrowRight, UserRound } from "lucide-react";
 import { useSession } from "next-auth/react";
 import BrandMark from "@/components/BrandMark";
 import LangSwitch from "@/components/LangSwitch";
-import { useLang, useCampaign } from "@/components/Providers";
-import CampaignBanner from "@/components/CampaignBanner";
+import { useLang } from "@/components/Providers";
 import { COMMON } from "@/lib/i18n/dict/common";
 import { DesktopNav, MobileGroups } from "@/components/nav/MegaMenu";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const lang = useLang();
-  const { campaign, serverNow } = useCampaign();
   const t = COMMON[lang];
   const rtl = lang === "fa";
 
@@ -70,10 +68,6 @@ export default function Navbar() {
         dark ? "bg-[#0a0908]/75 border-white/[0.07]" : "bg-[#f7f4ef]/90 border-[#e8e2d9]"
       }`}
     >
-      {/* بنر کمپین بالای منو، روی همهٔ صفحه‌ها و همیشه دیده می‌شه.
-          ارتفاعش از طریق --nav-h خودکار به فاصلهٔ بالای صفحه‌ها اضافه می‌شه. */}
-      {campaign && <CampaignBanner campaign={campaign} serverNow={serverNow} lang={lang} />}
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[var(--nav-row)] flex items-center justify-between relative">
 
         {/* نشان و نام برند — ابتدای خط */}

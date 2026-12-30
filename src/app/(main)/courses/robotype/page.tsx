@@ -109,7 +109,7 @@ export default async function RobotypeCoursePage() {
       </div>
       {offer?.seats && (
         <p className="font-body text-sm font-bold text-[#1a1714] leading-7">
-          {fa(offer.seats.cap - offer.seats.taken)} جا از {fa(offer.seats.cap)} جا مانده، تا آخر {offer.until}
+          ظرفیت تخفیف: {fa(offer.seats.cap - offer.seats.taken)} از {fa(offer.seats.cap)}، تا آخر {offer.until}
         </p>
       )}
       <p className="font-body text-sm text-[#6b6560] leading-7 mb-6">

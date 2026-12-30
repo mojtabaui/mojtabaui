@@ -1007,12 +1007,12 @@ export default function Ai7Minimal({
                 <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
                   <span className="text-base font-semibold">
                     {rtl
-                      ? `${num(offer.seats.cap - offer.seats.taken)} جا مانده`
+                      ? `ظرفیت تخفیف: ${num(offer.seats.cap - offer.seats.taken)} از ${num(offer.seats.cap)}`
                       : `${offer.seats.cap - offer.seats.taken} seats left`}
                   </span>
                   <span style={{ color: MUTE }}>
                     {rtl
-                      ? `ظرفیت ${num(offer.seats.cap)} نفر، ${num(offer.seats.taken)} نفر ثبت‌نام کرده‌اند`
+                      ? `${num(offer.seats.taken)} نفر ثبت‌نام کرده‌اند`
                       : `${offer.seats.taken} of ${offer.seats.cap} taken`}
                   </span>
                 </p>
