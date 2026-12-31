@@ -1116,7 +1116,7 @@ export const ROBOTYPE_PRICE = 12_000_000;
  * شمار کل شرکت‌کننده‌های دوره تا امروز. دستی به‌روز می‌شه، چون ثبت‌نام
  * کارت‌به‌کارته و جایی توی دیتابیس شمرده نمی‌شه.
  */
-export const ROBOTYPE_STUDENTS = 121;
+export const ROBOTYPE_STUDENTS = 125;
 
 export interface RobotypeOffer {
   /** عنوان کمپین، کنار قیمت خط‌خورده */
