@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import OdysseyLanding from "@/components/odyssey/OdysseyLanding";
-import { getLang } from "@/lib/i18n/server";
+import { langOf, type LangParams } from "@/lib/i18n";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const lang = await getLang();
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const lang = await langOf(params);
   const en = lang === "en";
 
   return {
@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AiOdysseyPage() {
-  const lang = await getLang();
+export default async function AiOdysseyPage({ params }: LangParams) {
+  const lang = await langOf(params);
   return <OdysseyLanding lang={lang} />;
 }

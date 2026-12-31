@@ -1,0 +1,26 @@
+# میزبانی روی Netlify. متغیرهای محیطی این‌جا نیستن: مقدارهای این فایل فقط موقع
+# بیلد دیده می‌شن و به تابع‌ها نمی‌رسن. همه رو توی پنل Netlify بذار (فهرستش: docs/netlify.md).
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# ترافیک از سهمیهٔ ماهانه کم می‌شه. بدون این‌ها مرورگر برای هر عکس و فونت
+# توی هر بازدید دوباره از سرور می‌پرسه. عکسی رو که عوض می‌کنی اسم تازه بده.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=31536000"
+
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"

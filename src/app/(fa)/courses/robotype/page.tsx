@@ -31,6 +31,9 @@ const TITLE = "دورهٔ روبوتایپ: طراحی محصول AI-Native";
 const DESCRIPTION =
   "آموزش طراحی با هوش مصنوعی در دورهٔ روبوتایپ مدرسه دیزاین ملینا: هشت فصل از اولین پرامپت تا محصولی که خودت می‌سازی و منتشر می‌کنی. کار با Claude، ChatGPT، Codex و Figma AI روی یک پروژهٔ واقعی، با دسترسی همیشگی.";
 
+// قیمت کمپین توی صفحه پخته می‌شه؛ با این بازه بعد از پایان کمپین خودش برمی‌گرده
+export const revalidate = 1800;
+
 export const metadata: Metadata = {
   title: `${TITLE} | مدرسه دیزاین ملینا`,
   description: DESCRIPTION,

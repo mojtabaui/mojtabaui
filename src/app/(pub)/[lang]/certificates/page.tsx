@@ -5,19 +5,20 @@ import Image from "next/image";
 import CertificateLookup from "@/components/CertificateLookup";
 import FadeIn from "@/components/FadeIn";
 import PageHero, { HeroArt } from "@/components/PageHero";
-import { getLang } from "@/lib/i18n/server";
+import { langAlternates, langOf, type LangParams } from "@/lib/i18n";
 import { PAGES } from "@/lib/i18n/dict/pages";
 
-export async function generateMetadata() {
-  const t = PAGES[await getLang()].certificates;
-  return { title: t.metaTitle, description: t.metaDescription };
+export async function generateMetadata({ params }: LangParams) {
+  const lang = await langOf(params);
+  const t = PAGES[lang].certificates;
+  return { title: t.metaTitle, description: t.metaDescription, alternates: langAlternates("/certificates", lang) };
 }
 
 /** آیکن هر قدم به ترتیبِ خودِ قدم‌ها توی دیکشنری */
 const STEP_ICONS = [ScanLine, BadgeCheck, ShieldCheck];
 
-export default async function CertificatesPage() {
-  const t = PAGES[await getLang()].certificates;
+export default async function CertificatesPage({ params }: LangParams) {
+  const t = PAGES[await langOf(params)].certificates;
   const steps = t.steps.map((step, i) => ({ ...step, Icon: STEP_ICONS[i] }));
 
   return (

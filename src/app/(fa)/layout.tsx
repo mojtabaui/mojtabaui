@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import "../globals.css";
 import { fontVars } from "../fonts";
 import Providers from "@/components/Providers";
-import { getCurrentCampaign } from "@/lib/campaign.server";
 import { JsonLd, SITE_URL, organizationLd, personLd, websiteLd } from "@/lib/seo";
 
-// قیمت‌های کمپین (مثل یلدا) توی صفحه‌های ایستا پخته می‌شن؛ با این بازهٔ ده‌دقیقه‌ای
-// بعد از پایان کمپین قیمت‌ها خودشون برمی‌گردن.
-export const revalidate = 600;
+// هیچ‌چیزِ این بخش به دیتابیس یا کمپین وصل نیست، پس فقط با دیپلوی عوض می‌شه.
+// قبلاً هر ۵ دقیقه دوباره ساخته می‌شد و همین سهمیهٔ CPU هاست رو می‌خورد.
+// صفحه‌ای که قیمت کمپین داره (courses/robotype) revalidate خودش رو می‌ذاره.
 
 /**
  * لِی‌اوت ریشهٔ بخش‌های فقط‌فارسی (مقاله‌ها، ابزارها، منابع، کامپوننت‌ها،
@@ -47,14 +46,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function FaRootLayout({ children }: { children: React.ReactNode }) {
-  // کش‌شده (هر ۵ دقیقه)؛ صفحه‌های این بخش هم با همین فاصله تازه می‌شن
-  const { campaign, now } = await getCurrentCampaign();
-
+export default function FaRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl" data-lang="fa" className={fontVars}>
       <body className="antialiased min-h-screen flex flex-col">
-        <Providers lang="fa" campaign={{ campaign, serverNow: now }}>
+        <Providers lang="fa">
           <JsonLd data={{ "@graph": [organizationLd, personLd, websiteLd] }} />
           {children}
         </Providers>

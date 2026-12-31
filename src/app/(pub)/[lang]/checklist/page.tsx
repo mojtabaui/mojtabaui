@@ -8,19 +8,20 @@ import PageHero, { HeroPhoto } from "@/components/PageHero";
 import MarqueeBand from "@/components/MarqueeBand";
 import ChecklistTracks from "@/components/ChecklistTracks";
 import { tracks, totalItemsOf } from "@/lib/checklist";
-import { getLang } from "@/lib/i18n/server";
+import { langAlternates, langOf, type LangParams } from "@/lib/i18n";
 import { PAGES } from "@/lib/i18n/dict/pages";
 
-export async function generateMetadata() {
-  const t = PAGES[await getLang()].checklist;
-  return { title: t.metaTitle, description: t.metaDescription };
+export async function generateMetadata({ params }: LangParams) {
+  const lang = await langOf(params);
+  const t = PAGES[lang].checklist;
+  return { title: t.metaTitle, description: t.metaDescription, alternates: langAlternates("/checklist", lang) };
 }
 
 const fa = (n: number | string) =>
   String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 
-export default async function ChecklistPage() {
-  const lang = await getLang();
+export default async function ChecklistPage({ params }: LangParams) {
+  const lang = await langOf(params);
   const t = PAGES[lang].checklist;
   const num = (n: number | string) => (lang === "fa" ? fa(n) : String(n));
   const Forward = lang === "fa" ? ArrowLeft : ArrowRight;

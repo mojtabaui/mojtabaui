@@ -23,13 +23,14 @@ import {
 const GUARDED = /^\/(dashboard|admin)(\/|$)/;
 
 /**
- * صفحه‌های دوزبانه‌ای که ایستا ساخته شدن (گروه (pub)/[lang]): صفحهٔ اصلی،
- * فهرست دوره‌ها، صفحهٔ هر دوره و ROBOTYPE. برای این‌ها زبان با هدر فرستاده
+ * صفحه‌های دوزبانه‌ای که ایستا ساخته شدن (گروه (pub)/[lang]). صفحهٔ تازه‌ای که
+ * به اون گروه اضافه بشه باید این‌جا هم بیاد. برای این‌ها زبان با هدر فرستاده
  * نمی‌شه؛ درخواست به نسخهٔ ازپیش‌ساختهٔ همون زبان بازنویسی می‌شه (`/courses`
  * به `/fa/courses` یا `/en/courses`) و آدرسِ مرورگر عوض نمی‌شه.
- * `/courses/robotype` صفحهٔ جدای خودش رو در (main) داره و این‌جا نیست.
+ * `/courses/robotype` فقط فارسیه، در (fa) ساخته می‌شه و این‌جا نیست.
  */
-const PRERENDERED = /^\/(?:$|robotype$|courses$|courses\/(?!robotype$)[^/]+$)/;
+const PRERENDERED =
+  /^\/(?:$|robotype$|courses$|courses\/(?!robotype$)[^/]+$|projects$|projects\/[^/]+$|certificates$|checklist$|links$|quadcamp$|ai-odyssey$|ai7(?:\/(?:archive|v2|v3))?$)/;
 
 /** مسیرِ داخلیِ نسخه‌های ازپیش‌ساخته؛ از بیرون نباید دیده بشه */
 const INTERNAL_LANG = /^\/(fa|en)(?=\/|$)/;

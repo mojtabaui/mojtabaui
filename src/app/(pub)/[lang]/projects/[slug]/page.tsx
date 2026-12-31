@@ -7,12 +7,12 @@ import Footer from "@/components/Footer";
 import PageHero, { HeroPhoto } from "@/components/PageHero";
 import { DetailCta, H2 } from "@/components/detail/Detail";
 import { caseStudies, caseStudyCover } from "@/lib/case-studies";
-import { getLang } from "@/lib/i18n/server";
+import { langAlternates, langOf } from "@/lib/i18n";
 import { PAGES } from "@/lib/i18n/dict/pages";
 import { JsonLd, ORG_ID, absoluteUrl } from "@/lib/seo";
 
 interface Props {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ lang: string; slug: string }>;
 }
 
 /** فقط اسلاگ‌های موجود معتبرن؛ بقیه صفحهٔ ۴۰۴ رو می‌بینن */
@@ -56,7 +56,7 @@ const LABELS = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const lang = await getLang();
+  const lang = await langOf(params);
   const study = caseStudies.find((c) => c.slug === slug);
   if (!study) return {};
   const title = study.title[lang];
@@ -65,6 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${title} | ${LABELS[lang].brand}`,
     description,
+    alternates: langAlternates(`/projects/${slug}`, lang),
     openGraph: { title, description, type: "article", images },
     twitter: { card: "summary_large_image", title, description, images: [caseStudyCover(slug)] },
   };
@@ -72,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
-  const lang = await getLang();
+  const lang = await langOf(params);
   const study = caseStudies.find((c) => c.slug === slug);
   if (!study) notFound();
 

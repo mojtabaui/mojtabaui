@@ -50,6 +50,14 @@ export function resolveLang(value: string | null | undefined): Lang {
   return toLang(value) ?? DEFAULT_LANG;
 }
 
+/** پارامترِ مسیرِ صفحه‌های ایستای دوزبانه (گروه (pub)/[lang]) */
+export type LangParams = { params: Promise<{ lang: string }> };
+
+/** زبان از روی مسیر، نه هدر؛ برای همین صفحه ایستا می‌مونه */
+export async function langOf(params: Promise<{ lang: string }>): Promise<Lang> {
+  return resolveLang((await params).lang);
+}
+
 /** یک جفت متن رو به زبان جاری می‌رسونه */
 export function pick<T>(pair: Record<Lang, T>, lang: Lang): T {
   return pair[lang];

@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { BrandGlyph } from "@/components/BrandMark";
-import { getLang } from "@/lib/i18n/server";
+import { langAlternates, langOf, type LangParams } from "@/lib/i18n";
 
 /**
  * صفحهٔ لینک‌های بیو — همون چیزی که توی بیوی اینستاگرام و تلگرام می‌ره.
@@ -61,13 +61,14 @@ const COPY = {
   },
 } as const;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const m = COPY[await getLang()].meta;
-  return { title: m.title, description: m.description };
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const lang = await langOf(params);
+  const m = COPY[lang].meta;
+  return { title: m.title, description: m.description, alternates: langAlternates("/links", lang) };
 }
 
-export default async function LinksPage() {
-  const lang = await getLang();
+export default async function LinksPage({ params }: LangParams) {
+  const lang = await langOf(params);
   const t = COPY[lang];
   const Forward = lang === "fa" ? ArrowLeft : ArrowRight;
 

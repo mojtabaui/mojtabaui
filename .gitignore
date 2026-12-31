@@ -63,3 +63,6 @@ _import/
 /welcome/students.csv
 /welcome/reserved.csv
 /brand-kit/out/
+
+# خروجی بیلد محلی Netlify
+.netlify

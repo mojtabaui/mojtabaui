@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Ai7Scroll from "@/components/ai7/archive/Ai7Scroll";
-import { getLang } from "@/lib/i18n/server";
+import { langOf, type LangParams } from "@/lib/i18n";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const lang = await getLang();
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const lang = await langOf(params);
   const en = lang === "en";
 
   return {
@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** نسخهٔ کنارگذاشته‌شده — فقط برای مقایسه، نه برای لینک دادن */
-export default async function Ai7ArchivePage() {
-  const lang = await getLang();
+export default async function Ai7ArchivePage({ params }: LangParams) {
+  const lang = await langOf(params);
   return <Ai7Scroll lang={lang} bot="decode" />;
 }

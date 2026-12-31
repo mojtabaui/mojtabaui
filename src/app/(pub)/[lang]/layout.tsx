@@ -7,9 +7,9 @@ import { DIR, LANGS, toLang } from "@/lib/i18n";
 import { getCurrentCampaign } from "@/lib/campaign.server";
 import { JsonLd, SITE_URL, organizationLd, personLd, websiteLd } from "@/lib/seo";
 
-// قیمت‌های کمپین (مثل یلدا) توی صفحه‌های ایستا پخته می‌شن؛ با این بازهٔ ده‌دقیقه‌ای
+// قیمت‌های کمپین (مثل یلدا) توی صفحه‌های ایستا پخته می‌شن؛ با این بازهٔ نیم‌ساعته
 // بعد از پایان کمپین قیمت‌ها خودشون برمی‌گردن.
-export const revalidate = 600;
+export const revalidate = 1800;
 
 /**
  * لِی‌اوت ریشهٔ صفحه‌های دوزبانه‌ای که ایستا ساخته می‌شن: صفحهٔ اصلی،
@@ -93,7 +93,7 @@ export default async function PubRootLayout({
 }: Props & { children: React.ReactNode }) {
   const lang = toLang((await params).lang);
   if (!lang) notFound();
-  // کش‌شده (هر ۵ دقیقه)؛ صفحه‌های این بخش هم با همین فاصله تازه می‌شن
+  // کش‌شده (هر نیم ساعت)؛ صفحه‌های این بخش هم با همین فاصله تازه می‌شن
   const { campaign, now } = await getCurrentCampaign();
 
   return (

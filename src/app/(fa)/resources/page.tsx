@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, BookOpen, Clock, Download, Lock, Send, Star } from "lucide-react";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { ArrowLeft, BookOpen, Clock, Send, Star } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ToolHero from "@/components/tools/ToolHero";
+import FreeCard from "@/components/resources/FreeCard";
 import AiGuideBanner from "@/components/resources/AiGuideBanner";
 import ToolArt, { type ToolArtKey } from "@/components/tools/ToolArt";
 import { RESOURCE_CATEGORIES, RESOURCE_COUNT } from "@/lib/resources";
 import { LEARN_TRACKS } from "@/lib/learn";
 import { trackArt } from "@/lib/learn/art";
-import { freeResources, type FreeResource } from "@/lib/mock-data";
+import { freeResources } from "@/lib/mock-data";
 import { formatDuration, trackStats } from "@/components/learn/format";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
 
@@ -35,10 +34,6 @@ const CATEGORY_ART: Record<string, ToolArtKey> = {
   "blogs-podcasts": "blogs",
   "ux-learning": "ux-laws",
 };
-
-/** منابعی که عکس ندارن با تصویرسازیِ نوع‌شون نشون داده می‌شن */
-const freeArt = (r: FreeResource): ToolArtKey =>
-  r.icon === "book" ? "book" : r.type === "voice" || r.meta.includes("ویس") ? "voice" : r.type === "course" ? "video" : "book";
 
 export const metadata: Metadata = {
   title: "منابع طراحی | آموزش رایگان، فونت، آیکون، دیزاین سیستم | مدرسه دیزاین ملینا",
@@ -71,59 +66,7 @@ function SubHead({ title, note, href, link }: { title: string; note: string; hre
   );
 }
 
-function FreeCard({ item, loggedIn }: { item: FreeResource; loggedIn: boolean }) {
-  // فایل‌های واقعیِ روی سایت با / شروع می‌شن و ورود می‌خوان (نگهبانش توی proxy.ts هست)؛ بقیه لینک تلگرامن
-  const isDirect = item.url?.startsWith("/") ?? false;
-  const locked = isDirect && !loggedIn;
-  const href = locked ? `/auth/register?callbackUrl=${encodeURIComponent(item.url ?? "/resources")}` : item.url;
-  const cta =
-    item.cta ?? (item.type === "voice" ? "گوش بده در تلگرام" : item.type === "course" ? "شروع در تلگرام" : "دریافت در تلگرام");
-
-  return (
-    <a
-      href={href}
-      {...(locked ? {} : isDirect ? { download: "" } : { target: "_blank", rel: "noopener noreferrer" })}
-      className={CARD}
-    >
-      {item.image ? (
-        <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#F3EEE6]">
-          <Image
-            src={item.image}
-            alt=""
-            fill
-            sizes="(max-width: 640px) 100vw, 300px"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          />
-        </div>
-      ) : (
-        <ToolArt art={freeArt(item)} />
-      )}
-      <div className="flex flex-col flex-1 px-3 pt-4 pb-3">
-        <span className="font-body text-xs text-[#8a837b] mb-2">{item.meta}</span>
-        <h4 className="font-body font-black text-[17px] text-[#1a1714] leading-snug mb-2">{item.title}</h4>
-        <p className="font-body text-sm text-[#6b6560] leading-7 line-clamp-3 flex-1">{item.description}</p>
-        <span className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-bold text-[#1a1714]">
-          {locked ? (
-            <>
-              <Lock size={14} aria-hidden /> ثبت‌نام رایگان و دانلود
-            </>
-          ) : isDirect ? (
-            <>
-              <Download size={14} aria-hidden /> دانلود رایگان
-            </>
-          ) : (
-            <>
-              <Send size={14} aria-hidden /> {cta}
-            </>
-          )}
-        </span>
-      </div>
-    </a>
-  );
-}
-
-export default async function ResourcesPage() {
-  const loggedIn = !!(await getServerSession(authOptions))?.user;
+export default function ResourcesPage() {
   const tracks = LEARN_TRACKS.filter((t) => t.chapters.length > 0);
   // فایل‌های دانلودی اول، بعد دوره‌ها و ویس‌ها
   const ours = [...freeResources].sort((a, b) => Number(!!b.image) - Number(!!a.image));
@@ -201,7 +144,7 @@ export default async function ResourcesPage() {
             <SubHead title="ویدیو، ویس و فایل" note="فایل‌ها با حساب رایگان دانلود می‌شن؛ بقیه روی کانال تلگرامه" />
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {ours.map((item) => (
-                <FreeCard key={item.id} item={item} loggedIn={loggedIn} />
+                <FreeCard key={item.id} item={item} />
               ))}
               <Link href="/checklist" className={CARD}>
                 <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#F3EEE6]">
